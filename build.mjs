@@ -1,11 +1,11 @@
 // Build des scripts du plugin : npm run build
 //
-// - expo.js et events.js utilisent le React fourni par WordPress (scripts
+// - expo.js, events.js et cles.js utilisent le React fourni par WordPress (scripts
 //   'react', 'react-dom' et 'react-jsx-runtime', WordPress 6.6+) au lieu
 //   d'embarquer leur propre copie (~170 Ko de moins chacun).
-// - expo.js n'a pas de bibliothèque d'interface, et ses styles
-//   (assets/js/expo.css) y sont embarqués comme texte (loader "text") :
-//   un seul fichier à charger.
+// - expo.js et cles.js n'ont pas de bibliothèque d'interface, et leurs
+//   styles (assets/js/expo.css, assets/js/cles.css) y sont embarqués comme
+//   texte (loader "text") : un seul fichier à charger.
 
 import * as esbuild from "esbuild";
 
@@ -42,4 +42,5 @@ const common = {
 await Promise.all([
     esbuild.build({ ...common, entryPoints: ["assets/js/expo.jsx"], outfile: "assets/dist/expo.js", plugins: [wpReact] }),
     esbuild.build({ ...common, entryPoints: ["assets/js/events.jsx"], outfile: "assets/dist/events.js", plugins: [wpReact] }),
+    esbuild.build({ ...common, entryPoints: ["assets/js/cles.jsx"], outfile: "assets/dist/cles.js", plugins: [wpReact] }),
 ]);

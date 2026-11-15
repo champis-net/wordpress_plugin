@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "champis-net/cles",
+	"version": "3.5.0",
+	"title": "Clés de détermination champis.net",
+	"category": "widgets",
+	"description": "Les clés de détermination Mycoclé libres de champis.net, à chercher par titre, auteur ou langue et à parcourir choix après choix.",
+	"keywords": [
+		"champignons",
+		"mycologie",
+		"détermination",
+		"mycoclé",
+		"champis"
+	],
+	"attributes": {
+		"language": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"textdomain": "champis-net",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"viewScript": "champis-cles",
+	"render": "file:./render.php"
+}

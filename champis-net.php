@@ -9,9 +9,9 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Champis.net
- * Plugin URI:        https://champis.net/d/1025454-plugin-wordpress
- * Description:       Affiche les prochains événements mycologiques et la liste des espèces d'une exposition publiés sur le forum champis.net.
- * Version:           3.4.0
+ * Plugin URI:        https://champis.net/article/2011478
+ * Description:       Affiche les prochains événements mycologiques, la liste des espèces d'une exposition et les clés de détermination libres publiés sur le forum champis.net.
+ * Version:           3.5.0
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat
@@ -52,6 +52,11 @@ GNU General Public License for more details.
 if (! defined('CHAMPIS_FLARUM_API_BASE')) {
     define('CHAMPIS_FLARUM_API_BASE', 'https://champis.net');
 }
+
+// La page d'aide de l'extension sur champis.net : liste des extensions
+// (champis_net_plugin_row_meta() plus bas), réglages des blocs
+// (src/help-link.js) et readme.
+define('CHAMPIS_NET_HELP_URL', 'https://champis.net/article/2011478');
 
 // --- Expositions ---
 
@@ -127,10 +132,41 @@ function champis_register_events_react() {
 }
 add_action('init', 'champis_register_events_react');
 
+// --- Clés de détermination ---
+//
+// [champis-cles] : les clés libres de champis.net (cles.js), toutes ou
+// d'abord celles d'une langue : [champis-cles langue="Français"]. Un vrai
+// code court (add_shortcode), contrairement aux deux autres dont le nom
+// contient le numéro : WordPress lit l'attribut, et retire lui-même le <p>
+// que wpautop met autour du code court seul sur sa ligne
+// (shortcode_unautop).
+function champis_net_cles_shortcode($atts) {
+    $atts = shortcode_atts(['langue' => ''], $atts, 'champis-cles');
+    wp_enqueue_script('champis-cles');
+
+    return '<div class="champis-cles" data-language="' . esc_attr(sanitize_text_field($atts['langue'])) . '"></div>';
+}
+add_shortcode('champis-cles', 'champis_net_cles_shortcode');
+
+function champis_register_cles_react() {
+    wp_register_script(
+        'champis-cles',
+        plugin_dir_url(__FILE__) . 'assets/dist/cles.js',
+        ['react', 'react-dom', 'react-jsx-runtime'],
+        filemtime(plugin_dir_path(__FILE__) . 'assets/dist/cles.js'),
+        true
+    );
+    wp_localize_script('champis-cles', 'champisClesConfig', [
+        'apiBase' => CHAMPIS_FLARUM_API_BASE,
+    ]);
+}
+add_action('init', 'champis_register_cles_react');
+
 // --- Blocs ---
 //
-// « Exposition champis.net » (src/expo) et « Événements champis.net »
-// (src/evenements), compilés par @wordpress/scripts dans build/ avec
+// « Exposition champis.net » (src/expo), « Événements champis.net »
+// (src/evenements) et « Clés de détermination champis.net » (src/cles),
+// compilés par @wordpress/scripts dans build/ avec
 // build/blocks-manifest.php (npm run build). Enregistrés comme le fait
 // @wordpress/create-block : la fonction de WordPress 6.8 si elle existe,
 // sinon celle de 6.7 suivie de register_block_type(), sinon
@@ -179,6 +215,9 @@ function champis_net_configure_block_editor() {
         'champis-net/evenements' => ['champisEventsConfig', [
             'apiBase' => CHAMPIS_FLARUM_API_BASE,
         ]],
+        'champis-net/cles' => ['champisClesConfig', [
+            'apiBase' => CHAMPIS_FLARUM_API_BASE,
+        ]],
     ];
 
     foreach ($configs as $block_name => list($object_name, $config)) {
@@ -193,3 +232,16 @@ function champis_net_configure_block_editor() {
 }
 add_action('enqueue_block_editor_assets', 'champis_net_configure_block_editor');
 
+// --- Aide ---
+//
+// Un lien vers la page d'aide sous la description de l'extension, dans la
+// liste des extensions : celui de « Plugin URI » n'y apparaît pas pour une
+// extension de wordpress.org, remplacé par « Afficher les détails ».
+function champis_net_plugin_row_meta($links, $file) {
+    if ($file === plugin_basename(__FILE__)) {
+        $links[] = '<a href="' . esc_url(CHAMPIS_NET_HELP_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Aide', 'champis-net') . '</a>';
+    }
+
+    return $links;
+}
+add_filter('plugin_row_meta', 'champis_net_plugin_row_meta', 10, 2);

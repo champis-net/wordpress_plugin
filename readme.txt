@@ -4,20 +4,23 @@ Tags: champignons, mycologie, événements, exposition, société
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 3.4.0
+Stable tag: 3.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Affiche sur votre site les prochains événements mycologiques et la liste des espèces de vos expositions, depuis le forum champis.net.
+Affiche sur votre site les prochains événements mycologiques, les espèces de vos expositions et des clés de détermination, depuis champis.net.
 
 == Description ==
 
-[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec deux blocs ou de simples codes courts, des informations publiées sur champis.net :
+[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec trois blocs ou de simples codes courts, des informations publiées sur champis.net :
 
 * **les prochains événements mycologiques** (expositions, sorties, journées d'étude...) annoncés sur le forum ;
-* **la liste des espèces d'une exposition** saisie par votre société sur champis.net.
+* **la liste des espèces d'une exposition** saisie par votre société sur champis.net ;
+* **des clés de détermination** de champignons en accès libre, à parcourir choix après choix.
 
 L'affichage reprend la police et les couleurs de votre thème, et s'adapte aux petits écrans.
+
+Le mode d'emploi est sur champis.net : [Plugin WordPress](https://champis.net/article/2011478).
 
 = Liste des espèces d'une exposition =
 
@@ -42,13 +45,26 @@ Le bloc « Événements champis.net » affiche les prochains événements : date
 
 Le code court `[champis-evenements]` affiche les 10 prochains événements.
 
+= Clés de détermination =
+
+Le bloc « Clés de détermination champis.net » et le code court `[champis-cles]` affichent les clés de détermination en accès libre de champis.net, plus de 570, les mêmes que l'onglet Clés de l'application Champis. Ce sont des clés au format de Mycoclé, le logiciel de G. Fannechère, qui a autorisé champis.net à les diffuser. Leur source, « Mycoclé, G. Fannechère », est citée sous la liste et sous chaque clé, avec un lien vers Mycoclé.
+
+* La liste se cherche par titre ou auteur, sans tenir compte des accents, et se filtre par langue. Elle montre 20 clés, puis 20 de plus à chaque clic sur « Afficher plus ».
+* Une clé ouverte remplace la liste : ses choix s'affichent étape par étape, jusqu'au nom de l'espèce. « Retour » revient à l'étape précédente, « Recommencer » à la première, et le parcours suivi permet de revenir à n'importe quel choix fait.
+* L'adresse de la page indique la clé ouverte (`#cle-N`) : le bouton Précédent du navigateur revient à la liste, et l'adresse peut être partagée.
+* Le réglage « Langue » du bloc choisit les clés montrées au chargement de la page (toutes par défaut) ; les visiteurs peuvent en choisir une autre. Avec le code court : `[champis-cles langue="Français"]`.
+
+Les clés codées de Mycoclé et les clés en PDF, qu'on ne peut que télécharger, restent sur [champis.net/keys](https://champis.net/keys).
+
 == Installation ==
 
 1. Installez l'extension depuis le menu Extensions > Ajouter une extension (recherchez « Champis.net »), puis activez-la.
-2. Dans une page ou un article, ajoutez le bloc « Exposition champis.net » ou « Événements champis.net » (cherchez « champis » dans l'outil d'insertion), puis choisissez l'exposition ou le nombre d'événements dans le bloc.
+2. Dans une page ou un article, ajoutez le bloc « Exposition champis.net », « Événements champis.net » ou « Clés de détermination champis.net » (cherchez « champis » dans l'outil d'insertion), puis choisissez l'exposition, le nombre d'événements ou la langue des clés dans le bloc.
 3. Enregistrez : la liste s'affiche sur la page publiée.
 
-Les codes courts `[champis-expo-N]` et `[champis-evenements]` restent disponibles, dans un bloc « Code court ».
+Les codes courts `[champis-expo-N]`, `[champis-evenements]` et `[champis-cles]` restent disponibles, dans un bloc « Code court ».
+
+Le mode d'emploi complet : [Plugin WordPress](https://champis.net/article/2011478) sur champis.net.
 
 == Frequently Asked Questions ==
 
@@ -68,17 +84,25 @@ Vérifiez le numéro de l'exposition, puis les réglages de votre société sur 
 
 Au plus 5 minutes : le navigateur de chaque visiteur garde la liste en mémoire pendant ce temps.
 
+= Les clés de détermination demandent-elles une autorisation ? =
+
+Non : les clés libres de champis.net s'affichent sur tout site, sans réglage sur champis.net. Seules les expositions demandent que votre société autorise votre site.
+
 = Où obtenir de l'aide ? =
 
-Sur le forum : [Plugin WordPress](https://champis.net/d/1025454-plugin-wordpress).
+Le mode d'emploi de l'extension est sur champis.net : [Plugin WordPress](https://champis.net/article/2011478). Le lien « Aide » sous l'extension, dans la liste des extensions, et celui des réglages de chaque bloc y mènent aussi. Pour une question, écrivez à info@champis.net.
 
 == Services externes ==
 
-Les blocs et les codes courts lisent des données publiques sur le forum champis.net, directement depuis le navigateur du visiteur. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur). Dans l'éditeur, le bloc « Exposition champis.net » envoie aussi à champis.net l'adresse du site, pour connaître les expositions qui l'autorisent. Les noms d'espèces renvoient vers les pages espèces de champis.net.
+Les blocs et les codes courts lisent des données publiques sur le forum champis.net, directement depuis le navigateur du visiteur : les expositions, les événements, la liste des clés de détermination, puis chaque clé que le visiteur ouvre. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur). Dans l'éditeur, le bloc « Exposition champis.net » envoie aussi à champis.net l'adresse du site, pour connaître les expositions qui l'autorisent. Les noms d'espèces renvoient vers les pages espèces de champis.net, les clés vers leur page sur champis.net et vers Mycoclé (mycolim.free.fr), le logiciel dont elles viennent.
 
 Conditions d'utilisation et confidentialité : https://champis.net
 
 == Changelog ==
+
+= 3.5.0 =
+* Nouveau bloc « Clés de détermination champis.net » et nouveau code court `[champis-cles]` : les clés de détermination en accès libre de champis.net (plus de 570, celles de l'application Champis), à chercher par titre ou auteur, à filtrer par langue et à parcourir choix après choix jusqu'au nom de l'espèce. La source, « Mycoclé, G. Fannechère », est citée. Le réglage « Langue » du bloc, ou `langue="…"` dans le code court, choisit les clés montrées d'abord.
+* Aide : un lien vers le mode d'emploi de l'extension sur champis.net (https://champis.net/article/2011478) dans la liste des extensions, dans les réglages de chaque bloc et dans ce fichier. Il remplace l'ancien lien vers le forum, qui ne fonctionnait plus.
 
 = 3.4.0 =
 * Nouveau bloc « Exposition champis.net » : l'exposition se choisit dans un menu, qui propose celles des sociétés ayant indiqué l'adresse du site dans leurs « Domaines autorisés (partage externe) » sur champis.net. La liste s'affiche dans l'éditeur. Le réglage « Espèces affichées » fixe le nombre d'espèces montrées d'abord et à chaque clic sur « Afficher plus ».
@@ -140,6 +164,6 @@ Les widgets des codes courts sont dans `assets/js/` et sont compilés dans `asse
     npm install
     npm run build
 
-`expo.js` et `events.js` utilisent le React fourni par WordPress. Les styles de `expo.js` (`assets/js/expo.css`) y sont embarqués. Dans l'éditeur, chaque bloc affiche le même composant (`expo-widget.jsx`, `events-list.jsx`).
+`expo.js`, `events.js` et `cles.js` utilisent le React fourni par WordPress. Les styles de `expo.js` et `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) y sont embarqués. Dans l'éditeur, chaque bloc affiche le même composant (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
 
 Pour tester avec une autre instance du forum, définissez la constante `CHAMPIS_FLARUM_API_BASE` (par exemple dans `wp-config.php`) avant le chargement de l'extension.

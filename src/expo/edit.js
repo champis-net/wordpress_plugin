@@ -18,6 +18,7 @@ import { Expo } from '../../assets/js/expo-widget.jsx';
 // compilés dans index.css, l'editorStyle du bloc, chargé dans l'éditeur.
 import '../../assets/js/expo.css';
 import icon from './icon';
+import HelpLink from '../help-link';
 
 // window.champisExpoConfig : l'adresse du forum (apiBase) et celle du site
 // (siteOrigin), données par champis-net.php à l'éditeur.
@@ -142,16 +143,19 @@ function ExhibitionSelect( { exhibitions, value, onChange } ) {
 
 function NoExhibition() {
 	return (
-		<p>
-			{ sprintf(
-				/* translators: %s: adresse du site, par exemple https://www.exemple.ch */
-				__(
-					"Aucune exposition n'est encore proposée pour ce site. Sur champis.net, ouvrez la page de votre société, cliquez sur « Modifier » et ajoutez %s aux « Domaines autorisés (partage externe) ».",
-					'champis-net'
-				),
-				config().siteOrigin || window.location.origin
-			) }
-		</p>
+		<div>
+			<p>
+				{ sprintf(
+					/* translators: %s: adresse du site, par exemple https://www.exemple.ch */
+					__(
+						"Aucune exposition n'est encore proposée pour ce site. Sur champis.net, ouvrez la page de votre société, cliquez sur « Modifier » et ajoutez %s aux « Domaines autorisés (partage externe) ».",
+						'champis-net'
+					),
+					config().siteOrigin || window.location.origin
+				) }
+			</p>
+			<HelpLink />
+		</div>
 	);
 }
 
@@ -243,6 +247,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						min={ 5 }
 						max={ 200 }
 					/>
+					<HelpLink />
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>

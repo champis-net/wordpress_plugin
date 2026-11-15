@@ -5,6 +5,7 @@ import { Disabled, PanelBody, RangeControl } from '@wordpress/components';
 // La liste du site elle-même, en aperçu : elle lit l'adresse du forum dans
 // window.champisEventsConfig, que champis-net.php donne aussi à l'éditeur.
 import { Events } from '../../assets/js/events-list.jsx';
+import HelpLink from '../help-link';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { limit } = attributes;
@@ -24,6 +25,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						min={ 1 }
 						max={ 50 }
 					/>
+					<HelpLink />
 				</PanelBody>
 			</InspectorControls>
 			<div { ...useBlockProps() }>

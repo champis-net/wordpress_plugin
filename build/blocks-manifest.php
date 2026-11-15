@@ -1,11 +1,44 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'cles' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'champis-net/cles',
+		'version' => '3.5.0',
+		'title' => 'Clés de détermination champis.net',
+		'category' => 'widgets',
+		'description' => 'Les clés de détermination Mycoclé libres de champis.net, à chercher par titre, auteur ou langue et à parcourir choix après choix.',
+		'keywords' => array(
+			'champignons',
+			'mycologie',
+			'détermination',
+			'mycoclé',
+			'champis'
+		),
+		'attributes' => array(
+			'language' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'wide'
+			)
+		),
+		'textdomain' => 'champis-net',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'viewScript' => 'champis-cles',
+		'render' => 'file:./render.php'
+	),
 	'evenements' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/evenements',
-		'version' => '3.4.0',
+		'version' => '3.5.0',
 		'title' => 'Événements champis.net',
 		'category' => 'widgets',
 		'icon' => 'calendar-alt',
@@ -39,7 +72,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/expo',
-		'version' => '3.4.0',
+		'version' => '3.5.0',
 		'title' => 'Exposition champis.net',
 		'category' => 'widgets',
 		'description' => 'La liste des espèces d\'une exposition de votre société sur champis.net : recherche, tri, photos, exports Excel et PDF.',
