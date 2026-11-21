@@ -3,8 +3,9 @@ import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { Disabled, PanelBody, SelectControl } from '@wordpress/components';
 import { useMemo } from '@wordpress/element';
 
-// La liste du site elle-même, en aperçu : elle lit l'adresse du forum dans
-// window.champisClesConfig, que champis-net.php donne aussi à l'éditeur.
+// La liste du site elle-même, en aperçu : elle lit l'adresse de l'API des
+// clés dans window.champisClesConfig, que champis-net.php donne aussi à
+// l'éditeur.
 import { Cles, languagesOf, useKeys } from '../../assets/js/cles-widget.jsx';
 // Les styles de la liste, que le code court ajoute lui-même à la page :
 // compilés dans index.css, l'editorStyle du bloc, chargé dans l'éditeur.

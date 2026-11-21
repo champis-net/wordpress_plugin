@@ -10,8 +10,8 @@
  * @wordpress-plugin
  * Plugin Name:       Champis.net
  * Plugin URI:        https://champis.net/article/2011478
- * Description:       Affiche les prochains événements mycologiques, la liste des espèces d'une exposition et les clés de détermination libres publiés sur le forum champis.net.
- * Version:           3.5.0
+ * Description:       Affiche les prochains événements mycologiques et la liste des espèces d'une exposition publiés sur le forum champis.net, et les clés de détermination Mycoclé.
+ * Version:           3.6.0
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat
@@ -51,6 +51,14 @@ GNU General Public License for more details.
 // constante dans wp-config.php.
 if (! defined('CHAMPIS_FLARUM_API_BASE')) {
     define('CHAMPIS_FLARUM_API_BASE', 'https://champis.net');
+}
+
+// L'API des clés de détermination Mycoclé (dépôt github.com/Mycocle/cles),
+// lue elle aussi par le navigateur du visiteur, CORS ouvert à tout site.
+// Pour tester avec une copie locale, définir cette constante dans
+// wp-config.php (par exemple https://mycocle-api.ddev.site).
+if (! defined('CHAMPIS_CLES_API_BASE')) {
+    define('CHAMPIS_CLES_API_BASE', 'https://api.mycolim.fr');
 }
 
 // La page d'aide de l'extension sur champis.net : liste des extensions
@@ -134,8 +142,9 @@ add_action('init', 'champis_register_events_react');
 
 // --- Clés de détermination ---
 //
-// [champis-cles] : les clés libres de champis.net (cles.js), toutes ou
-// d'abord celles d'une langue : [champis-cles langue="Français"]. Un vrai
+// [champis-cles] : les clés de détermination Mycoclé (cles.js), toutes ou
+// d'abord celles d'une langue : [champis-cles langue="Français"] (ou son
+// code, langue="fr"). Un vrai
 // code court (add_shortcode), contrairement aux deux autres dont le nom
 // contient le numéro : WordPress lit l'attribut, et retire lui-même le <p>
 // que wpautop met autour du code court seul sur sa ligne
@@ -157,7 +166,7 @@ function champis_register_cles_react() {
         true
     );
     wp_localize_script('champis-cles', 'champisClesConfig', [
-        'apiBase' => CHAMPIS_FLARUM_API_BASE,
+        'apiBase' => CHAMPIS_CLES_API_BASE,
     ]);
 }
 add_action('init', 'champis_register_cles_react');
@@ -216,7 +225,7 @@ function champis_net_configure_block_editor() {
             'apiBase' => CHAMPIS_FLARUM_API_BASE,
         ]],
         'champis-net/cles' => ['champisClesConfig', [
-            'apiBase' => CHAMPIS_FLARUM_API_BASE,
+            'apiBase' => CHAMPIS_CLES_API_BASE,
         ]],
     ];
 

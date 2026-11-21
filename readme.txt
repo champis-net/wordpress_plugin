@@ -4,19 +4,19 @@ Tags: champignons, mycologie, événements, exposition, société
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 3.5.0
+Stable tag: 3.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Affiche sur votre site les prochains événements mycologiques, les espèces de vos expositions et des clés de détermination, depuis champis.net.
+Affiche sur votre site les prochains événements mycologiques et les espèces de vos expositions depuis champis.net, et les clés de détermination Mycoclé.
 
 == Description ==
 
-[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec trois blocs ou de simples codes courts, des informations publiées sur champis.net :
+[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec trois blocs ou de simples codes courts :
 
-* **les prochains événements mycologiques** (expositions, sorties, journées d'étude...) annoncés sur le forum ;
+* **les prochains événements mycologiques** (expositions, sorties, journées d'étude...) annoncés sur champis.net ;
 * **la liste des espèces d'une exposition** saisie par votre société sur champis.net ;
-* **des clés de détermination** de champignons en accès libre, à parcourir choix après choix.
+* **les clés de détermination Mycoclé** de G. Fannechère, à parcourir choix après choix.
 
 L'affichage reprend la police et les couleurs de votre thème, et s'adapte aux petits écrans.
 
@@ -47,14 +47,16 @@ Le code court `[champis-evenements]` affiche les 10 prochains événements.
 
 = Clés de détermination =
 
-Le bloc « Clés de détermination champis.net » et le code court `[champis-cles]` affichent les clés de détermination en accès libre de champis.net, plus de 570, les mêmes que l'onglet Clés de l'application Champis. Ce sont des clés au format de Mycoclé, le logiciel de G. Fannechère, qui a autorisé champis.net à les diffuser. Leur source, « Mycoclé, G. Fannechère », est citée sous la liste et sous chaque clé, avec un lien vers Mycoclé.
+Le bloc « Clés de détermination champis.net » et le code court `[champis-cles]` affichent les clés de détermination de [Mycoclé](https://mycolim.fr/logiciels/mycocle/), le logiciel de G. Fannechère : plus de 730 clés à parcourir, lues sur l'API des clés Mycoclé (api.mycolim.fr), qui publie le catalogue du dépôt [Mycocle/cles](https://github.com/Mycocle/cles). Leur source, « Mycoclé, G. Fannechère », est citée sous la liste et sous chaque clé.
 
-* La liste se cherche par titre ou auteur, sans tenir compte des accents, et se filtre par langue. Elle montre 20 clés, puis 20 de plus à chaque clic sur « Afficher plus ».
+* La liste se cherche par titre, auteur ou année, sans tenir compte des accents, et se filtre par langue. Elle montre 20 clés, puis 20 de plus à chaque clic sur « Afficher plus ».
 * Une clé ouverte remplace la liste : ses choix s'affichent étape par étape, jusqu'au nom de l'espèce. « Retour » revient à l'étape précédente, « Recommencer » à la première, et le parcours suivi permet de revenir à n'importe quel choix fait.
-* L'adresse de la page indique la clé ouverte (`#cle-N`) : le bouton Précédent du navigateur revient à la liste, et l'adresse peut être partagée.
-* Le réglage « Langue » du bloc choisit les clés montrées au chargement de la page (toutes par défaut) ; les visiteurs peuvent en choisir une autre. Avec le code court : `[champis-cles langue="Français"]`.
+* Les figures d'une clé (dessins, photos) s'affichent dans l'étape qui les appelle, ses documents (PDF) s'ouvrent dans un nouvel onglet, et une clé qui en appelle une autre (une sous-clé) l'ouvre dans la même page.
+* Chaque clé se télécharge aussi pour Mycoclé (fichier `.cle`).
+* L'adresse de la page indique la clé ouverte (`#cle-aleuria-haffner-1993`) : le bouton Précédent du navigateur revient à la clé ou à la liste d'avant, et l'adresse peut être partagée.
+* Le réglage « Langue » du bloc choisit les clés montrées au chargement de la page (toutes par défaut) ; les visiteurs peuvent en choisir une autre. Avec le code court : `[champis-cles langue="Français"]` ou `[champis-cles langue="fr"]`.
 
-Les clés codées de Mycoclé et les clés en PDF, qu'on ne peut que télécharger, restent sur [champis.net/keys](https://champis.net/keys).
+Les clés au format codé de Mycoclé, qu'on ne peut que télécharger, ne sont pas dans la liste ; une sous-clé à ce format propose son téléchargement.
 
 == Installation ==
 
@@ -86,7 +88,7 @@ Au plus 5 minutes : le navigateur de chaque visiteur garde la liste en mémoire 
 
 = Les clés de détermination demandent-elles une autorisation ? =
 
-Non : les clés libres de champis.net s'affichent sur tout site, sans réglage sur champis.net. Seules les expositions demandent que votre société autorise votre site.
+Non : les clés Mycoclé s'affichent sur tout site, sans réglage. Seules les expositions demandent que votre société autorise votre site sur champis.net.
 
 = Où obtenir de l'aide ? =
 
@@ -94,11 +96,19 @@ Le mode d'emploi de l'extension est sur champis.net : [Plugin WordPress](https:/
 
 == Services externes ==
 
-Les blocs et les codes courts lisent des données publiques sur le forum champis.net, directement depuis le navigateur du visiteur : les expositions, les événements, la liste des clés de détermination, puis chaque clé que le visiteur ouvre. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur). Dans l'éditeur, le bloc « Exposition champis.net » envoie aussi à champis.net l'adresse du site, pour connaître les expositions qui l'autorisent. Les noms d'espèces renvoient vers les pages espèces de champis.net, les clés vers leur page sur champis.net et vers Mycoclé (mycolim.free.fr), le logiciel dont elles viennent.
+Les blocs et les codes courts lisent des données publiques, directement depuis le navigateur du visiteur. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur).
 
-Conditions d'utilisation et confidentialité : https://champis.net
+* **Le forum champis.net** (https://champis.net) : les expositions et les événements. Dans l'éditeur, le bloc « Exposition champis.net » lui envoie aussi l'adresse du site, pour connaître les expositions qui l'autorisent. Les noms d'espèces renvoient vers les pages espèces de champis.net. Conditions d'utilisation et confidentialité : https://champis.net
+* **L'API des clés Mycoclé** (https://api.mycolim.fr) : la liste des clés de détermination, puis chaque clé que le visiteur ouvre, ses figures et documents, et son fichier quand il le télécharge. Elle publie le catalogue du dépôt public https://github.com/Mycocle/cles ; les clés renvoient vers la page de Mycoclé, le logiciel dont elles viennent : https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 3.6.0 =
+* Clés de détermination : elles viennent maintenant de l'API des clés Mycoclé (api.mycolim.fr), qui publie le catalogue du dépôt Mycocle/cles : plus de 730 clés à parcourir au lieu de 570, avec leurs auteurs, leur année et leur langue.
+* Clés : les figures (dessins, photos) s'affichent dans l'étape qui les appelle, les documents PDF s'ouvrent dans un nouvel onglet, et une sous-clé s'ouvre dans la même page (Précédent revient à la clé d'avant).
+* Clés : chaque clé se télécharge pour Mycoclé ; le lien vers sa discussion sur champis.net est retiré.
+* Clés : l'adresse d'une clé ouverte devient `#cle-` suivi de son identifiant (`#cle-aleuria-haffner-1993`) ; les anciennes adresses en `#cle-` suivi d'un numéro ne l'ouvrent plus. Le code court accepte aussi le code de la langue : `[champis-cles langue="fr"]`.
+* Le lien « Mycoclé, G. Fannechère » mène au nouveau site de Mycoclé, mycolim.fr.
 
 = 3.5.0 =
 * Nouveau bloc « Clés de détermination champis.net » et nouveau code court `[champis-cles]` : les clés de détermination en accès libre de champis.net (plus de 570, celles de l'application Champis), à chercher par titre ou auteur, à filtrer par langue et à parcourir choix après choix jusqu'au nom de l'espèce. La source, « Mycoclé, G. Fannechère », est citée. Le réglage « Langue » du bloc, ou `langue="…"` dans le code court, choisit les clés montrées d'abord.
@@ -151,6 +161,9 @@ Conditions d'utilisation et confidentialité : https://champis.net
 
 == Upgrade Notice ==
 
+= 3.6.0 =
+Les clés de détermination viennent de l'API des clés Mycoclé (api.mycolim.fr) : plus de clés, avec leurs figures. Les liens partagés vers une clé (`#cle-` suivi d'un numéro) changent.
+
 = 3.2.1 =
 Les anciens codes courts `[champis-events]` et `[champis-exhibition-N]` sont retirés : remplacez-les par `[champis-evenements]` et `[champis-expo-N]`.
 
@@ -166,4 +179,4 @@ Les widgets des codes courts sont dans `assets/js/` et sont compilés dans `asse
 
 `expo.js`, `events.js` et `cles.js` utilisent le React fourni par WordPress. Les styles de `expo.js` et `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) y sont embarqués. Dans l'éditeur, chaque bloc affiche le même composant (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
 
-Pour tester avec une autre instance du forum, définissez la constante `CHAMPIS_FLARUM_API_BASE` (par exemple dans `wp-config.php`) avant le chargement de l'extension.
+Pour tester avec une autre instance du forum, définissez la constante `CHAMPIS_FLARUM_API_BASE` (par exemple dans `wp-config.php`) avant le chargement de l'extension ; pour une autre instance de l'API des clés (par exemple une copie locale de mycocle-api), la constante `CHAMPIS_CLES_API_BASE`.

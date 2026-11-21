@@ -1,45 +1,61 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-// Clés de détermination libres de champis.net, à parcourir choix après choix
-// comme dans l'onglet Clés de l'application Champis : code court
+// Clés de détermination Mycoclé (G. Fannechère), à parcourir choix après
+// choix comme dans l'onglet Clés de l'application Champis : code court
 // [champis-cles] (cles.jsx, qui ajoute aussi cles.css à la page) et aperçu
 // du bloc « Clés de détermination champis.net » dans l'éditeur (src/cles,
 // qui charge cles.css dans l'éditeur par block.json).
 //
-// Les clés libres sont celles que l'application emporte : les fichiers
-// Mycoclé .cle lisibles du forum, sans les clés codées ni les PDF. Leur
-// source, Mycoclé de G. Fannechère, est citée sous la liste et sous chaque
-// clé, avec le même lien que champis.net/keys.
+// Les clés viennent de l'API des clés Mycoclé (api.mycolim.fr, catalogue du
+// dépôt github.com/Mycocle/cles), que champis-net.php donne dans
+// window.champisClesConfig.apiBase. Trois requêtes :
+// - /keys?format=source&properties[]=… : la liste des clés à parcourir,
+//   réduite aux champs affichés (une vingtaine de Ko compressés) ;
+// - /keys/{id} : une clé quand on l'ouvre (titre, auteurs, langue, fichier) ;
+// - /keys/{id}/content : ses étapes (sections, et pour chacune ses étapes
+//   par numéro : la liste de leurs choix - letter, text, note, target
+//   {type, value, external, key, url}).
+// Les adresses que l'API donne (fichier, figures, autres clés) sont
+// relatives à son origine : apiUrl() les complète.
 //
-// Deux requêtes à champis.net (Champis\Keys\Http\Controller côté
-// champis-flarum) :
-// - /api/champis-keys : la liste, sans les étapes (quelque 11 Ko
-//   compressés pour 576 clés) - id, title, author, language ;
-// - /api/champis-keys/{id} : une clé, quand on l'ouvre - la même chose
-//   avec content : title, startSection et sections, chacune avec son titre
-//   et ses étapes (steps, par numéro : la liste de ses choix - letter,
-//   text, note, target {type, value, external}).
-//
-// La clé ouverte remplace la liste. Sur le site, son numéro est dans
-// l'adresse (#cle-N) : le bouton Précédent du navigateur revient à la
-// liste, et l'adresse ouvre directement la clé.
+// La clé ouverte remplace la liste. Sur le site, son identifiant est dans
+// l'adresse (#cle-aleuria-haffner-1993) : le bouton Précédent du navigateur
+// revient à la clé ou à la liste d'avant, et l'adresse ouvre directement la
+// clé.
 
 // Clés affichées d'abord, puis à chaque clic sur « Afficher plus ».
 const PAGE_SIZE = 20;
 
-// Le lien de champis.net/keys et de l'application pour « Mycoclé, G.
-// Fannechère ».
-const MYCOCLE_URL = "http://mycolim.free.fr/DOC_SML/mycoCLE/Charg_Mycocle.htm";
+// La page de Mycoclé, le logiciel de G. Fannechère, pour « Source ».
+const MYCOCLE_URL = "https://mycolim.fr/logiciels/mycocle/";
 
-const HASH = /^#cle-(\d+)$/;
+const HASH = /^#cle-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
-// Comme le site et l'application (languages.ts de champis-keys) : les
-// langues les plus courantes d'abord, puis les autres dans l'ordre
-// alphabétique.
+// Les champs de la liste : ce qu'elle affiche, et ce qui s'y cherche.
+const LIST_FIELDS = ["id", "title", "authors", "year", "language", "languageName"];
+
+// Comme le site et l'application : les langues les plus courantes d'abord,
+// puis les autres dans l'ordre alphabétique.
 const PINNED_LANGUAGES = ["Français", "Anglais", "Allemand", "Italien", "Espagnol"];
 
+const IMAGE = /\.(jpe?g|png|gif|webp|svg)$/i;
+
 function apiBase() {
-    return (window.champisClesConfig && window.champisClesConfig.apiBase) || "https://champis.net";
+    return (window.champisClesConfig && window.champisClesConfig.apiBase) || "https://api.mycolim.fr";
+}
+
+// Une adresse de l'API ("/keys/…") ou une adresse internet complète.
+export function apiUrl(path) {
+    return new URL(path, apiBase().replace(/\/*$/, "/")).href;
+}
+
+// Le JSON d'une adresse de l'API ; null pour une 404.
+function getJson(path) {
+    return fetch(apiUrl(path), { headers: { Accept: "application/json" } }).then((res) => {
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    });
 }
 
 // Recherche insensible à la casse et aux accents : « cepe » trouve « Cèpe ».
@@ -53,18 +69,33 @@ function plural(count, one, many) {
     return `${count} ${count > 1 ? many : one}`;
 }
 
+// Auteurs et année : « Antonín, Noordeloos, 2010 ».
+function credits(key) {
+    return [...(key.authors ?? []), key.year].filter(Boolean).join(", ");
+}
+
+// Une clé de la liste : language est le nom affiché (« Français »), code son
+// code (« fr ») - le réglage du bloc ou du code court peut donner l'un ou
+// l'autre.
+function summary(key) {
+    return {
+        id: key.id,
+        title: key.title,
+        credits: credits(key),
+        language: key.languageName ?? null,
+        code: key.language ?? null,
+    };
+}
+
 // La liste, demandée une fois par page : le bloc et son aperçu dans
 // l'éditeur la partagent. Redemandée après une erreur.
 let keysRequest = null;
 
 export function loadKeys() {
     if (!keysRequest) {
-        keysRequest = fetch(`${apiBase()}/api/champis-keys`)
-            .then((res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res.json();
-            })
-            .then((json) => [...(json.data ?? [])].sort((a, b) => collator.compare(a.title, b.title)))
+        const query = ["format=source", "itemsPerPage=2000", ...LIST_FIELDS.map((field) => `properties[]=${field}`)].join("&");
+        keysRequest = getJson(`/keys?${query}`)
+            .then((list) => (list ?? []).map(summary).sort((a, b) => collator.compare(a.title, b.title)))
             .catch((error) => {
                 keysRequest = null;
                 throw error;
@@ -114,6 +145,12 @@ export function languagesOf(keys) {
         .sort((a, b) => rank(a.language) - rank(b.language) || collator.compare(a.language, b.language));
 }
 
+// La langue réglée, en nom affiché : « fr » devient « Français ».
+function languageName(keys, language) {
+    const key = language && keys.find((item) => item.code === language);
+    return key ? key.language : language;
+}
+
 // Icônes (Material Symbols), en ligne : pas de police d'icônes à charger.
 const ICONS = {
     back: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
@@ -122,6 +159,7 @@ const ICONS = {
     more: "M12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z",
     flag: "M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z",
     external: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
+    download: "M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z",
 };
 
 function Icon({ name }) {
@@ -162,14 +200,19 @@ function paragraphs(text) {
     return parts.length ? parts : [text ?? ""];
 }
 
-// Un lien ouvrable : une adresse internet. Les clés .cle nomment parfois un
-// fichier qui les accompagnait, absent ici.
-function isWebLink(target) {
-    return target.type === "link" && target.external && /^https?:\/\//i.test(target.value ?? "");
-}
-
 function leads(target) {
     return target.type === "step" || target.type === "section";
+}
+
+// Où mène un lien (target.type "link") : une autre clé (key), une figure ou
+// un autre fichier joint servis par l'API, ou une adresse internet. Null
+// quand le fichier qu'il nomme manque au dépôt des clés.
+function linkOf(target) {
+    if (target.type !== "link") return null;
+    if (target.key) return { kind: "key", id: target.key };
+    if (!target.url) return null;
+    if (target.external) return /^https?:\/\//i.test(target.url) ? { kind: "web", href: target.url } : null;
+    return { kind: IMAGE.test(target.url) ? "image" : "file", href: apiUrl(target.url) };
 }
 
 // Un choix vu dans le parcours : sa première ligne.
@@ -177,31 +220,67 @@ function firstLine(choice) {
     return paragraphs(choice.text)[0];
 }
 
+// L'identifiant de la clé dans l'adresse (#cle-…), ou null.
+function hashId() {
+    const match = window.location.hash.match(HASH);
+    return match ? match[1] : null;
+}
+
+// Combien de clés ce widget a ouvertes depuis la liste : autant de pas à
+// reculer dans l'historique pour y revenir.
+function depth() {
+    return (window.history.state && window.history.state.champisCles) || 0;
+}
+
+// Un clic à laisser au navigateur : nouvel onglet, nouvelle fenêtre…
+function isModified(event) {
+    return event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+}
+
 export function Cles({ language = "", routing = true }) {
     const { keys, status, reload } = useKeys();
     const [search, setSearch] = useState("");
+    // La langue réglée (bloc, code court), en nom affiché une fois la liste
+    // chargée ; aussi quand le réglage change dans l'éditeur.
+    const initialLanguage = useMemo(() => languageName(keys, language), [keys, language]);
     const [filter, setFilter] = useState(language);
+    useEffect(() => setFilter(initialLanguage), [initialLanguage]);
     const [shownCount, setShownCount] = useState(PAGE_SIZE);
-    // Le réglage changé dans l'éditeur (aperçu du bloc).
-    useEffect(() => setFilter(language), [language]);
 
-    const [openId, setOpenId] = useState(() => {
-        const match = routing && window.location.hash.match(HASH);
-        return match ? Number(match[1]) : null;
-    });
-    // Ouverte depuis la liste (une entrée de l'historique à retirer en
-    // revenant), plutôt qu'arrivée par une adresse en #cle-N.
-    const openedHere = useRef(false);
+    const [openId, setOpenId] = useState(() => (routing ? hashId() : null));
     const rootRef = useRef(null);
+    // « Toutes les clés » recule dans l'historique : vrai jusqu'à l'arrivée.
+    const closing = useRef(false);
+
+    // La liste, dans une nouvelle entrée de l'historique.
+    const toList = () => {
+        window.history.pushState(null, "", window.location.pathname + window.location.search);
+        setOpenId(null);
+    };
 
     useEffect(() => {
         if (!routing) return undefined;
-        const onHashChange = () => {
-            const match = window.location.hash.match(HASH);
-            setOpenId(match ? Number(match[1]) : null);
+        // Précédent, Suivant, ou une adresse en #cle-… tapée ou collée.
+        const sync = () => {
+            const id = hashId();
+            // Arrivé sur la page par l'adresse d'une clé, puis une autre
+            // ouverte depuis celle-ci : en reculant, on retombe sur la
+            // première, pas sur la liste.
+            if (closing.current) {
+                closing.current = false;
+                if (id !== null) {
+                    toList();
+                    return;
+                }
+            }
+            setOpenId(id);
         };
-        window.addEventListener("hashchange", onHashChange);
-        return () => window.removeEventListener("hashchange", onHashChange);
+        window.addEventListener("popstate", sync);
+        window.addEventListener("hashchange", sync);
+        return () => {
+            window.removeEventListener("popstate", sync);
+            window.removeEventListener("hashchange", sync);
+        };
     }, [routing]);
 
     // Le haut du widget à l'écran quand la clé s'ouvre ou change d'étape, si
@@ -219,35 +298,36 @@ export function Cles({ language = "", routing = true }) {
         mounted.current = true;
     }, [openId, toTop]);
 
+    // Depuis la liste ou depuis une clé qui en appelle une autre.
     const open = (event, id) => {
-        openedHere.current = true;
-        // Sur le site, le lien #cle-N fait le reste (hashchange).
-        if (!routing) {
-            event.preventDefault();
-            setOpenId(id);
-        }
+        if (event && isModified(event)) return;
+        event?.preventDefault();
+        if (routing) window.history.pushState({ champisCles: depth() + 1 }, "", `#cle-${id}`);
+        setOpenId(id);
     };
 
     const close = () => {
         if (!routing) {
             setOpenId(null);
-        } else if (openedHere.current) {
-            openedHere.current = false;
-            window.history.back();
+        } else if (depth() > 0) {
+            // Revenir là d'où la première clé a été ouverte (popstate).
+            closing.current = true;
+            window.history.go(-depth());
         } else {
-            window.history.pushState(null, "", window.location.pathname + window.location.search);
-            setOpenId(null);
+            // Arrivé directement sur la clé par son adresse.
+            toList();
         }
     };
 
     const languages = useMemo(() => languagesOf(keys), [keys]);
 
-    // Cherchée dans le titre, l'auteur et la langue, dans la langue choisie.
+    // Cherchée dans le titre, les auteurs, l'année et la langue, dans la
+    // langue choisie.
     const list = useMemo(() => {
         const terms = normalize(search).split(/\s+/).filter(Boolean);
         return keys.filter((key) => {
-            if (filter && key.language !== filter) return false;
-            const text = normalize(`${key.title} ${key.author ?? ""} ${key.language ?? ""}`);
+            if (filter && key.language !== filter && key.code !== filter) return false;
+            const text = normalize(`${key.title} ${key.credits} ${key.language ?? ""}`);
             return terms.every((term) => text.includes(term));
         });
     }, [keys, search, filter]);
@@ -255,7 +335,7 @@ export function Cles({ language = "", routing = true }) {
     if (openId !== null) {
         return (
             <div className="champis-cles-root" ref={rootRef}>
-                <KeyView key={openId} id={openId} onClose={close} onStep={toTop} />
+                <KeyView key={openId} id={openId} onClose={close} onStep={toTop} onOpenKey={open} />
             </div>
         );
     }
@@ -271,7 +351,7 @@ export function Cles({ language = "", routing = true }) {
     if (status === "error") {
         return (
             <div className="champis-cles-root" ref={rootRef}>
-                <p>Les clés de détermination n'ont pas pu être chargées depuis champis.net.</p>
+                <p>Les clés de détermination n'ont pas pu être chargées.</p>
                 <button type="button" className="champis-cles-button" onClick={reload}>
                     Réessayer
                 </button>
@@ -324,7 +404,7 @@ export function Cles({ language = "", routing = true }) {
             ) : (
                 <ul className="champis-cles-list">
                     {shown.map((key) => {
-                        const details = [key.author, key.language].filter(Boolean).join(" · ");
+                        const details = [key.credits, key.language].filter(Boolean).join(" · ");
                         return (
                             <li key={key.id}>
                                 <a href={`#cle-${key.id}`} onClick={(event) => open(event, key.id)}>
@@ -355,17 +435,27 @@ export function Cles({ language = "", routing = true }) {
     );
 }
 
-// Les clés déjà ouvertes sur la page : revenir à une clé ne la redemande pas.
+// Les clés déjà ouvertes sur la page : revenir à une clé ne la redemande
+// pas. { key, content }, content null pour une clé qui ne se parcourt pas.
 const keyCache = new Map();
 
-function start(key) {
-    return key ? { section: key.content.startSection, step: "1" } : null;
+function start(loaded) {
+    return loaded && loaded.content ? { section: loaded.content.startSection, step: "1" } : null;
+}
+
+// Une clé et ses étapes ; null si elle n'existe pas.
+function loadKey(id) {
+    return getJson(`/keys/${encodeURIComponent(id)}`).then((key) => {
+        if (!key) return null;
+        if (!key.readable) return { key, content: null };
+        return getJson(`/keys/${encodeURIComponent(id)}/content`).then((content) => ({ key, content }));
+    });
 }
 
 // Une clé, de sa première étape à un résultat. Une autre clé est un autre
 // KeyView (key={openId} dans Cles).
-function KeyView({ id, onClose, onStep }) {
-    const [key, setKey] = useState(() => keyCache.get(id) ?? null);
+function KeyView({ id, onClose, onStep, onOpenKey }) {
+    const [loaded, setLoaded] = useState(() => keyCache.get(id) ?? null);
     // loading | ready | notFound | error
     const [status, setStatus] = useState(() => (keyCache.has(id) ? "ready" : "loading"));
     // Où on en est : { section, step }.
@@ -379,22 +469,16 @@ function KeyView({ id, onClose, onStep }) {
         if (keyCache.has(id)) return undefined;
         let current = true;
         setStatus("loading");
-        fetch(`${apiBase()}/api/champis-keys/${id}`)
-            .then((res) => {
-                // 404 : pas une clé libre de champis.net.
-                if (res.status === 404) return null;
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res.json();
-            })
-            .then((json) => {
+        loadKey(id)
+            .then((result) => {
                 if (!current) return;
-                if (!json || !json.data) {
+                if (!result) {
                     setStatus("notFound");
                     return;
                 }
-                keyCache.set(id, json.data);
-                setKey(json.data);
-                setPosition(start(json.data));
+                keyCache.set(id, result);
+                setLoaded(result);
+                setPosition(start(result));
                 setStatus("ready");
             })
             .catch(() => current && setStatus("error"));
@@ -418,7 +502,7 @@ function KeyView({ id, onClose, onStep }) {
         const { target } = choice;
         const next = target.type === "section" ? { section: target.value, step: "1" } : { section: position.section, step: target.value };
         // Quelques clés renvoient à une étape qui n'existe pas.
-        if (!key.content.sections[next.section]?.steps?.[next.step]) {
+        if (!loaded.content.sections[next.section]?.steps?.[next.step]) {
             setMissing(true);
             return;
         }
@@ -447,11 +531,7 @@ function KeyView({ id, onClose, onStep }) {
         return (
             <>
                 {back}
-                <p>
-                    {status === "notFound"
-                        ? "Cette clé n'existe pas ou n'est pas en accès libre sur champis.net."
-                        : "Cette clé n'a pas pu être chargée depuis champis.net."}
-                </p>
+                <p>{status === "notFound" ? "Cette clé n'existe pas ou n'est plus publiée." : "Cette clé n'a pas pu être chargée."}</p>
                 {status === "error" && (
                     <button type="button" className="champis-cles-button" onClick={load}>
                         Réessayer
@@ -461,22 +541,46 @@ function KeyView({ id, onClose, onStep }) {
         );
     }
 
-    const { content } = key;
-    const section = content.sections[position.section];
-    const choices = section?.steps?.[position.step] ?? [];
-    const details = [key.author, key.language].filter(Boolean).join(" · ");
-    const sectionTitle = position.step === "1" ? section?.title : null;
+    const { key, content } = loaded;
+    const details = [credits(key), key.languageName].filter(Boolean).join(" · ");
 
-    return (
+    const header = (
         <>
             {back}
             <h3 className="champis-cles-title">{key.title}</h3>
             <p className="champis-cles-muted champis-cles-details">
                 {details && `${details} · `}
-                <a href={`${apiBase()}/d/${key.id}`} target="_blank" rel="noopener noreferrer">
-                    Voir sur champis.net
+                <a href={apiUrl(key.downloadUrl)} download={key.fileName}>
+                    Télécharger pour Mycoclé
                 </a>
             </p>
+        </>
+    );
+
+    // Une clé au format codé de Mycoclé (souvent appelée par une autre).
+    if (!content) {
+        return (
+            <>
+                {header}
+                <p>Cette clé est au format codé de Mycoclé : elle ne se parcourt pas ici, mais s'ouvre dans le logiciel.</p>
+                <a className="champis-cles-button" href={apiUrl(key.downloadUrl)} download={key.fileName}>
+                    <Icon name="download" />
+                    Télécharger la clé
+                </a>
+                <p className="champis-cles-muted champis-cles-source">
+                    <Source />
+                </p>
+            </>
+        );
+    }
+
+    const section = content.sections[position.section];
+    const choices = section?.steps?.[position.step] ?? [];
+    const sectionTitle = position.step === "1" ? section?.title : null;
+
+    return (
+        <>
+            {header}
             {made.length === 0 && content.title && content.title !== key.title && <p className="champis-cles-muted">{content.title}</p>}
 
             {made.length > 0 && (
@@ -509,7 +613,7 @@ function KeyView({ id, onClose, onStep }) {
                 <ul className="champis-cles-choices">
                     {choices.map((choice, index) => (
                         <li key={`${position.section}-${position.step}-${index}`}>
-                            <Choice choice={choice} onChoose={() => choose(choice)} />
+                            <Choice choice={choice} onChoose={() => choose(choice)} onOpenKey={onOpenKey} />
                         </li>
                     ))}
                 </ul>
@@ -530,9 +634,10 @@ function KeyView({ id, onClose, onStep }) {
     );
 }
 
-function Choice({ choice, onChoose }) {
+function Choice({ choice, onChoose, onOpenKey }) {
     const { target } = choice;
     const texts = paragraphs(choice.text);
+    const link = linkOf(target);
 
     const body = (
         <span className="champis-cles-choice-text">
@@ -569,8 +674,25 @@ function Choice({ choice, onChoose }) {
     return (
         <div className="champis-cles-choice champis-cles-choice--end">
             {body}
-            {isWebLink(target) && (
-                <a href={target.value} target="_blank" rel="noopener noreferrer" className="champis-cles-open-link">
+            {link?.kind === "key" && (
+                <a href={`#cle-${link.id}`} onClick={(event) => onOpenKey(event, link.id)} className="champis-cles-open-link">
+                    <Icon name="next" />
+                    Ouvrir cette clé
+                </a>
+            )}
+            {link?.kind === "image" && (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="champis-cles-figure">
+                    <img src={link.href} alt={target.value} loading="lazy" />
+                </a>
+            )}
+            {link?.kind === "file" && (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="champis-cles-open-link" title={target.value}>
+                    <Icon name="external" />
+                    Ouvrir le document
+                </a>
+            )}
+            {link?.kind === "web" && (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="champis-cles-open-link">
                     <Icon name="external" />
                     Ouvrir le lien
                 </a>
