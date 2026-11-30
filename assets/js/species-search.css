@@ -1,0 +1,158 @@
+/*
+ * Styles de la recherche d'espèce (species-search.jsx), embarqués dans
+ * species-search.js et ajoutés une fois à la page. Le thème donne sa police
+ * et ses couleurs ; le champ et la liste des suggestions sont fixés ici,
+ * comme ceux de la liste d'une exposition (expo.css) : tous les thèmes ne
+ * s'en chargent pas.
+ */
+
+.champis-species-search-root {
+    font-size: clamp(14px, 1em, 18px);
+    line-height: 1.5;
+    text-align: left;
+    margin: 0;
+}
+
+/* Le libellé, suivi du bouton « ? » de l'aide. */
+.champis-species-search-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    margin: 0 0 0.35em;
+}
+
+.champis-species-search-label {
+    margin: 0;
+    font-weight: 600;
+}
+
+.champis-species-search-root .champis-species-search-help-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.champis-species-search-root .champis-species-search-help-toggle:hover,
+.champis-species-search-root .champis-species-search-help-toggle[aria-expanded="true"] {
+    opacity: 1;
+}
+
+.champis-species-search-help-toggle svg {
+    width: 1.25em;
+    height: 1.25em;
+    fill: currentColor;
+}
+
+.champis-species-search-help {
+    max-width: 32em;
+    margin: 0 0 0.6em;
+    padding: 0.6em 0.9em;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.champis-species-search-root .champis-species-search-help p {
+    margin: 0.35em 0;
+}
+
+.champis-species-search-root .champis-species-search-help .champis-species-search-help-title {
+    margin-top: 0;
+    font-weight: 600;
+}
+
+.champis-species-search-help kbd {
+    padding: 0.05em 0.35em;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.95em;
+    background: rgba(128, 128, 128, 0.1);
+}
+
+/* La liste des suggestions sous le champ, par-dessus la suite de la page. */
+.champis-species-search-field {
+    position: relative;
+    max-width: 32em;
+}
+
+/* Pas de couleur de texte ni de fond pour le champ : ceux du navigateur
+   restent lisibles l'un sur l'autre, y compris sur un thème sombre. */
+.champis-species-search-field input[type="search"] {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 2.75em;
+    margin: 0;
+    padding: 0.45em 0.75em;
+    border: 1px solid rgba(128, 128, 128, 0.6);
+    border-radius: 4px;
+    font: inherit;
+}
+
+/* Plus précis que les listes du thème (retrait, puces, marges). */
+.champis-species-search-root .champis-species-search-list {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    max-height: min(22em, 60vh);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25em 0;
+    padding-inline-start: 0;
+    list-style: none;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.champis-species-search-root .champis-species-search-list[hidden] {
+    display: none;
+}
+
+.champis-species-search-root .champis-species-search-list li {
+    margin: 0;
+    padding: 0;
+}
+
+.champis-species-search-list a {
+    display: block;
+    padding: 0.4em 0.75em;
+    color: inherit;
+    text-decoration: none;
+}
+
+.champis-species-search-list li.is-active a,
+.champis-species-search-list a:hover {
+    background: rgba(128, 128, 128, 0.15);
+}
+
+.champis-species-search-extra {
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+
+.champis-species-search-root .champis-species-search-status {
+    min-height: 1.5em;
+    margin: 0.35em 0 0;
+    opacity: 0.8;
+    font-size: 0.9em;
+}
+
+.champis-species-search-root .champis-species-search-status:empty {
+    min-height: 0;
+}

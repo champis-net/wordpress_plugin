@@ -1,0 +1,125 @@
+/*
+ * La fiche d'une espèce (bloc « Fiche espèce champis.net »), sur le site.
+ * Le thème donne sa police, ses couleurs et ses titres ; ici, seulement la
+ * mise en page : les cadres (référentiels, systématique, taxons enfants,
+ * synonymes) côte à côte sur un grand écran, l'un sous l'autre sur un
+ * téléphone.
+ */
+
+.champis-species {
+	container-type: inline-size;
+}
+
+.champis-species > * + * {
+	margin-block-start: 1.25em;
+}
+
+.champis-species .champis-species-kind {
+	margin-block-end: 0;
+	font-size: 0.8em;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+.champis-species .champis-species-name {
+	margin-block-start: 0.25em;
+	font-size: 1.5em;
+	line-height: 1.25;
+}
+
+.champis-species .champis-species-vernacular {
+	margin-block-start: 0.25em;
+	font-size: 1.15em;
+}
+
+.champis-species-author {
+	font-size: 0.85em;
+	font-weight: normal;
+	opacity: 0.8;
+}
+
+.champis-species .champis-species-note {
+	padding: 0.6em 0.9em;
+	border-inline-start: 3px solid currentColor;
+	background: rgba(128, 128, 128, 0.08);
+}
+
+/* Les titres des parties, plus petits que ceux d'un article. */
+.champis-species h2 {
+	margin: 0 0 0.5em;
+	font-size: 1.2em;
+	line-height: 1.3;
+}
+
+.champis-species ul {
+	margin: 0;
+	padding-inline-start: 1.1em;
+}
+
+.champis-species li + li {
+	margin-block-start: 0.2em;
+}
+
+.champis-species-details,
+.champis-species-source {
+	opacity: 0.8;
+}
+
+/* Les photos d'une liste, en une rangée de miniatures sous son nom. */
+.champis-species-photos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	margin-block: 0.4em 0.6em;
+}
+
+.champis-species-photos a {
+	display: block;
+	line-height: 0;
+}
+
+.champis-species-photos img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 5.5em;
+	border-radius: 4px;
+	object-fit: cover;
+}
+
+.champis-species-boxes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
+	gap: 1.25em;
+	align-items: start;
+}
+
+.champis-species-box {
+	min-width: 0;
+	padding: 1em 1.1em;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border-radius: 6px;
+	overflow-wrap: anywhere;
+}
+
+.champis-species-box ul {
+	padding-inline-start: 0;
+	list-style: none;
+}
+
+.champis-species-box details {
+	margin-block-start: 0.5em;
+}
+
+.champis-species-box summary {
+	cursor: pointer;
+}
+
+.champis-species-box details ul {
+	margin-block-start: 0.4em;
+}
+
+.champis-species .champis-species-search {
+	margin-block-start: 2em;
+}

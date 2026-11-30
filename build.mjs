@@ -1,11 +1,13 @@
 // Build des scripts du plugin : npm run build
 //
-// - expo.js, events.js et cles.js utilisent le React fourni par WordPress (scripts
-//   'react', 'react-dom' et 'react-jsx-runtime', WordPress 6.6+) au lieu
-//   d'embarquer leur propre copie (~170 Ko de moins chacun).
-// - expo.js et cles.js n'ont pas de bibliothèque d'interface, et leurs
-//   styles (assets/js/expo.css, assets/js/cles.css) y sont embarqués comme
-//   texte (loader "text") : un seul fichier à charger.
+// - expo.js, events.js, cles.js et species-search.js utilisent le React
+//   fourni par WordPress (scripts 'react', 'react-dom' et
+//   'react-jsx-runtime', WordPress 6.6+) au lieu d'embarquer leur propre
+//   copie (~170 Ko de moins chacun).
+// - expo.js, cles.js et species-search.js n'ont pas de bibliothèque
+//   d'interface, et leurs styles (assets/js/expo.css, cles.css,
+//   species-search.css) y sont embarqués comme texte (loader "text") : un
+//   seul fichier à charger.
 
 import * as esbuild from "esbuild";
 
@@ -43,4 +45,5 @@ await Promise.all([
     esbuild.build({ ...common, entryPoints: ["assets/js/expo.jsx"], outfile: "assets/dist/expo.js", plugins: [wpReact] }),
     esbuild.build({ ...common, entryPoints: ["assets/js/events.jsx"], outfile: "assets/dist/events.js", plugins: [wpReact] }),
     esbuild.build({ ...common, entryPoints: ["assets/js/cles.jsx"], outfile: "assets/dist/cles.js", plugins: [wpReact] }),
+    esbuild.build({ ...common, entryPoints: ["assets/js/species-search.jsx"], outfile: "assets/dist/species-search.js", plugins: [wpReact] }),
 ]);

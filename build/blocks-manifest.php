@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/cles',
-		'version' => '3.6.0',
+		'version' => '3.7.0',
 		'title' => 'Clés de détermination champis.net',
 		'category' => 'widgets',
 		'description' => 'Les clés de détermination Mycoclé, à chercher par titre, auteur ou langue et à parcourir choix après choix.',
@@ -34,11 +34,45 @@ return array(
 		'viewScript' => 'champis-cles',
 		'render' => 'file:./render.php'
 	),
+	'espece' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'champis-net/espece',
+		'version' => '3.7.0',
+		'title' => 'Fiche espèce champis.net',
+		'category' => 'widgets',
+		'description' => 'Fait de cette page celle des fiches espèces : /species/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d\'une espèce de champis.net, et vos expositions qui l\'ont présentée. Sans espèce, la page affiche la recherche.',
+		'keywords' => array(
+			'champignons',
+			'mycologie',
+			'espèce',
+			'synonymes',
+			'champis'
+		),
+		'attributes' => array(
+			'showName' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'multiple' => false,
+			'align' => array(
+				'wide'
+			)
+		),
+		'textdomain' => 'champis-net',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'champis-species-search',
+		'render' => 'file:./render.php'
+	),
 	'evenements' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/evenements',
-		'version' => '3.6.0',
+		'version' => '3.7.0',
 		'title' => 'Événements champis.net',
 		'category' => 'widgets',
 		'icon' => 'calendar-alt',
@@ -72,7 +106,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/expo',
-		'version' => '3.6.0',
+		'version' => '3.7.0',
 		'title' => 'Exposition champis.net',
 		'category' => 'widgets',
 		'description' => 'La liste des espèces d\'une exposition de votre société sur champis.net : recherche, tri, photos, exports Excel et PDF.',
@@ -102,6 +136,37 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'viewScript' => 'champis-expo',
+		'render' => 'file:./render.php'
+	),
+	'recherche-espece' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'champis-net/recherche-espece',
+		'version' => '3.7.0',
+		'title' => 'Recherche d\'espèce champis.net',
+		'category' => 'widgets',
+		'icon' => 'search',
+		'description' => 'Un champ pour chercher une espèce par son nom scientifique, qui mène à sa fiche sur votre site : noms, référentiels, synonymes et vos expositions qui l\'ont présentée.',
+		'keywords' => array(
+			'champignons',
+			'mycologie',
+			'espèce',
+			'recherche',
+			'champis'
+		),
+		'attributes' => array(
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Chercher une espèce'
+			)
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'textdomain' => 'champis-net',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'viewScript' => 'champis-species-search',
 		'render' => 'file:./render.php'
 	)
 );

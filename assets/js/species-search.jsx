@@ -1,0 +1,27 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { SpeciesSearch } from "./species-search-widget.jsx";
+import styles from "./species-search.css";
+
+// Sur le site : la recherche d'espèce dans chaque <div
+// class="champis-species-search" data-species-url="…/species/{id}/{slug}/">,
+// que la page vienne du bloc « Recherche d'espèce champis.net » ou de la
+// page porteuse des fiches (render.php des deux blocs, puis
+// champis_net_species_search_html()). Voir species-search-widget.jsx.
+
+function addStyles() {
+    if (document.getElementById("champis-species-search-styles")) return;
+    const style = document.createElement("style");
+    style.id = "champis-species-search-styles";
+    style.textContent = styles;
+    document.head.appendChild(style);
+}
+
+document.querySelectorAll(".champis-species-search").forEach((domContainer) => {
+    const urlTemplate = domContainer.getAttribute("data-species-url");
+    if (!urlTemplate) return;
+    addStyles();
+    createRoot(domContainer).render(
+        <SpeciesSearch urlTemplate={urlTemplate} label={domContainer.getAttribute("data-label") || undefined} />,
+    );
+});

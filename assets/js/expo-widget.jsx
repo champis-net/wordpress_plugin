@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { speciesUrl } from "./species-url.js";
 
 // Liste des espèces d'une exposition du forum champis.net : code court
 // [champis-expo-N] (expo.jsx, qui ajoute aussi expo.css à la page) et
@@ -27,6 +28,14 @@ const PAGE_SIZE = 20;
 
 function apiBase() {
     return (window.champisExpoConfig && window.champisExpoConfig.apiBase) || "https://champis.net";
+}
+
+// La fiche de l'espèce : sur le site s'il en a (champisExpoConfig.speciesUrl,
+// ajouté par champis_net_expo_species_links()), sinon sur champis.net.
+function speciesHref(finding) {
+    const template = window.champisExpoConfig && window.champisExpoConfig.speciesUrl;
+    const { gbifId, speciesDisplay } = finding.attributes;
+    return template ? speciesUrl(template, gbifId, speciesDisplay?.canonicalName) : `${apiBase()}/species/${gbifId}`;
 }
 
 // Recherche insensible à la casse et aux accents : « cepe » trouve « Cèpe ».
@@ -356,7 +365,7 @@ function Row({ finding, hasNumbers, hasPhotos, onPhoto, onNote }) {
             <td>
                 {species ? (
                     <>
-                        <a href={`${apiBase()}/species/${finding.attributes.gbifId}`}>
+                        <a href={speciesHref(finding)}>
                             <i>{species.canonicalName}</i>
                         </a>
                         {author && ` ${author}`}

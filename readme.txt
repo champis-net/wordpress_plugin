@@ -4,18 +4,19 @@ Tags: champignons, mycologie, événements, exposition, société
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 3.6.0
+Stable tag: 3.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Affiche sur votre site les prochains événements mycologiques et les espèces de vos expositions depuis champis.net, et les clés de détermination Mycoclé.
+Affiche sur votre site les prochains événements mycologiques, les espèces de vos expositions et des fiches espèces depuis champis.net, et les clés de détermination Mycoclé.
 
 == Description ==
 
-[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec trois blocs ou de simples codes courts :
+[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec des blocs ou de simples codes courts :
 
 * **les prochains événements mycologiques** (expositions, sorties, journées d'étude...) annoncés sur champis.net ;
 * **la liste des espèces d'une exposition** saisie par votre société sur champis.net ;
+* **des fiches espèces** sur votre site, avec leur recherche : noms, référentiels, systématique et synonymes de champis.net, et les listes de votre société où l'espèce figure, avec leurs photos ;
 * **les clés de détermination Mycoclé** de G. Fannechère, à parcourir choix après choix.
 
 L'affichage reprend la police et les couleurs de votre thème, et s'adapte aux petits écrans.
@@ -39,6 +40,23 @@ La liste comprend :
 * un diaporama de toutes les photos de la liste, à partir de la première ou de celle d'une espèce (flèches de l'écran ou du clavier, glissement du doigt), légendées de leur numéro, nom scientifique et nom vernaculaire ;
 * des liens pour télécharger la liste complète au format Excel ou PDF, préparée par champis.net.
 
+Si votre site affiche les fiches espèces (voir plus bas), les noms d'espèces de la liste y mènent ; sinon, à leur page sur champis.net.
+
+= Fiches espèces et recherche d'espèce =
+
+Pour les sites que champis.net autorise : une société au moins y a des expositions et a ajouté l'adresse du site à ses « Domaines autorisés (partage externe) » (voir la FAQ). Sur les autres sites, ces deux blocs n'affichent rien.
+
+Le bloc « Fiche espèce champis.net » se place dans une page, par exemple « Espèces » : l'adresse `/species/{numéro}/{nom}/` du site (par exemple `/species/8168319/amanita-muscaria/`, le numéro de l'espèce sur champis.net) affiche alors cette page avec la fiche de l'espèce, dans la mise en page de votre thème. Le nom de l'espèce en devient le titre. La fiche comprend :
+
+* son rang et son statut, ses noms français, son basionyme ;
+* « Dans nos listes » : les expositions et sorties de votre société où elle figure (sous son nom ou un synonyme), avec leurs dates, leur numéro et leurs photos ; chacune mène à la page du site qui la montre (bloc Exposition ou code court), sinon à champis.net ;
+* ses référentiels (GBIF, INPN, Species Fungorum, MycoBank, MycoDB), sa systématique, ses taxons enfants et ses synonymes ;
+* une recherche pour passer à une autre espèce.
+
+Ouverte sans espèce, la page affiche la recherche. L'adresse d'un synonyme affiche la fiche du nom accepté. Les moteurs de recherche n'indexent que les fiches des espèces qui figurent dans vos listes.
+
+Le bloc « Recherche d'espèce champis.net » se place où vous voulez (page, barre latérale) : il propose les espèces de champis.net dès 3 lettres et mène à leur fiche. Comme sur champis.net, on tape le début du genre puis de l'espèce (« ama musca » pour *Amanita muscaria*), et le bouton « ? » l'explique. Son réglage « Libellé » change le texte au-dessus du champ.
+
 = Prochains événements =
 
 Le bloc « Événements champis.net » affiche les prochains événements : dates, titre (avec un lien vers l'annonce sur champis.net), lieu et lien vers le site de l'événement. Leur nombre se règle dans le bloc, de 1 à 50 (10 par défaut).
@@ -61,7 +79,7 @@ Les clés au format codé de Mycoclé, qu'on ne peut que télécharger, ne sont 
 == Installation ==
 
 1. Installez l'extension depuis le menu Extensions > Ajouter une extension (recherchez « Champis.net »), puis activez-la.
-2. Dans une page ou un article, ajoutez le bloc « Exposition champis.net », « Événements champis.net » ou « Clés de détermination champis.net » (cherchez « champis » dans l'outil d'insertion), puis choisissez l'exposition, le nombre d'événements ou la langue des clés dans le bloc.
+2. Dans une page ou un article, ajoutez le bloc « Exposition champis.net », « Événements champis.net » ou « Clés de détermination champis.net » (cherchez « champis » dans l'outil d'insertion), puis choisissez l'exposition, le nombre d'événements ou la langue des clés dans le bloc. Pour les fiches espèces, ajoutez le bloc « Fiche espèce champis.net » à une page (par exemple « Espèces »), puis, si vous le souhaitez, le bloc « Recherche d'espèce champis.net » ailleurs sur le site.
 3. Enregistrez : la liste s'affiche sur la page publiée.
 
 Les codes courts `[champis-expo-N]`, `[champis-evenements]` et `[champis-cles]` restent disponibles, dans un bloc « Code court ».
@@ -82,13 +100,21 @@ Ouvrez l'exposition sur champis.net : son numéro est à la fin de son adresse. 
 
 Vérifiez le numéro de l'exposition, puis les réglages de votre société sur champis.net : « Visible sans compte » doit être coché, et si « Domaines autorisés (partage externe) » est rempli, l'adresse de votre site doit y figurer (par exemple `https://www.exemple.ch`).
 
+= L'adresse /species/… d'une espèce affiche « page introuvable » =
+
+Vérifiez qu'une page publiée contient le bloc « Fiche espèce champis.net », et que votre site est autorisé : sur champis.net, votre société doit avoir des expositions, « Visible sans compte » coché et l'adresse du site dans ses « Domaines autorisés (partage externe) ». Si les adresses /species/… ne fonctionnent toujours pas, enregistrez une fois les réglages des permaliens (Réglages > Permaliens).
+
+= La recherche ne trouve pas « cèpe » ou « girolle » =
+
+Elle porte sur les noms scientifiques, comme sur champis.net : tapez le début du genre puis de l'espèce, par exemple « bol edu » pour *Boletus edulis*. La fiche affiche ensuite les noms français.
+
 = Combien de temps faut-il pour qu'une modification apparaisse sur mon site ? =
 
-Au plus 5 minutes : le navigateur de chaque visiteur garde la liste en mémoire pendant ce temps.
+Au plus 5 minutes pour la liste d'une exposition : le navigateur de chaque visiteur la garde en mémoire pendant ce temps. Une heure pour les listes d'une fiche espèce et un jour pour ses autres données, que le site garde en cache.
 
 = Les clés de détermination demandent-elles une autorisation ? =
 
-Non : les clés Mycoclé s'affichent sur tout site, sans réglage. Seules les expositions demandent que votre société autorise votre site sur champis.net.
+Non : les clés Mycoclé s'affichent sur tout site, sans réglage. Seules les expositions et les fiches espèces demandent que votre société autorise votre site sur champis.net.
 
 = Où obtenir de l'aide ? =
 
@@ -96,12 +122,17 @@ Le mode d'emploi de l'extension est sur champis.net : [Plugin WordPress](https:/
 
 == Services externes ==
 
-Les blocs et les codes courts lisent des données publiques, directement depuis le navigateur du visiteur. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur).
+Les blocs et les codes courts lisent des données publiques, directement depuis le navigateur du visiteur, sauf les fiches espèces, lues par le serveur du site. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur) et, pour la recherche d'espèce, le texte cherché.
 
-* **Le forum champis.net** (https://champis.net) : les expositions et les événements. Dans l'éditeur, le bloc « Exposition champis.net » lui envoie aussi l'adresse du site, pour connaître les expositions qui l'autorisent. Les noms d'espèces renvoient vers les pages espèces de champis.net. Conditions d'utilisation et confidentialité : https://champis.net
+* **Le forum champis.net** (https://champis.net) : les expositions, les événements et les espèces. Le site lui envoie son adresse, pour connaître les expositions qui l'autorisent (dans l'éditeur, et depuis le serveur pour les fiches espèces). Les fiches espèces sont demandées par le serveur du site et gardées en cache (une heure à un jour). La recherche d'espèce envoie à champis.net le texte que le visiteur tape. Conditions d'utilisation et confidentialité : https://champis.net
 * **L'API des clés Mycoclé** (https://api.mycolim.fr) : la liste des clés de détermination, puis chaque clé que le visiteur ouvre, ses figures et documents, et son fichier quand il le télécharge. Elle publie le catalogue du dépôt public https://github.com/Mycocle/cles ; les clés renvoient vers la page de Mycoclé, le logiciel dont elles viennent : https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 3.7.0 =
+* Nouveau bloc « Fiche espèce champis.net » : placé dans une page, il fait afficher à l'adresse `/species/{numéro}/{nom}/` du site la fiche d'une espèce de champis.net (noms, référentiels, systématique, taxons enfants, synonymes) et les listes de votre société où elle figure, avec leurs photos. Pour les sites que champis.net autorise, comme les expositions.
+* Nouveau bloc « Recherche d'espèce champis.net » : un champ qui propose les espèces de champis.net et mène à leur fiche sur le site.
+* Expositions : les noms d'espèces mènent à leur fiche sur le site, s'il en a, plutôt qu'à champis.net.
 
 = 3.6.0 =
 * Clés de détermination : elles viennent maintenant de l'API des clés Mycoclé (api.mycolim.fr), qui publie le catalogue du dépôt Mycocle/cles : plus de 730 clés à parcourir au lieu de 570, avec leurs auteurs, leur année et leur langue.
@@ -161,6 +192,9 @@ Les blocs et les codes courts lisent des données publiques, directement depuis 
 
 == Upgrade Notice ==
 
+= 3.7.0 =
+Fiches espèces et recherche d'espèce sur votre site, pour les sites que champis.net autorise. Ajoutez le bloc « Fiche espèce champis.net » à une page pour les activer.
+
 = 3.6.0 =
 Les clés de détermination viennent de l'API des clés Mycoclé (api.mycolim.fr) : plus de clés, avec leurs figures. Les liens partagés vers une clé (`#cle-` suivi d'un numéro) changent.
 
@@ -172,11 +206,11 @@ Nécessite WordPress 6.6. Nouveaux codes courts `[champis-expo-N]` et `[champis-
 
 == Développement ==
 
-Les widgets des codes courts sont dans `assets/js/` et sont compilés dans `assets/dist/` par esbuild (`build.mjs`). Les blocs sont dans `src/` et sont compilés dans `build/` par `@wordpress/scripts`, comme dans le tutoriel de WordPress. Une seule commande compile les deux :
+Les widgets des codes courts et la recherche d'espèce sont dans `assets/js/` et sont compilés dans `assets/dist/` par esbuild (`build.mjs`). Les fiches espèces (adresses, lecture de champis.net, affichage) sont dans `includes/species.php`. Les blocs sont dans `src/` et sont compilés dans `build/` par `@wordpress/scripts`, comme dans le tutoriel de WordPress. Une seule commande compile les deux :
 
     npm install
     npm run build
 
-`expo.js`, `events.js` et `cles.js` utilisent le React fourni par WordPress. Les styles de `expo.js` et `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) y sont embarqués. Dans l'éditeur, chaque bloc affiche le même composant (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
+`expo.js`, `events.js`, `cles.js` et `species-search.js` utilisent le React fourni par WordPress. Les styles de `expo.js` et `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) y sont embarqués. Dans l'éditeur, chaque bloc affiche le même composant (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
 
-Pour tester avec une autre instance du forum, définissez la constante `CHAMPIS_FLARUM_API_BASE` (par exemple dans `wp-config.php`) avant le chargement de l'extension ; pour une autre instance de l'API des clés (par exemple une copie locale de mycocle-api), la constante `CHAMPIS_CLES_API_BASE`.
+Pour tester avec une autre instance du forum, définissez la constante `CHAMPIS_FLARUM_API_BASE` (par exemple dans `wp-config.php`) avant le chargement de l'extension ; pour une autre instance de l'API des clés (par exemple une copie locale de mycocle-api), la constante `CHAMPIS_CLES_API_BASE`. Pour qu'une copie locale du site passe pour le vrai (expositions et fiches espèces autorisées), la constante `CHAMPIS_NET_SITE_ORIGIN` (par exemple `https://www.exemple.ch`).

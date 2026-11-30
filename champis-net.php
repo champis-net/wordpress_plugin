@@ -10,8 +10,8 @@
  * @wordpress-plugin
  * Plugin Name:       Champis.net
  * Plugin URI:        https://champis.net/article/2011478
- * Description:       Affiche les prochains événements mycologiques et la liste des espèces d'une exposition publiés sur le forum champis.net, et les clés de détermination Mycoclé.
- * Version:           3.6.0
+ * Description:       Affiche les prochains événements mycologiques et la liste des espèces d'une exposition publiés sur le forum champis.net, des fiches espèces avec leur recherche, et les clés de détermination Mycoclé.
+ * Version:           3.7.0
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat
@@ -60,6 +60,12 @@ if (! defined('CHAMPIS_FLARUM_API_BASE')) {
 if (! defined('CHAMPIS_CLES_API_BASE')) {
     define('CHAMPIS_CLES_API_BASE', 'https://api.mycolim.fr');
 }
+
+// L'adresse du site telle que champis.net la compare aux « Domaines
+// autorisés (partage externe) » d'une société : celle de sa page d'accueil.
+// Pour tester une copie locale du site (https://exemple.ddev.site) avec les
+// expositions et les fiches espèces du vrai site, définir cette constante
+// dans wp-config.php : define('CHAMPIS_NET_SITE_ORIGIN', 'https://www.exemple.ch');
 
 // La page d'aide de l'extension sur champis.net : liste des extensions
 // (champis_net_plugin_row_meta() plus bas), réglages des blocs
@@ -171,10 +177,61 @@ function champis_register_cles_react() {
 }
 add_action('init', 'champis_register_cles_react');
 
+// --- Fiches espèces et recherche d'espèce ---
+//
+// Les pages /species/{numéro}/ et leurs données : includes/species.php.
+// La recherche (species-search.js) : le bloc « Recherche d'espèce
+// champis.net », et la page porteuse des fiches. Elle interroge champis.net
+// depuis le navigateur (CORS ouvert aux sites autorisés,
+// AllowCorsForSpeciesSearch côté champis-flarum), et mène aux fiches du
+// site : leur adresse est dans l'attribut data-species-url de sa cible.
+require_once __DIR__ . '/includes/species.php';
+
+function champis_register_species_search() {
+    wp_register_script(
+        'champis-species-search',
+        plugin_dir_url(__FILE__) . 'assets/dist/species-search.js',
+        ['react', 'react-dom', 'react-jsx-runtime'],
+        filemtime(plugin_dir_path(__FILE__) . 'assets/dist/species-search.js'),
+        true
+    );
+    wp_localize_script('champis-species-search', 'champisSpeciesConfig', [
+        'apiBase' => CHAMPIS_FLARUM_API_BASE,
+    ]);
+}
+add_action('init', 'champis_register_species_search');
+
+// La règle d'adresse /species/ retirée avec l'extension : WordPress
+// recalcule ses règles au chargement suivant, sans elle.
+register_deactivation_hook(__FILE__, function () {
+    delete_option('rewrite_rules');
+    delete_option('champis_net_species_rules');
+});
+
+// Les noms d'espèces de la liste d'une exposition mènent aux fiches du
+// site plutôt qu'à champis.net, si le site en a : ajouté à
+// champisExpoConfig seulement sur les pages qui affichent une exposition,
+// juste avant que WordPress n'écrive les scripts du pied de page
+// (wp_footer, priorité 20).
+function champis_net_expo_species_links() {
+    if (! wp_script_is('champis-expo', 'enqueued') || ! champis_net_species_page_id() || ! champis_net_species_enabled()) {
+        return;
+    }
+
+    wp_add_inline_script(
+        'champis-expo',
+        'window.champisExpoConfig = Object.assign(window.champisExpoConfig || {}, ' . wp_json_encode(['speciesUrl' => champis_net_species_url_template()]) . ');',
+        'before'
+    );
+}
+add_action('wp_footer', 'champis_net_expo_species_links', 5);
+
 // --- Blocs ---
 //
 // « Exposition champis.net » (src/expo), « Événements champis.net »
-// (src/evenements) et « Clés de détermination champis.net » (src/cles),
+// (src/evenements), « Clés de détermination champis.net » (src/cles),
+// « Fiche espèce champis.net » (src/espece) et « Recherche d'espèce
+// champis.net » (src/recherche-espece),
 // compilés par @wordpress/scripts dans build/ avec
 // build/blocks-manifest.php (npm run build). Enregistrés comme le fait
 // @wordpress/create-block : la fonction de WordPress 6.8 si elle existe,
@@ -200,6 +257,10 @@ add_action('init', 'champis_net_register_blocks');
 // L'adresse du site (« https://www.exemple.ch »), telle que champis.net la
 // compare aux « Domaines autorisés (partage externe) » d'une société.
 function champis_net_site_origin() {
+    if (defined('CHAMPIS_NET_SITE_ORIGIN')) {
+        return rtrim(strtolower((string) CHAMPIS_NET_SITE_ORIGIN), '/');
+    }
+
     $parts = wp_parse_url(home_url());
     if (empty($parts['scheme']) || empty($parts['host'])) {
         return '';
@@ -210,10 +271,26 @@ function champis_net_site_origin() {
     return strtolower($parts['scheme'] . '://' . $parts['host'] . $port);
 }
 
+// La configuration des blocs des fiches espèces dans l'éditeur : l'adresse
+// du site, pour demander à champis.net si ce site est autorisé, et la page
+// porteuse des fiches.
+function champis_net_species_editor_config() {
+    $page_id = champis_net_species_page_id();
+
+    return [
+        'apiBase' => CHAMPIS_FLARUM_API_BASE,
+        'siteOrigin' => champis_net_site_origin(),
+        'speciesUrl' => champis_net_species_url_template(),
+        'speciesPageId' => $page_id,
+        'speciesPageTitle' => $page_id ? get_the_title($page_id) : '',
+    ];
+}
+
 // Dans l'éditeur, les blocs montrent les vrais widgets en aperçu : ils
 // lisent la même configuration que sur le site, sous le même nom. Le bloc
 // des expositions reçoit aussi l'adresse du site, pour demander à
-// champis.net les expositions autorisées sur ce site.
+// champis.net les expositions autorisées sur ce site ; ceux des fiches
+// espèces aussi (champis_net_species_editor_config()).
 function champis_net_configure_block_editor() {
     $registry = WP_Block_Type_Registry::get_instance();
     $configs = [
@@ -227,6 +304,8 @@ function champis_net_configure_block_editor() {
         'champis-net/cles' => ['champisClesConfig', [
             'apiBase' => CHAMPIS_CLES_API_BASE,
         ]],
+        'champis-net/espece' => ['champisSpeciesConfig', champis_net_species_editor_config()],
+        'champis-net/recherche-espece' => ['champisSpeciesConfig', champis_net_species_editor_config()],
     ];
 
     foreach ($configs as $block_name => list($object_name, $config)) {

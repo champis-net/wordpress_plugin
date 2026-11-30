@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "champis-net/recherche-espece",
+  "version": "3.7.0",
+  "title": "Recherche d'espèce champis.net",
+  "category": "widgets",
+  "icon": "search",
+  "description": "Un champ pour chercher une espèce par son nom scientifique, qui mène à sa fiche sur votre site : noms, référentiels, synonymes et vos expositions qui l'ont présentée.",
+  "keywords": [
+    "champignons",
+    "mycologie",
+    "espèce",
+    "recherche",
+    "champis"
+  ],
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Chercher une espèce"
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "textdomain": "champis-net",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "viewScript": "champis-species-search",
+  "render": "file:./render.php"
+}

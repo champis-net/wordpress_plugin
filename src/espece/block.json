@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "champis-net/espece",
+	"version": "3.7.0",
+	"title": "Fiche espèce champis.net",
+	"category": "widgets",
+	"description": "Fait de cette page celle des fiches espèces : /species/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d'une espèce de champis.net, et vos expositions qui l'ont présentée. Sans espèce, la page affiche la recherche.",
+	"keywords": [ "champignons", "mycologie", "espèce", "synonymes", "champis" ],
+	"attributes": {
+		"showName": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide" ]
+	},
+	"textdomain": "champis-net",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScript": "champis-species-search",
+	"render": "file:./render.php"
+}
