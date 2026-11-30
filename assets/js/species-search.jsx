@@ -4,7 +4,9 @@ import { SpeciesSearch } from "./species-search-widget.jsx";
 import styles from "./species-search.css";
 
 // Sur le site : la recherche d'espèce dans chaque <div
-// class="champis-species-search" data-species-url="…/species/{id}/{slug}/">,
+// class="champis-species-search" data-species-url="…/species/{id}/{slug}/">
+// (avec data-label, son libellé, et data-heading, le niveau de titre de ce
+// libellé ou 0),
 // que la page vienne du bloc « Recherche d'espèce champis.net » ou de la
 // page porteuse des fiches (render.php des deux blocs, puis
 // champis_net_species_search_html()). Voir species-search-widget.jsx.
@@ -22,6 +24,10 @@ document.querySelectorAll(".champis-species-search").forEach((domContainer) => {
     if (!urlTemplate) return;
     addStyles();
     createRoot(domContainer).render(
-        <SpeciesSearch urlTemplate={urlTemplate} label={domContainer.getAttribute("data-label") || undefined} />,
+        <SpeciesSearch
+            urlTemplate={urlTemplate}
+            label={domContainer.getAttribute("data-label") || undefined}
+            headingLevel={parseInt(domContainer.getAttribute("data-heading"), 10) || 0}
+        />,
     );
 });

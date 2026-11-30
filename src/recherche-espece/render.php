@@ -20,5 +20,7 @@ if ( ! champis_net_species_page_id() || ! champis_net_species_enabled() ) {
 }
 
 $champis_net_label = isset( $attributes['label'] ) ? sanitize_text_field( $attributes['label'] ) : '';
+// 0 : le libellé en texte simple ; 2 à 4 : dans un titre de ce niveau.
+$champis_net_heading = isset( $attributes['headingLevel'] ) && in_array( (int) $attributes['headingLevel'], array( 2, 3, 4 ), true ) ? (int) $attributes['headingLevel'] : 0;
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'champis-species-search', 'data-species-url' => champis_net_species_url_template(), 'data-label' => $champis_net_label ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé par get_block_wrapper_attributes(). ?>></div>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'champis-species-search', 'data-species-url' => champis_net_species_url_template(), 'data-label' => $champis_net_label, 'data-heading' => (string) $champis_net_heading ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé par get_block_wrapper_attributes(). ?>></div>

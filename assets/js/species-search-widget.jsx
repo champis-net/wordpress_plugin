@@ -54,11 +54,30 @@ function Help({ id }) {
     );
 }
 
+function SearchLabel({ level, htmlFor, children }) {
+    const labelElement = (
+        <label className="champis-species-search-label" htmlFor={htmlFor}>
+            {children}
+        </label>
+    );
+
+    if (level >= 2 && level <= 6) {
+        const Heading = `h${level}`;
+        return <Heading className="champis-species-search-heading">{labelElement}</Heading>;
+    }
+
+    return labelElement;
+}
+
 function apiBase() {
     return (window.champisSpeciesConfig && window.champisSpeciesConfig.apiBase) || "https://champis.net";
 }
 
-export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce" }) {
+// headingLevel : 0, le libellé en texte simple (en gras) ; 2 à 6, le libellé
+// dans un titre de ce niveau (<h2>...), qui prend alors le style que le thème
+// donne aux titres voisins - la fiche espèce y met un <h2>, comme ses autres
+// parties, et le bloc de recherche le laisse choisir.
+export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce", headingLevel = 0 }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     // idle | loading | ready | error
@@ -146,9 +165,9 @@ export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce" }) {
     return (
         <form className="champis-species-search-root" role="search" onSubmit={onSubmit}>
             <div className="champis-species-search-head">
-                <label className="champis-species-search-label" htmlFor={`${id}-input`}>
+                <SearchLabel level={headingLevel} htmlFor={`${id}-input`}>
                     {label}
-                </label>
+                </SearchLabel>
                 <button
                     type="button"
                     className="champis-species-search-help-toggle"

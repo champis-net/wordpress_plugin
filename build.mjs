@@ -46,4 +46,6 @@ await Promise.all([
     esbuild.build({ ...common, entryPoints: ["assets/js/events.jsx"], outfile: "assets/dist/events.js", plugins: [wpReact] }),
     esbuild.build({ ...common, entryPoints: ["assets/js/cles.jsx"], outfile: "assets/dist/cles.js", plugins: [wpReact] }),
     esbuild.build({ ...common, entryPoints: ["assets/js/species-search.jsx"], outfile: "assets/dist/species-search.js", plugins: [wpReact] }),
+    // Le diaporama d'une fiche espèce, avec la visionneuse d'expo.js.
+    esbuild.build({ ...common, entryPoints: ["assets/js/species-gallery.jsx"], outfile: "assets/dist/species-gallery.js", plugins: [wpReact] }),
 ]);

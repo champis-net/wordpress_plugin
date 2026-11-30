@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/cles',
-		'version' => '3.7.0',
+		'version' => '3.7.1',
 		'title' => 'Clés de détermination champis.net',
 		'category' => 'widgets',
 		'description' => 'Les clés de détermination Mycoclé, à chercher par titre, auteur ou langue et à parcourir choix après choix.',
@@ -38,7 +38,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/espece',
-		'version' => '3.7.0',
+		'version' => '3.7.1',
 		'title' => 'Fiche espèce champis.net',
 		'category' => 'widgets',
 		'description' => 'Fait de cette page celle des fiches espèces : /species/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d\'une espèce de champis.net, et vos expositions qui l\'ont présentée. Sans espèce, la page affiche la recherche.',
@@ -72,7 +72,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/evenements',
-		'version' => '3.7.0',
+		'version' => '3.7.1',
 		'title' => 'Événements champis.net',
 		'category' => 'widgets',
 		'icon' => 'calendar-alt',
@@ -106,7 +106,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/expo',
-		'version' => '3.7.0',
+		'version' => '3.7.1',
 		'title' => 'Exposition champis.net',
 		'category' => 'widgets',
 		'description' => 'La liste des espèces d\'une exposition de votre société sur champis.net : recherche, tri, photos, exports Excel et PDF.',
@@ -142,7 +142,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/recherche-espece',
-		'version' => '3.7.0',
+		'version' => '3.7.1',
 		'title' => 'Recherche d\'espèce champis.net',
 		'category' => 'widgets',
 		'icon' => 'search',
@@ -158,6 +158,10 @@ return array(
 			'label' => array(
 				'type' => 'string',
 				'default' => 'Chercher une espèce'
+			),
+			'headingLevel' => array(
+				'type' => 'integer',
+				'default' => 0
 			)
 		),
 		'supports' => array(

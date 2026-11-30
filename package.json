@@ -1,6 +1,6 @@
 {
   "name": "champis-net",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "private": true,
   "scripts": {
     "build": "node build.mjs && wp-scripts build --blocks-manifest",

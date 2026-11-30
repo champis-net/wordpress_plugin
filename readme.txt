@@ -4,7 +4,7 @@ Tags: champignons, mycologie, événements, exposition, société
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 3.7.0
+Stable tag: 3.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Affiche sur votre site les prochains événements mycologiques, les espèces de 
 
 * **les prochains événements mycologiques** (expositions, sorties, journées d'étude...) annoncés sur champis.net ;
 * **la liste des espèces d'une exposition** saisie par votre société sur champis.net ;
-* **des fiches espèces** sur votre site, avec leur recherche : noms, référentiels, systématique et synonymes de champis.net, et les listes de votre société où l'espèce figure, avec leurs photos ;
+* **des fiches espèces** sur votre site, avec leur recherche : noms, référentiels, systématique et synonymes de champis.net, et les observations de votre société (expositions, sorties...), avec un diaporama de leurs photos ;
 * **les clés de détermination Mycoclé** de G. Fannechère, à parcourir choix après choix.
 
 L'affichage reprend la police et les couleurs de votre thème, et s'adapte aux petits écrans.
@@ -49,13 +49,14 @@ Pour les sites que champis.net autorise : une société au moins y a des exposit
 Le bloc « Fiche espèce champis.net » se place dans une page, par exemple « Espèces » : l'adresse `/species/{numéro}/{nom}/` du site (par exemple `/species/8168319/amanita-muscaria/`, le numéro de l'espèce sur champis.net) affiche alors cette page avec la fiche de l'espèce, dans la mise en page de votre thème. Le nom de l'espèce en devient le titre. La fiche comprend :
 
 * son rang et son statut, ses noms français, son basionyme ;
-* « Dans nos listes » : les expositions et sorties de votre société où elle figure (sous son nom ou un synonyme), avec leurs dates, leur numéro et leurs photos ; chacune mène à la page du site qui la montre (bloc Exposition ou code court), sinon à champis.net ;
+* un diaporama des photos de l'espèce prises pour vos listes, comme sur champis.net : une photo à la fois (flèches, glissement du doigt, flèches du clavier), légendée du nom de l'espèce et de son numéro, puis de la liste et de sa date ; un clic sur la photo, ou son bouton, l'affiche en plein écran dans la même visionneuse que le diaporama d'une exposition ;
+* « Nos observations » : les listes de votre société (expositions, sorties, inventaires...) où elle figure, sous son nom ou un synonyme, une ligne par liste avec sa date, son lieu et le numéro de l'espèce ; chacune mène à la page du site qui la montre (bloc Exposition ou code court), sinon à champis.net. Rien si elle ne figure dans aucune ;
 * ses référentiels (GBIF, INPN, Species Fungorum, MycoBank, MycoDB), sa systématique, ses taxons enfants et ses synonymes ;
 * une recherche pour passer à une autre espèce.
 
 Ouverte sans espèce, la page affiche la recherche. L'adresse d'un synonyme affiche la fiche du nom accepté. Les moteurs de recherche n'indexent que les fiches des espèces qui figurent dans vos listes.
 
-Le bloc « Recherche d'espèce champis.net » se place où vous voulez (page, barre latérale) : il propose les espèces de champis.net dès 3 lettres et mène à leur fiche. Comme sur champis.net, on tape le début du genre puis de l'espèce (« ama musca » pour *Amanita muscaria*), et le bouton « ? » l'explique. Son réglage « Libellé » change le texte au-dessus du champ.
+Le bloc « Recherche d'espèce champis.net » se place où vous voulez (page, barre latérale) : il propose les espèces de champis.net dès 3 lettres et mène à leur fiche. Comme sur champis.net, on tape le début du genre puis de l'espèce (« ama musca » pour *Amanita muscaria*), et le bouton « ? » l'explique. Son réglage « Libellé » change le texte au-dessus du champ, et « Style du libellé » en fait un titre (niveau 2, 3 ou 4) qui prend le style que votre thème donne aux titres voisins. Dans la fiche, « Chercher une autre espèce » est un titre de la taille des autres parties.
 
 = Prochains événements =
 
@@ -128,6 +129,11 @@ Les blocs et les codes courts lisent des données publiques, directement depuis 
 * **L'API des clés Mycoclé** (https://api.mycolim.fr) : la liste des clés de détermination, puis chaque clé que le visiteur ouvre, ses figures et documents, et son fichier quand il le télécharge. Elle publie le catalogue du dépôt public https://github.com/Mycocle/cles ; les clés renvoient vers la page de Mycoclé, le logiciel dont elles viennent : https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 3.7.1 =
+* Fiches espèces : les photos de vos listes en diaporama en tête de fiche, comme sur champis.net (flèches, glissement du doigt, clavier), chacune légendée du nom de l'espèce et de son numéro, puis de la liste et de sa date, et en plein écran dans la visionneuse du diaporama des expositions. Elles remplacent les miniatures sous chaque liste.
+* Fiches espèces : « Dans nos listes » devient « Nos observations », une ligne par liste (date, nom, lieu et numéro), et n'apparaît plus pour une espèce qui ne figure dans aucune.
+* Recherche d'espèce : le libellé peut être un titre (réglage « Style du libellé » du bloc), du style des titres voisins ; dans la fiche, « Chercher une autre espèce » a la taille des autres parties.
 
 = 3.7.0 =
 * Nouveau bloc « Fiche espèce champis.net » : placé dans une page, il fait afficher à l'adresse `/species/{numéro}/{nom}/` du site la fiche d'une espèce de champis.net (noms, référentiels, systématique, taxons enfants, synonymes) et les listes de votre société où elle figure, avec leurs photos. Pour les sites que champis.net autorise, comme les expositions.

@@ -4,6 +4,7 @@ import {
 	Disabled,
 	Notice,
 	PanelBody,
+	SelectControl,
 	TextControl,
 } from '@wordpress/components';
 
@@ -21,7 +22,7 @@ import {
 } from '../species-editor';
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { label } = attributes;
+	const { label, headingLevel } = attributes;
 	const state = useSiteEnabled();
 
 	return (
@@ -35,6 +36,30 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ label }
 						onChange={ ( value ) =>
 							setAttributes( { label: value } )
+						}
+					/>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Style du libellé', 'champis-net' ) }
+						help={ __(
+							'En titre, le libellé prend la taille et le style que votre thème donne aux titres de ce niveau : choisissez celui des titres voisins.',
+							'champis-net'
+						) }
+						value={ String( headingLevel ?? 0 ) }
+						options={ [
+							{
+								label: __( 'Texte simple', 'champis-net' ),
+								value: '0',
+							},
+							{ label: __( 'Titre 2', 'champis-net' ), value: '2' },
+							{ label: __( 'Titre 3', 'champis-net' ), value: '3' },
+							{ label: __( 'Titre 4', 'champis-net' ), value: '4' },
+						] }
+						onChange={ ( value ) =>
+							setAttributes( {
+								headingLevel: parseInt( value, 10 ) || 0,
+							} )
 						}
 					/>
 					<HelpLink />
@@ -54,6 +79,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SpeciesSearch
 						urlTemplate={ config().speciesUrl || '' }
 						label={ label }
+						headingLevel={ headingLevel }
 					/>
 				</Disabled>
 			</div>

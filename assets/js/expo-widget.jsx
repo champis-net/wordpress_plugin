@@ -475,7 +475,11 @@ function NoteDialog({ finding, onClose }) {
 // liste, l'une après l'autre - flèches de l'écran ou du clavier, glissement
 // du doigt, Échap ou un clic à côté pour fermer. La photo suivante est
 // préchargée ; le focus revient à ce qui l'avait ouverte.
-function Viewer({ slides, index, onIndex, onClose }) {
+// La visionneuse plein écran (styles : viewer.css). Exportée pour le
+// diaporama des fiches espèces (species-gallery.jsx) : son titre (title) et
+// la légende de chaque photo (slide.captionHtml, du HTML écrit et échappé
+// par la fiche) y sont les siens.
+export function Viewer({ slides, index, onIndex, onClose, title = "Photos de l'exposition" }) {
     const dialog = useRef(null);
     const touchStart = useRef(null);
     const count = slides.length;
@@ -538,7 +542,7 @@ function Viewer({ slides, index, onIndex, onClose }) {
             className="champis-expo-viewer"
             role="dialog"
             aria-modal="true"
-            aria-label={`Photos de l'exposition, ${index + 1} sur ${count}`}
+            aria-label={`${title}, ${index + 1} sur ${count}`}
             onClick={onClose}
             onTouchStart={(e) => {
                 touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -561,11 +565,15 @@ function Viewer({ slides, index, onIndex, onClose }) {
                     height={slide.height ?? undefined}
                     onClick={stop}
                 />
-                <figcaption onClick={stop}>
-                    {slide.label && <>{slide.label} · </>}
-                    {slide.determined ? <i>{slide.name}</i> : slide.name}
-                    {slide.vernacular && <> · {slide.vernacular}</>}
-                </figcaption>
+                {slide.captionHtml !== undefined ? (
+                    <figcaption onClick={stop} dangerouslySetInnerHTML={{ __html: slide.captionHtml }} />
+                ) : (
+                    <figcaption onClick={stop}>
+                        {slide.label && <>{slide.label} · </>}
+                        {slide.determined ? <i>{slide.name}</i> : slide.name}
+                        {slide.vernacular && <> · {slide.vernacular}</>}
+                    </figcaption>
+                )}
             </figure>
 
             {count > 1 && (

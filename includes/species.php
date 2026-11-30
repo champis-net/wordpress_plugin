@@ -212,7 +212,7 @@ function champis_net_species_page_id() {
 
 /**
  * Les pages qui montrent chaque exposition (bloc Exposition ou code court
- * [champis-expo-N]), pour la liste « Dans nos listes » : numéro de
+ * [champis-expo-N]), pour « Nos observations » et le diaporama : numéro de
  * l'exposition => numéro du contenu, le plus récent s'il y en a plusieurs.
  * Gardées un jour, oubliées à chaque modification d'un contenu.
  *
@@ -468,7 +468,7 @@ function champis_net_species_description($species) {
     $years = array_unique(array_filter(array_map(static fn ($exhibition) => substr((string) ($exhibition['startDate'] ?? ''), 0, 4), $species['exhibitions'])));
     if ($years) {
         sort($years);
-        $text .= ' Dans nos listes : ' . implode(', ', $years) . '.';
+        $text .= ' Nos observations : ' . implode(', ', $years) . '.';
     }
 
     return $text;
@@ -715,6 +715,7 @@ function champis_net_render_species($species, $show_name = false) {
             . '</p>';
     }
 
+    champis_net_render_species_gallery($species);
     champis_net_render_species_exhibitions($species);
 
     echo '<div class="champis-species-boxes">';
@@ -732,85 +733,135 @@ function champis_net_render_species($species, $show_name = false) {
     return ob_get_clean();
 }
 
+/**
+ * L'adresse d'une liste (exposition, sortie) : la page du site qui la
+ * montre (champis_net_exhibition_pages()), sinon champis.net.
+ */
+function champis_net_exhibition_url($exhibition_id) {
+    $pages = champis_net_exhibition_pages();
+
+    return isset($pages[$exhibition_id]) ? get_permalink($pages[$exhibition_id]) : CHAMPIS_FLARUM_API_BASE . '/expo/' . $exhibition_id;
+}
+
+/**
+ * « Nos observations » : les listes de la société (expositions, sorties,
+ * inventaires...) où figure l'espèce, les plus récentes d'abord. Une ligne
+ * par liste : sa date à gauche, son nom (lien vers sa page) et, dessous, son
+ * lieu, le numéro de l'espèce et le nom noté s'il diffère. Rien si l'espèce
+ * ne figure dans aucune.
+ */
 function champis_net_render_species_exhibitions($species) {
     $exhibitions = $species['exhibitions'];
-    $pages = champis_net_exhibition_pages();
-    $societies = array_unique(array_column((array) champis_net_site_exhibitions(), 'societyName'));
-    $accepted_name = (string) ($species['attributes']['canonicalName'] ?? '');
-
-    echo '<section class="champis-species-exhibitions"><h2>Dans nos listes</h2>';
-
     if (! $exhibitions) {
-        echo '<p>Elle ne figure encore dans aucune de nos listes.</p></section>';
-
         return;
     }
 
-    echo '<ul>';
+    $societies = array_unique(array_column((array) champis_net_site_exhibitions(), 'societyName'));
+    $accepted_name = (string) ($species['attributes']['canonicalName'] ?? '');
+
+    echo '<section class="champis-species-observations"><h2>' . esc_html__('Nos observations', 'champis-net') . '</h2><ul class="champis-species-observations-list">';
     foreach ($exhibitions as $exhibition) {
-        $exhibition_id = (int) ($exhibition['id'] ?? 0);
-        $url = isset($pages[$exhibition_id]) ? get_permalink($pages[$exhibition_id]) : CHAMPIS_FLARUM_API_BASE . '/expo/' . $exhibition_id;
-        $details = array_filter([
-            champis_net_format_dates($exhibition['startDate'] ?? '', $exhibition['endDate'] ?? null),
+        $start = (string) ($exhibition['startDate'] ?? '');
+        $meta = array_map('esc_html', array_filter([
             $exhibition['location'] ?? '',
             count($societies) > 1 ? ($exhibition['societyName'] ?? '') : '',
-        ]);
+        ]));
 
-        echo '<li><a href="' . esc_url($url) . '">' . esc_html($exhibition['name'] ?? '') . '</a>';
-        if ($details) {
-            echo ' – <span class="champis-species-details">' . esc_html(implode(', ', $details)) . '</span>';
-        }
-
-        $findings = [];
         foreach ($exhibition['findings'] ?? [] as $finding) {
-            $parts = [];
             if (! empty($finding['label'])) {
-                $parts[] = 'n° ' . esc_html($finding['label']);
+                $meta[] = 'n° ' . esc_html($finding['label']);
             }
             if (! empty($finding['canonicalName']) && $finding['canonicalName'] !== $accepted_name) {
-                $parts[] = 'sous le nom ' . champis_net_species_name_html($finding['canonicalName']);
-            }
-            if ($parts) {
-                $findings[] = implode(', ', $parts);
+                $meta[] = 'sous le nom ' . champis_net_species_name_html($finding['canonicalName']);
             }
         }
-        if ($findings) {
-            echo '<br><span class="champis-species-details">' . implode(' ; ', $findings) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
-        }
-        champis_net_render_finding_photos($exhibition, $accepted_name);
-        echo '</li>';
+
+        echo '<li class="champis-species-observation">'
+            . '<time class="champis-species-observation-date" datetime="' . esc_attr($start) . '">' . esc_html(champis_net_format_dates($start, $exhibition['endDate'] ?? null)) . '</time>'
+            . '<span class="champis-species-observation-body">'
+            . '<a class="champis-species-observation-title" href="' . esc_url(champis_net_exhibition_url((int) ($exhibition['id'] ?? 0))) . '">' . esc_html($exhibition['name'] ?? '') . '</a>'
+            . ($meta ? '<span class="champis-species-observation-meta">' . implode(' · ', $meta) . '</span>' : '') // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
+            . '</span></li>';
     }
     echo '</ul></section>';
 }
 
 /**
- * Les photos de l'espèce prises pour une liste, en miniatures liées à la
- * photo entière (la visionneuse du thème les ouvre s'il en a une). La
- * miniature de champis.net, sinon la photo elle-même ; la taille de la photo
- * réserve sa place (width, height) avant son chargement.
+ * Le diaporama des photos de l'espèce prises lors de nos observations, en tête de
+ * fiche comme sur champis.net : une photo à la fois, légendée du nom de
+ * l'espèce (tel que la liste l'a noté) et de son numéro, puis de la liste et
+ * de sa date. Les plus récentes d'abord.
+ *
+ * Écrit en entier dans la page (les moteurs de recherche voient les photos
+ * et leurs légendes) : une rangée que l'on fait défiler du doigt, une photo
+ * par cran (scroll-snap) ; species-gallery.js y ajoute les flèches, le
+ * compteur, le clavier et le plein écran (la visionneuse des listes
+ * d'espèces, ouverte par un clic sur la photo ou le bouton du coin). Chaque
+ * photo est la miniature de champis.net (800 px), liée à la photo entière,
+ * que la visionneuse affiche.
  */
-function champis_net_render_finding_photos($exhibition, $species_name) {
-    $html = '';
+function champis_net_render_species_gallery($species) {
+    $slides = [];
 
-    foreach ($exhibition['findings'] ?? [] as $finding) {
-        $alt = trim(($finding['canonicalName'] ?? $species_name) . ', ' . ($exhibition['name'] ?? ''), ', ');
+    foreach ($species['exhibitions'] as $exhibition) {
+        $list_html = '<a href="' . esc_url(champis_net_exhibition_url((int) ($exhibition['id'] ?? 0))) . '">' . esc_html($exhibition['name'] ?? '') . '</a>';
+        $dates = champis_net_format_dates($exhibition['startDate'] ?? '', $exhibition['endDate'] ?? null);
+        if ($dates !== '') {
+            $list_html .= ', ' . esc_html($dates);
+        }
 
-        foreach ($finding['photos'] ?? [] as $photo) {
-            if (empty($photo['url'])) {
-                continue;
+        foreach ($exhibition['findings'] ?? [] as $finding) {
+            $name = (string) ($finding['canonicalName'] ?? $species['attributes']['canonicalName'] ?? '');
+            $name_html = champis_net_species_name_html($name) . (! empty($finding['label']) ? ', n° ' . esc_html($finding['label']) : '');
+            $alt = trim($name . ', ' . ($exhibition['name'] ?? '') . ($dates !== '' ? ', ' . $dates : ''), ', ');
+
+            foreach ($finding['photos'] ?? [] as $photo) {
+                if (! empty($photo['url'])) {
+                    $slides[] = [$photo, $name_html, $list_html, $alt];
+                }
             }
-
-            $size = ! empty($photo['width']) && ! empty($photo['height'])
-                ? ' width="' . absint($photo['width']) . '" height="' . absint($photo['height']) . '"'
-                : '';
-            $html .= '<a href="' . esc_url($photo['url']) . '"><img src="' . esc_url(! empty($photo['thumbnailUrl']) ? $photo['thumbnailUrl'] : $photo['url']) . '"'
-                . ' alt="' . esc_attr($alt) . '"' . $size . ' loading="lazy" decoding="async"></a>';
         }
     }
 
-    if ($html !== '') {
-        echo '<span class="champis-species-photos">' . $html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
+    if (! $slides) {
+        return;
     }
+
+    wp_enqueue_script('champis-species-gallery');
+    $count = count($slides);
+
+    echo '<section class="champis-species-gallery" aria-label="' . esc_attr__('Photos de nos observations', 'champis-net') . '">';
+    echo '<div class="champis-species-gallery-viewer">';
+    echo '<ul class="champis-species-gallery-track" tabindex="0" aria-label="' . esc_attr(sprintf(_n('%d photo', '%d photos', $count, 'champis-net'), $count)) . '">';
+
+    foreach ($slides as $index => list($photo, $name_html, $list_html, $alt)) {
+        $size = ! empty($photo['width']) && ! empty($photo['height'])
+            ? ' width="' . absint($photo['width']) . '" height="' . absint($photo['height']) . '"'
+            : '';
+        // Les deux premières tout de suite, les suivantes à l'approche.
+        $loading = $index < 2 ? '' : ' loading="lazy"';
+
+        echo '<li class="champis-species-gallery-slide"><figure>'
+            . '<a class="champis-species-gallery-photo" href="' . esc_url($photo['url']) . '">'
+            . '<img src="' . esc_url(! empty($photo['thumbnailUrl']) ? $photo['thumbnailUrl'] : $photo['url']) . '" alt="' . esc_attr($alt) . '"' . $size . $loading . ' decoding="async"></a>'
+            . '<figcaption><span class="champis-species-gallery-name">' . $name_html . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
+            . '<span class="champis-species-gallery-list">' . $list_html . '</span></figcaption>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
+            . '</figure></li>';
+    }
+
+    echo '</ul>';
+
+    $icon = static fn ($path) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . $path . '"/></svg>';
+    echo '<button type="button" class="champis-species-gallery-expand" aria-label="' . esc_attr__('Afficher en plein écran', 'champis-net') . '" title="' . esc_attr__('Plein écran', 'champis-net') . '" hidden>' . $icon('M5 19h3v2H3v-5h2v3zm0-14v3H3V3h5v2H5zm14 14v-3h2v5h-5v-2h3zM16 5V3h5v5h-2V5h-3z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
+
+    if ($count > 1) {
+        $arrow = $icon;
+        echo '<button type="button" class="champis-species-gallery-nav champis-species-gallery-prev" aria-label="' . esc_attr__('Photo précédente', 'champis-net') . '" hidden>' . $arrow('M14 18l-6-6 6-6 1.4 1.4-4.6 4.6 4.6 4.6z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
+        echo '<button type="button" class="champis-species-gallery-nav champis-species-gallery-next" aria-label="' . esc_attr__('Photo suivante', 'champis-net') . '" hidden>' . $arrow('M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
+        echo '<p class="champis-species-gallery-count" aria-live="polite" hidden>1 / ' . (int) $count . '</p>';
+    }
+
+    echo '</div></section>';
 }
 
 function champis_net_render_species_references($attributes, $id) {
@@ -902,12 +953,13 @@ function champis_net_render_species_list($title, $items) {
 }
 
 /**
- * La recherche d'espèce (species-search.js), pour la page porteuse.
+ * La recherche d'espèce (species-search.js), pour la page porteuse : son
+ * libellé dans un titre <h2>, de la taille des autres parties de la fiche.
  */
 function champis_net_species_search_html($label = '') {
     wp_enqueue_script('champis-species-search');
 
-    return '<div class="champis-species-search" data-species-url="' . esc_attr(champis_net_species_url_template()) . '"'
+    return '<div class="champis-species-search" data-species-url="' . esc_attr(champis_net_species_url_template()) . '" data-heading="2"'
         . ($label !== '' ? ' data-label="' . esc_attr($label) . '"' : '')
         . '></div>';
 }

@@ -1,4 +1,4 @@
-(()=>{var le=Object.create;var O=Object.defineProperty;var pe=Object.getOwnPropertyDescriptor;var ce=Object.getOwnPropertyNames;var me=Object.getPrototypeOf,ue=Object.prototype.hasOwnProperty;var T=(t,o)=>()=>(o||t((o={exports:{}}).exports,o),o.exports);var he=(t,o,n,a)=>{if(o&&typeof o=="object"||typeof o=="function")for(let s of ce(o))!ue.call(t,s)&&s!==n&&O(t,s,{get:()=>o[s],enumerable:!(a=pe(o,s))||a.enumerable});return t};var $=(t,o,n)=>(n=t!=null?le(me(t)):{},he(o||!t||!t.__esModule?O(n,"default",{value:t,enumerable:!0}):n,t));var j=T(($e,U)=>{U.exports=window.React});var Y=T((qe,B)=>{B.exports=window.ReactDOM});var X=T((Ee,K)=>{K.exports=window.ReactDOM});var te=$(j()),oe=$(Y());var e=$(j()),P=$(X());function de(t){return(t??"").toString().normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}function G(t,o,n){let a=de(n);return t.replace("{id}",encodeURIComponent(o)).replace("{slug}/",a?`${a}/`:"").replace("{slug}",a)}var xe=20;function H(){return window.champisExpoConfig&&window.champisExpoConfig.apiBase||"https://champis.net"}function be(t){let o=window.champisExpoConfig&&window.champisExpoConfig.speciesUrl,{gbifId:n,speciesDisplay:a}=t.attributes;return o?G(o,n,a?.canonicalName):`${H()}/species/${n}`}function W(t){return(t??"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}var ge=new Intl.Collator("fr",{numeric:!0,sensitivity:"base"});function k(t){return t.attributes.speciesDisplay?.canonicalName??"Non d\xE9termin\xE9"}var V=t=>(o,n)=>{let a=t(o),s=t(n);return!a||!s?(a?0:1)-(s?0:1):ge.compare(a,s)},Q=V(t=>t.attributes.speciesDisplay?.canonicalName),Z=(t,o)=>(t.attributes.createdAt??"").localeCompare(o.attributes.createdAt??"")||Number(t.id)-Number(o.id),_={number:{label:"Num\xE9ro",compare:V(t=>t.attributes.label)},scientific:{label:"Nom scientifique",compare:Q},vernacular:{label:"Nom vernaculaire",compare:V(t=>t.attributes.vernacularName)},newest:{label:"Derniers ajouts",compare:(t,o)=>Z(o,t)},oldest:{label:"Premiers ajouts",compare:Z}};function J(t){let[o,n,a]=t.split("-").map(Number);return new Date(o,n-1,a)}function fe(t,o){if(!t)return"";let n=new Intl.DateTimeFormat("fr-CH",{day:"numeric",month:"long",year:"numeric"}),a=J(t);if(!o||o===t)return n.format(a);let s=J(o);return n.formatRange?n.formatRange(a,s):`${n.format(a)} \u2013 ${n.format(s)}`}var ve={image:"M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm1-4h12l-3.75-5-3 4L9 13z",close:"M6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6z",prev:"M14 18l-6-6 6-6 1.4 1.4-4.6 4.6 4.6 4.6z",next:"M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z",play:"M8 5v14l11-7z",more:"M12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z",info:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z",excel:"M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z",pdf:"M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"};function g({name:t}){return e.default.createElement("svg",{viewBox:"0 0 24 24","aria-hidden":"true",focusable:"false"},e.default.createElement("path",{d:ve[t]}))}function R({exhibitionId:t,pageSize:o=xe}){let[n,a]=(0,e.useState)(null),[s,h]=(0,e.useState)([]),[r,l]=(0,e.useState)("loading"),[c,d]=(0,e.useState)(""),[x,v]=(0,e.useState)("scientific"),[p,m]=(0,e.useState)(o);(0,e.useEffect)(()=>m(o),[o]);let[f,y]=(0,e.useState)(null),[A,F]=(0,e.useState)(null),q=(0,e.useCallback)(()=>{l("loading"),fetch(`${H()}/api/champis-exhibitions/${t}?include=findings`).then(i=>{if(i.status===404)return null;if(!i.ok)throw new Error(`HTTP ${i.status}`);return i.json()}).then(i=>{if(!i||!i.data){l("notFound");return}let b=(i.included??[]).filter(u=>u.type==="champis-exhibitions-findings");a(i.data),h(b),v(b.some(u=>u.attributes.label)?"number":"scientific"),l("ready")}).catch(()=>l("error"))},[t]);(0,e.useEffect)(()=>{q()},[q]);let z=(0,e.useMemo)(()=>s.some(i=>i.attributes.label),[s]),E=(0,e.useMemo)(()=>s.some(i=>(i.attributes.photos??[]).length>0),[s]),N=(0,e.useMemo)(()=>{let i=_[x].compare,b=W(c.trim());return[...s].sort((u,w)=>i(u,w)||Q(u,w)).filter(u=>!b||[u.attributes.speciesDisplay?.canonicalName,u.attributes.vernacularName,u.attributes.label].some(w=>W(w).includes(b)))},[s,x,c]),{slides:C,firstSlide:ie}=(0,e.useMemo)(()=>{let i=[],b=new Map;for(let u of N){let w=u.attributes.photos??[];w.length&&b.set(u.id,i.length);let D=k(u),M=u.attributes.vernacularName;for(let S of w)i.push({url:S.url,width:S.width,height:S.height,alt:M?`${D} (${M})`:D,label:u.attributes.label,name:D,determined:!!u.attributes.speciesDisplay,vernacular:M})}return{slides:i,firstSlide:b}},[N]);if(r==="loading")return e.default.createElement("div",{className:"champis-expo-root champis-expo-skeleton","aria-busy":"true","aria-label":"Chargement des esp\xE8ces"},[0,1,2,3,4,5].map(i=>e.default.createElement("span",{key:i})));if(r==="notFound")return e.default.createElement("p",null,"Cette exposition n'existe pas ou n'est pas publique.");if(r==="error")return e.default.createElement("div",{className:"champis-expo-root"},e.default.createElement("p",null,"Les esp\xE8ces de cette exposition n'ont pas pu \xEAtre charg\xE9es."),e.default.createElement("button",{type:"button",className:"champis-expo-button",onClick:q},"R\xE9essayer"));let{startDate:ne,endDate:se,location:ae}=n.attributes,re=[fe(ne,se),ae,`${s.length} ${s.length>1?"esp\xE8ces":"esp\xE8ce"}`].filter(Boolean).join(" \xB7 "),L=N.slice(0,p),I=`${H()}/api/champis-exhibitions/${t}/findings`;return e.default.createElement("div",{className:"champis-expo-root"},e.default.createElement("div",{className:"champis-expo-header"},e.default.createElement("p",{className:"champis-expo-summary"},re),E&&e.default.createElement("button",{type:"button",className:"champis-expo-button",disabled:C.length===0,onClick:()=>y(0)},e.default.createElement(g,{name:"play"}),"Diaporama")),s.length===0?e.default.createElement("p",null,"Aucune esp\xE8ce trouv\xE9e pour l'instant."):e.default.createElement(e.default.Fragment,null,e.default.createElement("div",{className:"champis-expo-toolbar"},e.default.createElement("input",{type:"search","aria-label":"Rechercher une esp\xE8ce",placeholder:z?"Chercher par nom ou num\xE9ro\u2026":"Chercher par nom\u2026",value:c,onChange:i=>{d(i.target.value),m(o)}}),e.default.createElement("label",null,"Trier par",e.default.createElement("select",{value:x,onChange:i=>{v(i.target.value),m(o)}},Object.entries(_).filter(([i])=>i!=="number"||z).map(([i,{label:b}])=>e.default.createElement("option",{key:i,value:i},b))))),N.length===0?e.default.createElement("p",null,"Aucune esp\xE8ce ne correspond \xE0 \xAB ",c.trim()," \xBB."):e.default.createElement("table",{className:"champis-expo-table"},e.default.createElement("thead",null,e.default.createElement("tr",null,z&&e.default.createElement("th",{className:"champis-expo-no"},"N\xB0"),e.default.createElement("th",null,"Esp\xE8ce"),E&&e.default.createElement("th",{className:"champis-expo-photo"},"Photo"))),e.default.createElement("tbody",null,L.map(i=>e.default.createElement(we,{key:i.id,finding:i,hasNumbers:z,hasPhotos:E,onPhoto:()=>y(ie.get(i.id)),onNote:()=>F(i)})))),L.length<N.length&&e.default.createElement("div",{className:"champis-expo-more"},e.default.createElement("span",null,L.length," sur ",N.length),e.default.createElement("button",{type:"button",className:"champis-expo-button",onClick:()=>m(i=>i+o)},e.default.createElement(g,{name:"more"}),"Afficher plus")),e.default.createElement("p",{className:"champis-expo-downloads"},e.default.createElement("span",null,"T\xE9l\xE9charger la liste :"),e.default.createElement("a",{href:`${I}.xlsx`},e.default.createElement(g,{name:"excel"}),"Excel"),e.default.createElement("a",{href:`${I}.pdf`},e.default.createElement(g,{name:"pdf"}),"PDF")),A&&e.default.createElement(ye,{finding:A,onClose:()=>F(null)}),f!==null&&C.length>0&&e.default.createElement(Ne,{slides:C,index:Math.min(f,C.length-1),onIndex:y,onClose:()=>y(null)})))}function we({finding:t,hasNumbers:o,hasPhotos:n,onPhoto:a,onNote:s}){let h=t.attributes.speciesDisplay,r=h?.author?.trim(),l=t.attributes.vernacularName,c=t.attributes.photos??[],d=`Remarques sur ${k(t)}`;return e.default.createElement("tr",null,o&&e.default.createElement("td",{className:"champis-expo-no"},t.attributes.label??""),e.default.createElement("td",null,h?e.default.createElement(e.default.Fragment,null,e.default.createElement("a",{href:be(t)},e.default.createElement("i",null,h.canonicalName)),r&&` ${r}`):e.default.createElement("i",null,"Non d\xE9termin\xE9"),t.attributes.notes?.trim()&&e.default.createElement(e.default.Fragment,null,"\xA0",e.default.createElement("button",{type:"button",className:"champis-expo-note-button","aria-label":d,title:d,onClick:s},e.default.createElement(g,{name:"info"}))),l&&e.default.createElement("span",{className:"champis-expo-vernacular"},l)),n&&e.default.createElement("td",{className:"champis-expo-photo"},c.length>0&&e.default.createElement("button",{type:"button",className:"champis-expo-thumb",onClick:a,"aria-label":c.length>1?`Voir les ${c.length} photos de ${k(t)}`:`Voir la photo de ${k(t)}`},c[0].thumbnailUrl?e.default.createElement("img",{src:c[0].thumbnailUrl,alt:"",width:48,height:48,loading:"lazy"}):e.default.createElement(g,{name:"image"}),c.length>1&&e.default.createElement("span",{className:"champis-expo-count"},c.length))))}function ye({finding:t,onClose:o}){let n=(0,e.useRef)(null),a=(0,e.useRef)(!1),s=(0,e.useId)(),{label:h,notes:r,speciesDisplay:l}=t.attributes,c=k(t),d=()=>n.current?.close();return(0,e.useEffect)(()=>{let x=document.activeElement;return n.current.showModal(),n.current.querySelector("button")?.focus(),()=>x?.focus?.()},[]),(0,P.createPortal)(e.default.createElement("dialog",{ref:n,className:"champis-expo-note","aria-labelledby":`${s}-title`,"aria-describedby":`${s}-text`,onClose:o,onPointerDown:x=>{a.current=x.target===n.current},onClick:x=>a.current&&x.target===n.current&&d()},e.default.createElement("div",{className:"champis-expo-note-content"},e.default.createElement("div",{className:"champis-expo-note-top"},e.default.createElement("p",{id:`${s}-title`,className:"champis-expo-note-title"},h&&e.default.createElement(e.default.Fragment,null,h," \xB7 "),l?e.default.createElement("i",null,c):c),e.default.createElement("button",{type:"button",className:"champis-expo-note-close","aria-label":"Fermer",onClick:d},e.default.createElement(g,{name:"close"}))),e.default.createElement("p",{id:`${s}-text`,className:"champis-expo-note-text"},r.trim()))),document.body)}function Ne({slides:t,index:o,onIndex:n,onClose:a}){let s=(0,e.useRef)(null),h=(0,e.useRef)(null),r=t.length,l=t[o],c=(0,e.useCallback)(()=>n(p=>(p+1)%r),[r,n]),d=(0,e.useCallback)(()=>n(p=>(p-1+r)%r),[r,n]);(0,e.useEffect)(()=>{let p=document.activeElement,m=document.documentElement.style.overflow;return document.documentElement.style.overflow="hidden",s.current?.querySelector("button")?.focus(),()=>{document.documentElement.style.overflow=m,p?.focus?.()}},[]),(0,e.useEffect)(()=>{let p=m=>{if(m.key==="Escape")a();else if(m.key==="ArrowRight"&&r>1)c();else if(m.key==="ArrowLeft"&&r>1)d();else if(m.key==="Tab"){let f=[...s.current.querySelectorAll("button")],y=f.indexOf(document.activeElement);m.preventDefault(),f[(y+(m.shiftKey?-1:1)+f.length)%f.length]?.focus()}};return window.addEventListener("keydown",p),()=>window.removeEventListener("keydown",p)},[r,c,d,a]),(0,e.useEffect)(()=>{r>1&&(new Image().src=t[(o+1)%r].url)},[t,o,r]);let x=p=>{if(!h.current||r<2)return;let m=p.changedTouches[0].clientX-h.current.x,f=p.changedTouches[0].clientY-h.current.y;h.current=null,Math.abs(m)>50&&Math.abs(m)>Math.abs(f)&&(m<0?c():d())},v=p=>p.stopPropagation();return(0,P.createPortal)(e.default.createElement("div",{ref:s,className:"champis-expo-viewer",role:"dialog","aria-modal":"true","aria-label":`Photos de l'exposition, ${o+1} sur ${r}`,onClick:a,onTouchStart:p=>{h.current={x:p.touches[0].clientX,y:p.touches[0].clientY}},onTouchEnd:x},e.default.createElement("div",{className:"champis-expo-viewer-top"},e.default.createElement("span",null,r>1?`${o+1} / ${r}`:""),e.default.createElement("button",{type:"button","aria-label":"Fermer",onClick:a},e.default.createElement(g,{name:"close"}))),e.default.createElement("figure",null,e.default.createElement("img",{key:l.url,src:l.url,alt:l.alt,width:l.width??void 0,height:l.height??void 0,onClick:v}),e.default.createElement("figcaption",{onClick:v},l.label&&e.default.createElement(e.default.Fragment,null,l.label," \xB7 "),l.determined?e.default.createElement("i",null,l.name):l.name,l.vernacular&&e.default.createElement(e.default.Fragment,null," \xB7 ",l.vernacular))),r>1&&e.default.createElement(e.default.Fragment,null,e.default.createElement("button",{type:"button",className:"champis-expo-viewer-prev","aria-label":"Photo pr\xE9c\xE9dente",onClick:p=>{v(p),d()}},e.default.createElement(g,{name:"prev"})),e.default.createElement("button",{type:"button",className:"champis-expo-viewer-next","aria-label":"Photo suivante",onClick:p=>{v(p),c()}},e.default.createElement(g,{name:"next"})))),document.body)}var ee=`/*
+(()=>{var pe=Object.create;var O=Object.defineProperty;var ce=Object.getOwnPropertyDescriptor;var me=Object.getOwnPropertyNames;var ue=Object.getPrototypeOf,he=Object.prototype.hasOwnProperty;var H=(t,o)=>()=>(o||t((o={exports:{}}).exports,o),o.exports);var de=(t,o,n,a)=>{if(o&&typeof o=="object"||typeof o=="function")for(let s of me(o))!he.call(t,s)&&s!==n&&O(t,s,{get:()=>o[s],enumerable:!(a=ce(o,s))||a.enumerable});return t};var q=(t,o,n)=>(n=t!=null?pe(ue(t)):{},de(o||!t||!t.__esModule?O(n,"default",{value:t,enumerable:!0}):n,t));var T=H((Le,U)=>{U.exports=window.React});var Y=H((Ee,B)=>{B.exports=window.ReactDOM});var K=H((De,_)=>{_.exports=window.ReactDOM});var oe=q(T()),ie=q(Y());var e=q(T()),A=q(K());function xe(t){return(t??"").toString().normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}function X(t,o,n){let a=xe(n);return t.replace("{id}",encodeURIComponent(o)).replace("{slug}/",a?`${a}/`:"").replace("{slug}",a)}var be=20;function V(){return window.champisExpoConfig&&window.champisExpoConfig.apiBase||"https://champis.net"}function ge(t){let o=window.champisExpoConfig&&window.champisExpoConfig.speciesUrl,{gbifId:n,speciesDisplay:a}=t.attributes;return o?X(o,n,a?.canonicalName):`${V()}/species/${n}`}function G(t){return(t??"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}var fe=new Intl.Collator("fr",{numeric:!0,sensitivity:"base"});function N(t){return t.attributes.speciesDisplay?.canonicalName??"Non d\xE9termin\xE9"}var P=t=>(o,n)=>{let a=t(o),s=t(n);return!a||!s?(a?0:1)-(s?0:1):fe.compare(a,s)},Q=P(t=>t.attributes.speciesDisplay?.canonicalName),W=(t,o)=>(t.attributes.createdAt??"").localeCompare(o.attributes.createdAt??"")||Number(t.id)-Number(o.id),Z={number:{label:"Num\xE9ro",compare:P(t=>t.attributes.label)},scientific:{label:"Nom scientifique",compare:Q},vernacular:{label:"Nom vernaculaire",compare:P(t=>t.attributes.vernacularName)},newest:{label:"Derniers ajouts",compare:(t,o)=>W(o,t)},oldest:{label:"Premiers ajouts",compare:W}};function J(t){let[o,n,a]=t.split("-").map(Number);return new Date(o,n-1,a)}function ve(t,o){if(!t)return"";let n=new Intl.DateTimeFormat("fr-CH",{day:"numeric",month:"long",year:"numeric"}),a=J(t);if(!o||o===t)return n.format(a);let s=J(o);return n.formatRange?n.formatRange(a,s):`${n.format(a)} \u2013 ${n.format(s)}`}var we={image:"M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm1-4h12l-3.75-5-3 4L9 13z",close:"M6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6z",prev:"M14 18l-6-6 6-6 1.4 1.4-4.6 4.6 4.6 4.6z",next:"M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z",play:"M8 5v14l11-7z",more:"M12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z",info:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z",excel:"M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z",pdf:"M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"};function f({name:t}){return e.default.createElement("svg",{viewBox:"0 0 24 24","aria-hidden":"true",focusable:"false"},e.default.createElement("path",{d:we[t]}))}function R({exhibitionId:t,pageSize:o=be}){let[n,a]=(0,e.useState)(null),[s,d]=(0,e.useState)([]),[u,l]=(0,e.useState)("loading"),[r,x]=(0,e.useState)(""),[h,k]=(0,e.useState)("scientific"),[v,p]=(0,e.useState)(o);(0,e.useEffect)(()=>p(o),[o]);let[m,b]=(0,e.useState)(null),[z,F]=(0,e.useState)(null),L=(0,e.useCallback)(()=>{l("loading"),fetch(`${V()}/api/champis-exhibitions/${t}?include=findings`).then(i=>{if(i.status===404)return null;if(!i.ok)throw new Error(`HTTP ${i.status}`);return i.json()}).then(i=>{if(!i||!i.data){l("notFound");return}let g=(i.included??[]).filter(c=>c.type==="champis-exhibitions-findings");a(i.data),d(g),k(g.some(c=>c.attributes.label)?"number":"scientific"),l("ready")}).catch(()=>l("error"))},[t]);(0,e.useEffect)(()=>{L()},[L]);let C=(0,e.useMemo)(()=>s.some(i=>i.attributes.label),[s]),E=(0,e.useMemo)(()=>s.some(i=>(i.attributes.photos??[]).length>0),[s]),y=(0,e.useMemo)(()=>{let i=Z[h].compare,g=G(r.trim());return[...s].sort((c,w)=>i(c,w)||Q(c,w)).filter(c=>!g||[c.attributes.speciesDisplay?.canonicalName,c.attributes.vernacularName,c.attributes.label].some(w=>G(w).includes(g)))},[s,h,r]),{slides:$,firstSlide:ne}=(0,e.useMemo)(()=>{let i=[],g=new Map;for(let c of y){let w=c.attributes.photos??[];w.length&&g.set(c.id,i.length);let S=N(c),M=c.attributes.vernacularName;for(let j of w)i.push({url:j.url,width:j.width,height:j.height,alt:M?`${S} (${M})`:S,label:c.attributes.label,name:S,determined:!!c.attributes.speciesDisplay,vernacular:M})}return{slides:i,firstSlide:g}},[y]);if(u==="loading")return e.default.createElement("div",{className:"champis-expo-root champis-expo-skeleton","aria-busy":"true","aria-label":"Chargement des esp\xE8ces"},[0,1,2,3,4,5].map(i=>e.default.createElement("span",{key:i})));if(u==="notFound")return e.default.createElement("p",null,"Cette exposition n'existe pas ou n'est pas publique.");if(u==="error")return e.default.createElement("div",{className:"champis-expo-root"},e.default.createElement("p",null,"Les esp\xE8ces de cette exposition n'ont pas pu \xEAtre charg\xE9es."),e.default.createElement("button",{type:"button",className:"champis-expo-button",onClick:L},"R\xE9essayer"));let{startDate:se,endDate:ae,location:re}=n.attributes,le=[ve(se,ae),re,`${s.length} ${s.length>1?"esp\xE8ces":"esp\xE8ce"}`].filter(Boolean).join(" \xB7 "),D=y.slice(0,v),I=`${V()}/api/champis-exhibitions/${t}/findings`;return e.default.createElement("div",{className:"champis-expo-root"},e.default.createElement("div",{className:"champis-expo-header"},e.default.createElement("p",{className:"champis-expo-summary"},le),E&&e.default.createElement("button",{type:"button",className:"champis-expo-button",disabled:$.length===0,onClick:()=>b(0)},e.default.createElement(f,{name:"play"}),"Diaporama")),s.length===0?e.default.createElement("p",null,"Aucune esp\xE8ce trouv\xE9e pour l'instant."):e.default.createElement(e.default.Fragment,null,e.default.createElement("div",{className:"champis-expo-toolbar"},e.default.createElement("input",{type:"search","aria-label":"Rechercher une esp\xE8ce",placeholder:C?"Chercher par nom ou num\xE9ro\u2026":"Chercher par nom\u2026",value:r,onChange:i=>{x(i.target.value),p(o)}}),e.default.createElement("label",null,"Trier par",e.default.createElement("select",{value:h,onChange:i=>{k(i.target.value),p(o)}},Object.entries(Z).filter(([i])=>i!=="number"||C).map(([i,{label:g}])=>e.default.createElement("option",{key:i,value:i},g))))),y.length===0?e.default.createElement("p",null,"Aucune esp\xE8ce ne correspond \xE0 \xAB ",r.trim()," \xBB."):e.default.createElement("table",{className:"champis-expo-table"},e.default.createElement("thead",null,e.default.createElement("tr",null,C&&e.default.createElement("th",{className:"champis-expo-no"},"N\xB0"),e.default.createElement("th",null,"Esp\xE8ce"),E&&e.default.createElement("th",{className:"champis-expo-photo"},"Photo"))),e.default.createElement("tbody",null,D.map(i=>e.default.createElement(ye,{key:i.id,finding:i,hasNumbers:C,hasPhotos:E,onPhoto:()=>b(ne.get(i.id)),onNote:()=>F(i)})))),D.length<y.length&&e.default.createElement("div",{className:"champis-expo-more"},e.default.createElement("span",null,D.length," sur ",y.length),e.default.createElement("button",{type:"button",className:"champis-expo-button",onClick:()=>p(i=>i+o)},e.default.createElement(f,{name:"more"}),"Afficher plus")),e.default.createElement("p",{className:"champis-expo-downloads"},e.default.createElement("span",null,"T\xE9l\xE9charger la liste :"),e.default.createElement("a",{href:`${I}.xlsx`},e.default.createElement(f,{name:"excel"}),"Excel"),e.default.createElement("a",{href:`${I}.pdf`},e.default.createElement(f,{name:"pdf"}),"PDF")),z&&e.default.createElement(Ne,{finding:z,onClose:()=>F(null)}),m!==null&&$.length>0&&e.default.createElement(ke,{slides:$,index:Math.min(m,$.length-1),onIndex:b,onClose:()=>b(null)})))}function ye({finding:t,hasNumbers:o,hasPhotos:n,onPhoto:a,onNote:s}){let d=t.attributes.speciesDisplay,u=d?.author?.trim(),l=t.attributes.vernacularName,r=t.attributes.photos??[],x=`Remarques sur ${N(t)}`;return e.default.createElement("tr",null,o&&e.default.createElement("td",{className:"champis-expo-no"},t.attributes.label??""),e.default.createElement("td",null,d?e.default.createElement(e.default.Fragment,null,e.default.createElement("a",{href:ge(t)},e.default.createElement("i",null,d.canonicalName)),u&&` ${u}`):e.default.createElement("i",null,"Non d\xE9termin\xE9"),t.attributes.notes?.trim()&&e.default.createElement(e.default.Fragment,null,"\xA0",e.default.createElement("button",{type:"button",className:"champis-expo-note-button","aria-label":x,title:x,onClick:s},e.default.createElement(f,{name:"info"}))),l&&e.default.createElement("span",{className:"champis-expo-vernacular"},l)),n&&e.default.createElement("td",{className:"champis-expo-photo"},r.length>0&&e.default.createElement("button",{type:"button",className:"champis-expo-thumb",onClick:a,"aria-label":r.length>1?`Voir les ${r.length} photos de ${N(t)}`:`Voir la photo de ${N(t)}`},r[0].thumbnailUrl?e.default.createElement("img",{src:r[0].thumbnailUrl,alt:"",width:48,height:48,loading:"lazy"}):e.default.createElement(f,{name:"image"}),r.length>1&&e.default.createElement("span",{className:"champis-expo-count"},r.length))))}function Ne({finding:t,onClose:o}){let n=(0,e.useRef)(null),a=(0,e.useRef)(!1),s=(0,e.useId)(),{label:d,notes:u,speciesDisplay:l}=t.attributes,r=N(t),x=()=>n.current?.close();return(0,e.useEffect)(()=>{let h=document.activeElement;return n.current.showModal(),n.current.querySelector("button")?.focus(),()=>h?.focus?.()},[]),(0,A.createPortal)(e.default.createElement("dialog",{ref:n,className:"champis-expo-note","aria-labelledby":`${s}-title`,"aria-describedby":`${s}-text`,onClose:o,onPointerDown:h=>{a.current=h.target===n.current},onClick:h=>a.current&&h.target===n.current&&x()},e.default.createElement("div",{className:"champis-expo-note-content"},e.default.createElement("div",{className:"champis-expo-note-top"},e.default.createElement("p",{id:`${s}-title`,className:"champis-expo-note-title"},d&&e.default.createElement(e.default.Fragment,null,d," \xB7 "),l?e.default.createElement("i",null,r):r),e.default.createElement("button",{type:"button",className:"champis-expo-note-close","aria-label":"Fermer",onClick:x},e.default.createElement(f,{name:"close"}))),e.default.createElement("p",{id:`${s}-text`,className:"champis-expo-note-text"},u.trim()))),document.body)}function ke({slides:t,index:o,onIndex:n,onClose:a,title:s="Photos de l'exposition"}){let d=(0,e.useRef)(null),u=(0,e.useRef)(null),l=t.length,r=t[o],x=(0,e.useCallback)(()=>n(p=>(p+1)%l),[l,n]),h=(0,e.useCallback)(()=>n(p=>(p-1+l)%l),[l,n]);(0,e.useEffect)(()=>{let p=document.activeElement,m=document.documentElement.style.overflow;return document.documentElement.style.overflow="hidden",d.current?.querySelector("button")?.focus(),()=>{document.documentElement.style.overflow=m,p?.focus?.()}},[]),(0,e.useEffect)(()=>{let p=m=>{if(m.key==="Escape")a();else if(m.key==="ArrowRight"&&l>1)x();else if(m.key==="ArrowLeft"&&l>1)h();else if(m.key==="Tab"){let b=[...d.current.querySelectorAll("button")],z=b.indexOf(document.activeElement);m.preventDefault(),b[(z+(m.shiftKey?-1:1)+b.length)%b.length]?.focus()}};return window.addEventListener("keydown",p),()=>window.removeEventListener("keydown",p)},[l,x,h,a]),(0,e.useEffect)(()=>{l>1&&(new Image().src=t[(o+1)%l].url)},[t,o,l]);let k=p=>{if(!u.current||l<2)return;let m=p.changedTouches[0].clientX-u.current.x,b=p.changedTouches[0].clientY-u.current.y;u.current=null,Math.abs(m)>50&&Math.abs(m)>Math.abs(b)&&(m<0?x():h())},v=p=>p.stopPropagation();return(0,A.createPortal)(e.default.createElement("div",{ref:d,className:"champis-expo-viewer",role:"dialog","aria-modal":"true","aria-label":`${s}, ${o+1} sur ${l}`,onClick:a,onTouchStart:p=>{u.current={x:p.touches[0].clientX,y:p.touches[0].clientY}},onTouchEnd:k},e.default.createElement("div",{className:"champis-expo-viewer-top"},e.default.createElement("span",null,l>1?`${o+1} / ${l}`:""),e.default.createElement("button",{type:"button","aria-label":"Fermer",onClick:a},e.default.createElement(f,{name:"close"}))),e.default.createElement("figure",null,e.default.createElement("img",{key:r.url,src:r.url,alt:r.alt,width:r.width??void 0,height:r.height??void 0,onClick:v}),r.captionHtml!==void 0?e.default.createElement("figcaption",{onClick:v,dangerouslySetInnerHTML:{__html:r.captionHtml}}):e.default.createElement("figcaption",{onClick:v},r.label&&e.default.createElement(e.default.Fragment,null,r.label," \xB7 "),r.determined?e.default.createElement("i",null,r.name):r.name,r.vernacular&&e.default.createElement(e.default.Fragment,null," \xB7 ",r.vernacular))),l>1&&e.default.createElement(e.default.Fragment,null,e.default.createElement("button",{type:"button",className:"champis-expo-viewer-prev","aria-label":"Photo pr\xE9c\xE9dente",onClick:p=>{v(p),h()}},e.default.createElement(f,{name:"prev"})),e.default.createElement("button",{type:"button",className:"champis-expo-viewer-next","aria-label":"Photo suivante",onClick:p=>{v(p),x()}},e.default.createElement(f,{name:"next"})))),document.body)}var ee=`/*
  * Styles du widget [champis-expo-N] (expo.jsx), embarqu\xE9s dans expo.js et
  * ajout\xE9s une fois \xE0 la page. Le th\xE8me WordPress donne sa police et ses
  * couleurs. La taille du texte, les champs, les boutons et le tableau sont
@@ -303,100 +303,7 @@
     }
 }
 
-/* Visionneuse */
-
-.champis-expo-viewer {
-    position: fixed;
-    inset: 0;
-    z-index: 100000;
-    display: flex;
-    flex-direction: column;
-    background: rgba(0, 0, 0, 0.9);
-    color: #fff;
-    animation: champis-expo-fade 0.2s ease-out;
-}
-
-@keyframes champis-expo-fade {
-    from { opacity: 0; }
-}
-
-.champis-expo-viewer-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75em 1em;
-}
-
-.champis-expo-viewer figure {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 0 1em 1em;
-}
-
-.champis-expo-viewer img {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: calc(100vh - 9em);
-    margin: 0;
-    border-radius: 6px;
-    object-fit: contain;
-}
-
-.champis-expo-viewer figcaption {
-    margin-top: 0.75em;
-    text-align: center;
-}
-
-.champis-expo-viewer button {
-    all: unset;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    cursor: pointer;
-}
-
-.champis-expo-viewer button:hover {
-    background: rgba(255, 255, 255, 0.25);
-}
-
-.champis-expo-viewer button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-}
-
-.champis-expo-viewer button svg {
-    width: 26px;
-    height: 26px;
-    fill: currentColor;
-}
-
-.champis-expo-viewer .champis-expo-viewer-prev,
-.champis-expo-viewer .champis-expo-viewer-next {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-/* Aussi pr\xE9cis que la r\xE8gle des boutons ci-dessus (all: unset). */
-.champis-expo-viewer .champis-expo-viewer-prev {
-    left: 1em;
-}
-
-.champis-expo-viewer .champis-expo-viewer-next {
-    right: 1em;
-}
+/* Visionneuse : viewer.css, partag\xE9 avec le diaporama des fiches esp\xE8ces. */
 
 /* Remarques : une petite fen\xEAtre (<dialog>), hors du widget (ajout\xE9e \xE0
    <body>) pour \xE9chapper aux r\xE8gles du th\xE8me sur le contenu. Le fond et le
@@ -492,9 +399,130 @@
 
 @media (prefers-reduced-motion: reduce) {
     .champis-expo-skeleton span,
-    .champis-expo-viewer,
     .champis-expo-note {
         animation: none;
     }
 }
-`;function ze(){if(document.getElementById("champis-expo-styles"))return;let t=document.createElement("style");t.id="champis-expo-styles",t.textContent=ee,document.head.appendChild(t)}document.querySelectorAll(".champis-expo").forEach(t=>{ze();let o=parseInt(t.getAttribute("data-page-size"),10);(0,oe.createRoot)(t).render(te.default.createElement(R,{exhibitionId:t.getAttribute("data-exhibition-id"),pageSize:o>0?o:void 0}))});})();
+`;var te=`/*
+ * La visionneuse plein \xE9cran des photos (Viewer, expo-widget.jsx) : le
+ * diaporama de la liste d'une exposition (expo.js) et celui d'une fiche
+ * esp\xE8ce (species-gallery.js), qui l'ajoutent chacun \xE0 la page avec leurs
+ * styles. Sombre, par-dessus la page, quel que soit le th\xE8me.
+ */
+
+.champis-expo-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    animation: champis-expo-fade 0.2s ease-out;
+}
+
+@keyframes champis-expo-fade {
+    from { opacity: 0; }
+}
+
+.champis-expo-viewer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75em 1em;
+}
+
+.champis-expo-viewer figure {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 1em 1em;
+}
+
+.champis-expo-viewer img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 9em);
+    margin: 0;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.champis-expo-viewer figcaption {
+    margin-top: 0.75em;
+    text-align: center;
+}
+
+.champis-expo-viewer button {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+}
+
+.champis-expo-viewer button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.champis-expo-viewer button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.champis-expo-viewer button svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.champis-expo-viewer .champis-expo-viewer-prev,
+.champis-expo-viewer .champis-expo-viewer-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Aussi pr\xE9cis que la r\xE8gle des boutons ci-dessus (all: unset). */
+.champis-expo-viewer .champis-expo-viewer-prev {
+    left: 1em;
+}
+
+.champis-expo-viewer .champis-expo-viewer-next {
+    right: 1em;
+}
+
+/* Une l\xE9gende \xE9crite par la fiche esp\xE8ce (captionHtml) : le nom, puis la
+   liste et sa date, chacun sur sa ligne ; ses liens restent lisibles sur le
+   fond sombre. */
+.champis-expo-viewer figcaption > span {
+    display: block;
+}
+
+.champis-expo-viewer figcaption .champis-species-gallery-list {
+    margin-top: 0.15em;
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+
+.champis-expo-viewer figcaption a {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .champis-expo-viewer {
+        animation: none;
+    }
+}
+`;function $e(){if(document.getElementById("champis-expo-styles"))return;let t=document.createElement("style");t.id="champis-expo-styles",t.textContent=ee+te,document.head.appendChild(t)}document.querySelectorAll(".champis-expo").forEach(t=>{$e();let o=parseInt(t.getAttribute("data-page-size"),10);(0,ie.createRoot)(t).render(oe.default.createElement(R,{exhibitionId:t.getAttribute("data-exhibition-id"),pageSize:o>0?o:void 0}))});})();

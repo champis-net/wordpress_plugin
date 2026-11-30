@@ -66,26 +66,179 @@
 	opacity: 0.8;
 }
 
-/* Les photos d'une liste, en une rangée de miniatures sous son nom. */
-.champis-species-photos {
+/*
+ * Le diaporama : une rangée de photos qui défile, une par cran
+ * (scroll-snap), même sans script ; species-gallery.js ajoute les flèches et
+ * le compteur (.is-ready) et masque alors la barre de défilement. Les
+ * photos, en hauteur ou en largeur, gardent leurs proportions sur un fond
+ * discret de même hauteur.
+ */
+.champis-species-gallery {
+	--champis-gallery-height: min(28em, 62vh);
+}
+
+.champis-species-gallery-viewer {
+	position: relative;
+}
+
+.champis-species .champis-species-gallery-track {
+	position: relative;
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4em;
-	margin-block: 0.4em 0.6em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
 }
 
-.champis-species-photos a {
-	display: block;
-	line-height: 0;
+.champis-species-gallery.is-ready .champis-species-gallery-track {
+	scrollbar-width: none;
 }
 
-.champis-species-photos img {
+.champis-species-gallery.is-ready .champis-species-gallery-track::-webkit-scrollbar {
+	display: none;
+}
+
+.champis-species-gallery-track:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.champis-species .champis-species-gallery-slide {
+	flex: 0 0 100%;
+	margin: 0;
+	scroll-snap-align: center;
+}
+
+.champis-species-gallery-slide figure {
+	margin: 0;
+}
+
+.champis-species-gallery-photo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--champis-gallery-height);
+	border-radius: 6px;
+	background: rgba(128, 128, 128, 0.12);
+	overflow: hidden;
+}
+
+.champis-species-gallery-photo img {
 	display: block;
 	width: auto;
 	max-width: 100%;
-	height: 5.5em;
-	border-radius: 4px;
-	object-fit: cover;
+	height: auto;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.champis-species-gallery figcaption {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1em;
+	margin-block-start: 0.5em;
+	text-align: center;
+}
+
+.champis-species-gallery-list {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+/* Les flèches, au milieu de la photo. */
+.champis-species .champis-species-gallery-nav {
+	position: absolute;
+	top: calc(var(--champis-gallery-height) / 2);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5em;
+	height: 2.5em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.5);
+	color: #fff;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.champis-species .champis-species-gallery-nav[hidden] {
+	display: none;
+}
+
+.champis-species .champis-species-gallery-nav:hover,
+.champis-species .champis-species-gallery-nav:focus-visible {
+	background: rgba(0, 0, 0, 0.7);
+}
+
+.champis-species-gallery-nav svg {
+	width: 1.5em;
+	height: 1.5em;
+	fill: currentColor;
+}
+
+.champis-species-gallery-prev {
+	left: 0.5em;
+}
+
+.champis-species-gallery-next {
+	right: 0.5em;
+}
+
+/* Le plein écran, dans le coin bas de la photo. */
+.champis-species .champis-species-gallery-expand {
+	position: absolute;
+	top: calc(var(--champis-gallery-height) - 2.75em);
+	right: 0.5em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25em;
+	height: 2.25em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.5);
+	color: #fff;
+	cursor: pointer;
+}
+
+.champis-species .champis-species-gallery-expand[hidden] {
+	display: none;
+}
+
+.champis-species .champis-species-gallery-expand:hover,
+.champis-species .champis-species-gallery-expand:focus-visible {
+	background: rgba(0, 0, 0, 0.7);
+}
+
+.champis-species-gallery-expand svg {
+	width: 1.3em;
+	height: 1.3em;
+	fill: currentColor;
+}
+
+.champis-species-gallery-photo {
+	cursor: zoom-in;
+}
+
+/* Le compteur, dans le coin de la photo. */
+.champis-species .champis-species-gallery-count {
+	position: absolute;
+	top: 0.5em;
+	right: 0.5em;
+	margin: 0;
+	padding: 0.1em 0.6em;
+	border-radius: 1em;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	font-size: 0.8em;
 }
 
 .champis-species-boxes {
@@ -118,6 +271,56 @@
 
 .champis-species-box details ul {
 	margin-block-start: 0.4em;
+}
+
+/*
+ * « Nos observations » : une ligne par liste, sa date dans une colonne à
+ * gauche, son nom et ses détails à droite, séparées par un filet. La date
+ * passe au-dessus du nom dans une colonne étroite (téléphone).
+ */
+.champis-species .champis-species-observations-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-block-end: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.champis-species .champis-species-observation {
+	display: grid;
+	grid-template-columns: 10.5em minmax(0, 1fr);
+	gap: 0.15em 1.25em;
+	margin: 0;
+	padding: 0.65em 0;
+	border-block-start: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.champis-species-observation-date {
+	padding-block-start: 0.1em;
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.75;
+}
+
+.champis-species-observation-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1em;
+	min-width: 0;
+}
+
+.champis-species-observation-title {
+	font-weight: 600;
+}
+
+.champis-species-observation-meta {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+@container (max-width: 30em) {
+	.champis-species .champis-species-observation {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 .champis-species .champis-species-search {
