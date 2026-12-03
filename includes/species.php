@@ -887,6 +887,10 @@ function champis_net_render_species_references($attributes, $id) {
         $links[] = ['MycoDB', 'https://www.mycodb.fr/fiche.php?genre=' . rawurlencode($genus) . '&espece=' . rawurlencode($epithet), esc_html($canonical_name)];
     }
 
+    // Champis.net : sa page de l'espèce (photos, discussions, clés) porte le
+    // même numéro que celle de GBIF.
+    $links[] = ['Champis.net', CHAMPIS_FLARUM_API_BASE . '/species/' . $id . '/' . sanitize_title($canonical_name), champis_net_species_heading_html($attributes)];
+
     if (! empty($attributes['iucnCategoryLabel'])) {
         $links[] = ['Liste rouge (UICN)', $attributes['iucnUrl'] ?? '', esc_html($attributes['iucnCategoryLabel'])];
     }

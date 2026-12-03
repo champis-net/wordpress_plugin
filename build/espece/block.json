@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "champis-net/espece",
-  "version": "3.7.1",
+  "version": "3.7.2",
   "title": "Fiche espèce champis.net",
   "category": "widgets",
   "description": "Fait de cette page celle des fiches espèces : /species/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d'une espèce de champis.net, et vos expositions qui l'ont présentée. Sans espèce, la page affiche la recherche.",

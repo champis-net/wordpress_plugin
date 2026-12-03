@@ -11,7 +11,7 @@
  * Plugin Name:       Champis.net
  * Plugin URI:        https://champis.net/article/2011478
  * Description:       Affiche les prochains événements mycologiques et la liste des espèces d'une exposition publiés sur le forum champis.net, des fiches espèces avec leur recherche, et les clés de détermination Mycoclé.
- * Version:           3.7.1
+ * Version:           3.7.2
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat

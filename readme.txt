@@ -4,7 +4,7 @@ Tags: champignons, mycologie, événements, exposition, société
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 3.7.1
+Stable tag: 3.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,7 +51,7 @@ Le bloc « Fiche espèce champis.net » se place dans une page, par exemple « E
 * son rang et son statut, ses noms français, son basionyme ;
 * un diaporama des photos de l'espèce prises pour vos listes, comme sur champis.net : une photo à la fois (flèches, glissement du doigt, flèches du clavier), légendée du nom de l'espèce et de son numéro, puis de la liste et de sa date ; un clic sur la photo, ou son bouton, l'affiche en plein écran dans la même visionneuse que le diaporama d'une exposition ;
 * « Nos observations » : les listes de votre société (expositions, sorties, inventaires...) où elle figure, sous son nom ou un synonyme, une ligne par liste avec sa date, son lieu et le numéro de l'espèce ; chacune mène à la page du site qui la montre (bloc Exposition ou code court), sinon à champis.net. Rien si elle ne figure dans aucune ;
-* ses référentiels (GBIF, INPN, Species Fungorum, MycoBank, MycoDB), sa systématique, ses taxons enfants et ses synonymes ;
+* ses référentiels (GBIF, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), sa systématique, ses taxons enfants et ses synonymes ;
 * une recherche pour passer à une autre espèce.
 
 Ouverte sans espèce, la page affiche la recherche. L'adresse d'un synonyme affiche la fiche du nom accepté. Les moteurs de recherche n'indexent que les fiches des espèces qui figurent dans vos listes.
@@ -129,6 +129,9 @@ Les blocs et les codes courts lisent des données publiques, directement depuis 
 * **L'API des clés Mycoclé** (https://api.mycolim.fr) : la liste des clés de détermination, puis chaque clé que le visiteur ouvre, ses figures et documents, et son fichier quand il le télécharge. Elle publie le catalogue du dépôt public https://github.com/Mycocle/cles ; les clés renvoient vers la page de Mycoclé, le logiciel dont elles viennent : https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 3.7.2 =
+* Fiches espèces : Champis.net dans les référentiels, après MycoDB, avec un lien vers la page de l'espèce sur champis.net (photos, discussions, clés de détermination).
 
 = 3.7.1 =
 * Fiches espèces : les photos de vos listes en diaporama en tête de fiche, comme sur champis.net (flèches, glissement du doigt, clavier), chacune légendée du nom de l'espèce et de son numéro, puis de la liste et de sa date, et en plein écran dans la visionneuse du diaporama des expositions. Elles remplacent les miniatures sous chaque liste.
