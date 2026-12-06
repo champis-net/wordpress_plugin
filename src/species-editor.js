@@ -52,9 +52,9 @@ export function SiteNotice( { state } ) {
 		return (
 			<Notice status="warning" isDismissible={ false }>
 				{ sprintf(
-					/* translators: %s: adresse du site, par exemple https://www.exemple.ch */
+					/* translators: %s: the site address, for example https://www.example.ch */
 					__(
-						"Les fiches espèces et la recherche ne s'affichent que sur le site d'une société qui a des expositions sur champis.net et qui y autorise ce site. Sur champis.net, ouvrez la page de votre société, cliquez sur « Modifier » et ajoutez %s aux « Domaines autorisés (partage externe) ».",
+						'The species pages and the search are only shown on the site of a society that has exhibitions on champis.net and allows this site there. On champis.net, open your society’s page, click “Modifier” and add %s to the “Domaines autorisés (partage externe)”.',
 						'champis-net'
 					),
 					config().siteOrigin || window.location.origin
@@ -67,7 +67,7 @@ export function SiteNotice( { state } ) {
 		return (
 			<Notice status="warning" isDismissible={ false }>
 				{ __(
-					"champis.net ne répond pas : impossible de vérifier que ce site est autorisé à afficher les fiches espèces.",
+					'champis.net is not responding: unable to check that this site is allowed to show species pages.',
 					'champis-net'
 				) }
 			</Notice>

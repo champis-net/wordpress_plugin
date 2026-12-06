@@ -19,7 +19,7 @@ $champis_net_species = champis_net_current_species();
 
 if ( $champis_net_species ) {
 	$champis_net_html = champis_net_render_species( $champis_net_species, ! empty( $attributes['showName'] ) )
-		. champis_net_species_search_html( 'Chercher une autre espèce' );
+		. champis_net_species_search_html( __( 'Search for another species', 'champis-net' ) );
 } elseif ( champis_net_species_enabled() ) {
 	$champis_net_html = champis_net_species_search_html();
 } else {

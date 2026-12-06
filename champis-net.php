@@ -10,8 +10,8 @@
  * @wordpress-plugin
  * Plugin Name:       Champis.net
  * Plugin URI:        https://champis.net/article/2011478
- * Description:       Affiche les prochains événements mycologiques et la liste des espèces d'une exposition publiés sur le forum champis.net, des fiches espèces avec leur recherche, et les clés de détermination Mycoclé.
- * Version:           3.7.2
+ * Description:       Shows the upcoming mycological events and the species lists of exhibitions published on the champis.net forum, species pages with their search, and the Mycoclé identification keys.
+ * Version:           4.0.0
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat
@@ -31,6 +31,39 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 */
+
+// --- Traductions ---
+//
+// Les textes du plugin sont en anglais ; les traductions (français de France,
+// de Suisse, de Belgique et du Canada) viennent des paquets de langue de
+// translate.wordpress.org et, en attendant qu'ils soient publiés, du dossier
+// languages/ du plugin : .mo et .l10n.php pour le PHP, .json pour les
+// scripts (wp i18n make-json).
+define('CHAMPIS_NET_LANGUAGES', plugin_dir_path(__FILE__) . 'languages');
+
+function champis_net_load_textdomain() {
+    load_plugin_textdomain('champis-net', false, dirname(plugin_basename(__FILE__)) . '/languages');
+}
+add_action('init', 'champis_net_load_textdomain', 1);
+
+// Les traductions des scripts du site, déclarés plus bas.
+function champis_net_script_translations() {
+    foreach (['champis-expo', 'champis-events-flarum', 'champis-cles', 'champis-species-search', 'champis-species-gallery'] as $handle) {
+        wp_set_script_translations($handle, 'champis-net', CHAMPIS_NET_LANGUAGES);
+    }
+
+    // Les scripts des blocs dans l'éditeur : WordPress leur donne déjà les
+    // paquets de langue (textdomain de block.json) ; le dossier du plugin en
+    // plus.
+    $registry = WP_Block_Type_Registry::get_instance();
+    foreach (['expo', 'evenements', 'cles', 'espece', 'recherche-espece'] as $name) {
+        $block_type = $registry->get_registered('champis-net/' . $name);
+        foreach ($block_type ? $block_type->editor_script_handles : [] as $handle) {
+            wp_set_script_translations($handle, 'champis-net', CHAMPIS_NET_LANGUAGES);
+        }
+    }
+}
+add_action('init', 'champis_net_script_translations', 20);
 
 // Les scripts React ne sont que déclarés ici (wp_register_script) : chaque
 // filtre the_content ci-dessous ne les met en file (wp_enqueue_script) que
@@ -102,7 +135,7 @@ function champis_register_expo_react() {
     wp_register_script(
         'champis-expo',
         plugin_dir_url(__FILE__) . 'assets/dist/expo.js',
-        ['react', 'react-dom', 'react-jsx-runtime'],
+        ['react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'],
         filemtime(plugin_dir_path(__FILE__) . 'assets/dist/expo.js'),
         true
     );
@@ -136,7 +169,7 @@ function champis_register_events_react() {
     wp_register_script(
         'champis-events-flarum',
         plugin_dir_url(__FILE__) . 'assets/dist/events.js',
-        ['react', 'react-dom', 'react-jsx-runtime'],
+        ['react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'],
         filemtime(plugin_dir_path(__FILE__) . 'assets/dist/events.js'),
         true
     );
@@ -167,7 +200,7 @@ function champis_register_cles_react() {
     wp_register_script(
         'champis-cles',
         plugin_dir_url(__FILE__) . 'assets/dist/cles.js',
-        ['react', 'react-dom', 'react-jsx-runtime'],
+        ['react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'],
         filemtime(plugin_dir_path(__FILE__) . 'assets/dist/cles.js'),
         true
     );
@@ -191,7 +224,7 @@ function champis_register_species_search() {
     wp_register_script(
         'champis-species-search',
         plugin_dir_url(__FILE__) . 'assets/dist/species-search.js',
-        ['react', 'react-dom', 'react-jsx-runtime'],
+        ['react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'],
         filemtime(plugin_dir_path(__FILE__) . 'assets/dist/species-search.js'),
         true
     );
@@ -205,7 +238,7 @@ function champis_register_species_search() {
     wp_register_script(
         'champis-species-gallery',
         plugin_dir_url(__FILE__) . 'assets/dist/species-gallery.js',
-        ['react', 'react-dom', 'react-jsx-runtime'],
+        ['react', 'react-dom', 'react-jsx-runtime', 'wp-i18n'],
         filemtime(plugin_dir_path(__FILE__) . 'assets/dist/species-gallery.js'),
         true
     );
@@ -338,7 +371,7 @@ add_action('enqueue_block_editor_assets', 'champis_net_configure_block_editor');
 // extension de wordpress.org, remplacé par « Afficher les détails ».
 function champis_net_plugin_row_meta($links, $file) {
     if ($file === plugin_basename(__FILE__)) {
-        $links[] = '<a href="' . esc_url(CHAMPIS_NET_HELP_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Aide', 'champis-net') . '</a>';
+        $links[] = '<a href="' . esc_url(CHAMPIS_NET_HELP_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Help', 'champis-net') . '</a>';
     }
 
     return $links;

@@ -1,225 +1,239 @@
 === Champis.net ===
 Contributors: feliciencorbat
-Tags: champignons, mycologie, événements, exposition, société
+Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 3.7.2
+Stable tag: 4.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Affiche sur votre site les prochains événements mycologiques, les espèces de vos expositions et des fiches espèces depuis champis.net, et les clés de détermination Mycoclé.
+Shows upcoming mycological events, your exhibitions' species, species pages from champis.net and the Mycoclé identification keys on your site.
 
 == Description ==
 
-[Champis.net](https://champis.net) est le forum francophone de mycologie. Cette extension permet aux sociétés de mycologie d'afficher sur leur site, avec des blocs ou de simples codes courts :
+[Champis.net](https://champis.net) is the French-speaking mycology forum. This plugin lets mycological societies show on their site, with blocks or simple shortcodes:
 
-* **les prochains événements mycologiques** (expositions, sorties, journées d'étude...) annoncés sur champis.net ;
-* **la liste des espèces d'une exposition** saisie par votre société sur champis.net ;
-* **des fiches espèces** sur votre site, avec leur recherche : noms, référentiels, systématique et synonymes de champis.net, et les observations de votre société (expositions, sorties...), avec un diaporama de leurs photos ;
-* **les clés de détermination Mycoclé** de G. Fannechère, à parcourir choix après choix.
+* **upcoming mycological events** (exhibitions, forays, study days...) announced on champis.net;
+* **the species list of an exhibition** entered by your society on champis.net;
+* **species pages** on your site, with their search: names, references, classification and synonyms from champis.net, and your society's observations (exhibitions, forays...), with a slideshow of their photos;
+* **the Mycoclé identification keys** by G. Fannechère, to follow choice after choice.
 
-L'affichage reprend la police et les couleurs de votre thème, et s'adapte aux petits écrans.
+The display uses your theme's font and colours, and adapts to small screens.
 
-Le mode d'emploi est sur champis.net : [Plugin WordPress](https://champis.net/article/2011478).
+The user guide is on champis.net: [WordPress plugin](https://champis.net/article/2011478).
 
-= Liste des espèces d'une exposition =
+= Species list of an exhibition =
 
-Le bloc « Exposition champis.net » propose dans un menu les expositions des sociétés qui ont autorisé votre site sur champis.net (voir la FAQ), et montre la liste dans l'éditeur. Son réglage « Espèces affichées » fixe le nombre d'espèces montrées au chargement de la page, puis à chaque clic sur « Afficher plus » (20 par défaut).
+The "Champis.net exhibition" block offers in a menu the exhibitions of the societies that have allowed your site on champis.net (see the FAQ), and shows the list in the editor. Its "Species shown" setting sets the number of species shown when the page loads, then at each click on "Show more" (20 by default).
 
-Le code court `[champis-expo-N]`, où N est le numéro de l'exposition, affiche la même liste, avec 20 espèces à la fois.
+The `[champis-expo-N]` shortcode, where N is the exhibition number, shows the same list, 20 species at a time.
 
-La liste comprend :
+The list includes:
 
-* les dates de l'exposition, son lieu et son nombre d'espèces ;
-* pour chaque espèce, son nom scientifique (avec un lien vers sa page sur champis.net) et son nom vernaculaire, son numéro si l'exposition numérote ses espèces, et une miniature de ses photos ;
-* les remarques saisies par votre société pour une espèce : une icône « i » à côté de son nom les ouvre dans une petite fenêtre ;
-* une recherche par nom (et par numéro si l'exposition numérote ses espèces), qui ne tient pas compte des accents ;
-* un menu « Trier par » : numéro (par défaut si l'exposition numérote ses espèces), nom scientifique (sinon), nom vernaculaire, derniers ou premiers ajouts ;
-* les 20 premières espèces (ou le nombre choisi dans le bloc), puis autant de plus à chaque clic sur « Afficher plus » ;
-* un diaporama de toutes les photos de la liste, à partir de la première ou de celle d'une espèce (flèches de l'écran ou du clavier, glissement du doigt), légendées de leur numéro, nom scientifique et nom vernaculaire ;
-* des liens pour télécharger la liste complète au format Excel ou PDF, préparée par champis.net.
+* the dates of the exhibition, its place and its number of species;
+* for each species, its scientific name (with a link to its page on champis.net) and its common name, its number if the exhibition numbers its species, and a thumbnail of its photos;
+* the notes entered by your society for a species: an "i" icon next to its name opens them in a small window;
+* a search by name (and by number if the exhibition numbers its species), which ignores accents;
+* a "Sort by" menu: number (by default if the exhibition numbers its species), scientific name (otherwise), common name, latest or first additions;
+* the first 20 species (or the number chosen in the block), then as many more at each click on "Show more";
+* a slideshow of all the photos of the list, from the first one or from that of a species (on-screen or keyboard arrows, swipe), captioned with their number, scientific name and common name;
+* links to download the full list as Excel or PDF, prepared by champis.net.
 
-Si votre site affiche les fiches espèces (voir plus bas), les noms d'espèces de la liste y mènent ; sinon, à leur page sur champis.net.
+If your site shows species pages (see below), the species names of the list lead to them; otherwise, to their page on champis.net.
 
-= Fiches espèces et recherche d'espèce =
+= Species pages and species search =
 
-Pour les sites que champis.net autorise : une société au moins y a des expositions et a ajouté l'adresse du site à ses « Domaines autorisés (partage externe) » (voir la FAQ). Sur les autres sites, ces deux blocs n'affichent rien.
+For the sites that champis.net allows: at least one society has exhibitions there and has added the site address to its "Domaines autorisés (partage externe)" (see the FAQ). On other sites, these two blocks show nothing.
 
-Le bloc « Fiche espèce champis.net » se place dans une page, par exemple « Espèces » : l'adresse `/species/{numéro}/{nom}/` du site (par exemple `/species/8168319/amanita-muscaria/`, le numéro de l'espèce sur champis.net) affiche alors cette page avec la fiche de l'espèce, dans la mise en page de votre thème. Le nom de l'espèce en devient le titre. La fiche comprend :
+The "Champis.net species page" block goes in a page, for example "Species": the address `/species/{number}/{name}/` of the site (for example `/species/8168319/amanita-muscaria/`, the number of the species on champis.net) then shows that page with the species page, in your theme's layout. The species name becomes its title. The page includes:
 
-* son rang et son statut, ses noms français, son basionyme ;
-* un diaporama des photos de l'espèce prises pour vos listes, comme sur champis.net : une photo à la fois (flèches, glissement du doigt, flèches du clavier), légendée du nom de l'espèce et de son numéro, puis de la liste et de sa date ; un clic sur la photo, ou son bouton, l'affiche en plein écran dans la même visionneuse que le diaporama d'une exposition ;
-* « Nos observations » : les listes de votre société (expositions, sorties, inventaires...) où elle figure, sous son nom ou un synonyme, une ligne par liste avec sa date, son lieu et le numéro de l'espèce ; chacune mène à la page du site qui la montre (bloc Exposition ou code court), sinon à champis.net. Rien si elle ne figure dans aucune ;
-* ses référentiels (GBIF, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), sa systématique, ses taxons enfants et ses synonymes ;
-* une recherche pour passer à une autre espèce.
+* its rank and status, its common names, its basionym;
+* a slideshow of the photos of the species taken for your lists, as on champis.net: one photo at a time (arrows, swipe, keyboard arrows), captioned with the species name and number, then with the list and its date; a click on the photo, or its button, shows it fullscreen in the same viewer as the slideshow of an exhibition;
+* "Our observations": the lists of your society (exhibitions, forays, inventories...) where it appears, under its name or a synonym, one row per list with its date, its place and the species number; each one leads to the page of the site that shows it (Exhibition block or shortcode), otherwise to champis.net. Nothing if it appears in none;
+* its references (GBIF, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), its classification, its child taxa and its synonyms;
+* a search to move on to another species.
 
-Ouverte sans espèce, la page affiche la recherche. L'adresse d'un synonyme affiche la fiche du nom accepté. Les moteurs de recherche n'indexent que les fiches des espèces qui figurent dans vos listes.
+Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists.
 
-Le bloc « Recherche d'espèce champis.net » se place où vous voulez (page, barre latérale) : il propose les espèces de champis.net dès 3 lettres et mène à leur fiche. Comme sur champis.net, on tape le début du genre puis de l'espèce (« ama musca » pour *Amanita muscaria*), et le bouton « ? » l'explique. Son réglage « Libellé » change le texte au-dessus du champ, et « Style du libellé » en fait un titre (niveau 2, 3 ou 4) qui prend le style que votre thème donne aux titres voisins. Dans la fiche, « Chercher une autre espèce » est un titre de la taille des autres parties.
+The "Champis.net species search" block goes wherever you want (page, sidebar): it suggests champis.net species from 3 letters and leads to their page. As on champis.net, you type the beginning of the genus then of the species ("ama musca" for *Amanita muscaria*), and the "?" button explains it. Its "Label" setting changes the text above the field, and "Label style" makes it a heading (level 2, 3 or 4) that takes the style your theme gives to the neighbouring headings. In the species page, "Search for another species" is a heading the size of the other parts.
 
-= Prochains événements =
+= Upcoming events =
 
-Le bloc « Événements champis.net » affiche les prochains événements : dates, titre (avec un lien vers l'annonce sur champis.net), lieu et lien vers le site de l'événement. Leur nombre se règle dans le bloc, de 1 à 50 (10 par défaut).
+The "Champis.net events" block shows the upcoming events: dates, title (with a link to the announcement on champis.net), place and link to the event's site. Their number is set in the block, from 1 to 50 (10 by default).
 
-Le code court `[champis-evenements]` affiche les 10 prochains événements.
+The `[champis-evenements]` shortcode shows the next 10 events.
 
-= Clés de détermination =
+= Identification keys =
 
-Le bloc « Clés de détermination champis.net » et le code court `[champis-cles]` affichent les clés de détermination de [Mycoclé](https://mycolim.fr/logiciels/mycocle/), le logiciel de G. Fannechère : plus de 730 clés à parcourir, lues sur l'API des clés Mycoclé (api.mycolim.fr), qui publie le catalogue du dépôt [Mycocle/cles](https://github.com/Mycocle/cles). Leur source, « Mycoclé, G. Fannechère », est citée sous la liste et sous chaque clé.
+The "Champis.net identification keys" block and the `[champis-cles]` shortcode show the identification keys of [Mycoclé](https://mycolim.fr/logiciels/mycocle/), the software by G. Fannechère: more than 730 keys to follow, read from the Mycoclé keys API (api.mycolim.fr), which publishes the catalogue of the [Mycocle/cles](https://github.com/Mycocle/cles) repository. Their source, "Mycoclé, G. Fannechère", is credited under the list and under each key.
 
-* La liste se cherche par titre, auteur ou année, sans tenir compte des accents, et se filtre par langue. Elle montre 20 clés, puis 20 de plus à chaque clic sur « Afficher plus ».
-* Une clé ouverte remplace la liste : ses choix s'affichent étape par étape, jusqu'au nom de l'espèce. « Retour » revient à l'étape précédente, « Recommencer » à la première, et le parcours suivi permet de revenir à n'importe quel choix fait.
-* Les figures d'une clé (dessins, photos) s'affichent dans l'étape qui les appelle, ses documents (PDF) s'ouvrent dans un nouvel onglet, et une clé qui en appelle une autre (une sous-clé) l'ouvre dans la même page.
-* Chaque clé se télécharge aussi pour Mycoclé (fichier `.cle`).
-* L'adresse de la page indique la clé ouverte (`#cle-aleuria-haffner-1993`) : le bouton Précédent du navigateur revient à la clé ou à la liste d'avant, et l'adresse peut être partagée.
-* Le réglage « Langue » du bloc choisit les clés montrées au chargement de la page (toutes par défaut) ; les visiteurs peuvent en choisir une autre. Avec le code court : `[champis-cles langue="Français"]` ou `[champis-cles langue="fr"]`.
+* The list can be searched by title, author or year, ignoring accents, and filtered by language. It shows 20 keys, then 20 more at each click on "Show more".
+* An opened key replaces the list: its choices are shown step by step, down to the name of the species. "Back" returns to the previous step, "Start over" to the first one, and the path followed lets you go back to any choice made.
+* The figures of a key (drawings, photos) are shown in the step that calls them, its documents (PDF) open in a new tab, and a key that calls another one (a sub-key) opens it in the same page.
+* Each key can also be downloaded for Mycoclé (`.cle` file).
+* The page address shows the opened key (`#cle-aleuria-haffner-1993`): the browser's Back button returns to the previous key or list, and the address can be shared.
+* The block's "Language" setting chooses the keys shown when the page loads (all by default); visitors can choose another one. With the shortcode: `[champis-cles langue="Français"]` or `[champis-cles langue="fr"]`.
 
-Les clés au format codé de Mycoclé, qu'on ne peut que télécharger, ne sont pas dans la liste ; une sous-clé à ce format propose son téléchargement.
+Keys in Mycoclé's encoded format, which can only be downloaded, are not in the list; a sub-key in that format offers its download.
+
+= Languages =
+
+The plugin is written in English and translated into French (France, Switzerland, Belgium and Canada). Champis.net and its data (species, exhibitions, keys) remain in French.
 
 == Installation ==
 
-1. Installez l'extension depuis le menu Extensions > Ajouter une extension (recherchez « Champis.net »), puis activez-la.
-2. Dans une page ou un article, ajoutez le bloc « Exposition champis.net », « Événements champis.net » ou « Clés de détermination champis.net » (cherchez « champis » dans l'outil d'insertion), puis choisissez l'exposition, le nombre d'événements ou la langue des clés dans le bloc. Pour les fiches espèces, ajoutez le bloc « Fiche espèce champis.net » à une page (par exemple « Espèces »), puis, si vous le souhaitez, le bloc « Recherche d'espèce champis.net » ailleurs sur le site.
-3. Enregistrez : la liste s'affiche sur la page publiée.
+1. Install the plugin from the Plugins > Add New Plugin menu (search for "Champis.net"), then activate it.
+2. In a page or a post, add the "Champis.net exhibition", "Champis.net events" or "Champis.net identification keys" block (search for "champis" in the block inserter), then choose the exhibition, the number of events or the language of the keys in the block. For species pages, add the "Champis.net species page" block to a page (for example "Species"), then, if you wish, the "Champis.net species search" block elsewhere on the site.
+3. Save: the list is shown on the published page.
 
-Les codes courts `[champis-expo-N]`, `[champis-evenements]` et `[champis-cles]` restent disponibles, dans un bloc « Code court ».
+The `[champis-expo-N]`, `[champis-evenements]` and `[champis-cles]` shortcodes remain available, in a "Shortcode" block.
 
-Le mode d'emploi complet : [Plugin WordPress](https://champis.net/article/2011478) sur champis.net.
+The full user guide: [WordPress plugin](https://champis.net/article/2011478) on champis.net.
 
 == Frequently Asked Questions ==
 
-= Mon exposition n'apparaît pas dans le menu du bloc =
+= My exhibition does not appear in the block's menu =
 
-Le menu ne propose que les expositions des sociétés qui ont autorisé votre site. Sur champis.net, ouvrez la page de votre société, cliquez sur « Modifier » et ajoutez l'adresse de votre site (par exemple `https://www.exemple.ch`, celle de la page d'accueil, sans chemin) aux « Domaines autorisés (partage externe) ». « Visible sans compte » doit aussi être coché.
+The menu only offers the exhibitions of the societies that have allowed your site. On champis.net, open your society's page, click "Modifier" and add your site's address (for example `https://www.example.ch`, that of the home page, without a path) to the "Domaines autorisés (partage externe)". "Visible sans compte" must also be checked.
 
-= Où trouver le numéro de mon exposition ? =
+= Where do I find the number of my exhibition? =
 
-Ouvrez l'exposition sur champis.net : son numéro est à la fin de son adresse. Pour `https://champis.net/exhibitions/879`, utilisez `[champis-expo-879]`.
+Open the exhibition on champis.net: its number is at the end of its address. For `https://champis.net/exhibitions/879`, use `[champis-expo-879]`.
 
-= Le site affiche « Cette exposition n'existe pas ou n'est pas publique » =
+= The site shows "This exhibition does not exist or is not public" =
 
-Vérifiez le numéro de l'exposition, puis les réglages de votre société sur champis.net : « Visible sans compte » doit être coché, et si « Domaines autorisés (partage externe) » est rempli, l'adresse de votre site doit y figurer (par exemple `https://www.exemple.ch`).
+Check the exhibition number, then your society's settings on champis.net: "Visible sans compte" must be checked, and if "Domaines autorisés (partage externe)" is filled in, your site's address must be in it (for example `https://www.example.ch`).
 
-= L'adresse /species/… d'une espèce affiche « page introuvable » =
+= The /species/… address of a species shows "page not found" =
 
-Vérifiez qu'une page publiée contient le bloc « Fiche espèce champis.net », et que votre site est autorisé : sur champis.net, votre société doit avoir des expositions, « Visible sans compte » coché et l'adresse du site dans ses « Domaines autorisés (partage externe) ». Si les adresses /species/… ne fonctionnent toujours pas, enregistrez une fois les réglages des permaliens (Réglages > Permaliens).
+Check that a published page contains the "Champis.net species page" block, and that your site is allowed: on champis.net, your society must have exhibitions, "Visible sans compte" checked and the site's address in its "Domaines autorisés (partage externe)". If the /species/… addresses still do not work, save the permalink settings once (Settings > Permalinks).
 
-= La recherche ne trouve pas « cèpe » ou « girolle » =
+= The search does not find "cep" or "chanterelle" =
 
-Elle porte sur les noms scientifiques, comme sur champis.net : tapez le début du genre puis de l'espèce, par exemple « bol edu » pour *Boletus edulis*. La fiche affiche ensuite les noms français.
+It works on scientific names, as on champis.net: type the beginning of the genus then of the species, for example "bol edu" for *Boletus edulis*. The species page then shows the common names.
 
-= Combien de temps faut-il pour qu'une modification apparaisse sur mon site ? =
+= How long does it take for a change to appear on my site? =
 
-Au plus 5 minutes pour la liste d'une exposition : le navigateur de chaque visiteur la garde en mémoire pendant ce temps. Une heure pour les listes d'une fiche espèce et un jour pour ses autres données, que le site garde en cache.
+At most 5 minutes for the list of an exhibition: each visitor's browser keeps it in memory for that time. One hour for the lists of a species page and one day for its other data, which the site keeps in cache.
 
-= Les clés de détermination demandent-elles une autorisation ? =
+= Do the identification keys require an authorization? =
 
-Non : les clés Mycoclé s'affichent sur tout site, sans réglage. Seules les expositions et les fiches espèces demandent que votre société autorise votre site sur champis.net.
+No: the Mycoclé keys are shown on any site, without settings. Only exhibitions and species pages require your society to allow your site on champis.net.
 
-= Où obtenir de l'aide ? =
+= Where can I get help? =
 
-Le mode d'emploi de l'extension est sur champis.net : [Plugin WordPress](https://champis.net/article/2011478). Le lien « Aide » sous l'extension, dans la liste des extensions, et celui des réglages de chaque bloc y mènent aussi. Pour une question, écrivez à info@champis.net.
+The plugin's user guide is on champis.net: [WordPress plugin](https://champis.net/article/2011478). The "Help" link under the plugin, in the plugins list, and the one in each block's settings also lead to it. For a question, write to info@champis.net.
 
-== Services externes ==
+== External services ==
 
-Les blocs et les codes courts lisent des données publiques, directement depuis le navigateur du visiteur, sauf les fiches espèces, lues par le serveur du site. Aucune donnée des visiteurs du site n'y est envoyée, hormis ce que contient toute requête web (adresse IP, navigateur) et, pour la recherche d'espèce, le texte cherché.
+The blocks and shortcodes read public data, directly from the visitor's browser, except species pages, read by the site's server. No data about the site's visitors is sent there, apart from what any web request contains (IP address, browser) and, for the species search, the text searched for.
 
-* **Le forum champis.net** (https://champis.net) : les expositions, les événements et les espèces. Le site lui envoie son adresse, pour connaître les expositions qui l'autorisent (dans l'éditeur, et depuis le serveur pour les fiches espèces). Les fiches espèces sont demandées par le serveur du site et gardées en cache (une heure à un jour). La recherche d'espèce envoie à champis.net le texte que le visiteur tape. Conditions d'utilisation et confidentialité : https://champis.net
-* **L'API des clés Mycoclé** (https://api.mycolim.fr) : la liste des clés de détermination, puis chaque clé que le visiteur ouvre, ses figures et documents, et son fichier quand il le télécharge. Elle publie le catalogue du dépôt public https://github.com/Mycocle/cles ; les clés renvoient vers la page de Mycoclé, le logiciel dont elles viennent : https://mycolim.fr/logiciels/mycocle/
+* **The champis.net forum** (https://champis.net): exhibitions, events and species. The site sends it its address, to know the exhibitions that allow it (in the editor, and from the server for species pages). Species pages are requested by the site's server and kept in cache (one hour to one day). The species search sends champis.net the text the visitor types. Terms of use and privacy: https://champis.net
+* **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
 
+= 4.0.0 =
+* The plugin is now written in English and translated into French (France, Switzerland, Belgium and Canada): French-speaking sites keep everything in French, other sites show it in English. The translations come with the plugin and from translate.wordpress.org.
+* Dates and sorting follow the site's language.
+* The default label of the species search block follows the site's language; a label set in the block is kept.
+
 = 3.7.2 =
-* Fiches espèces : Champis.net dans les référentiels, après MycoDB, avec un lien vers la page de l'espèce sur champis.net (photos, discussions, clés de détermination).
+* Species pages: Champis.net in the references, after MycoDB, with a link to the species page on champis.net (photos, discussions, identification keys).
 
 = 3.7.1 =
-* Fiches espèces : les photos de vos listes en diaporama en tête de fiche, comme sur champis.net (flèches, glissement du doigt, clavier), chacune légendée du nom de l'espèce et de son numéro, puis de la liste et de sa date, et en plein écran dans la visionneuse du diaporama des expositions. Elles remplacent les miniatures sous chaque liste.
-* Fiches espèces : « Dans nos listes » devient « Nos observations », une ligne par liste (date, nom, lieu et numéro), et n'apparaît plus pour une espèce qui ne figure dans aucune.
-* Recherche d'espèce : le libellé peut être un titre (réglage « Style du libellé » du bloc), du style des titres voisins ; dans la fiche, « Chercher une autre espèce » a la taille des autres parties.
+* Species pages: the photos of your lists as a slideshow at the top of the page, as on champis.net (arrows, swipe, keyboard), each captioned with the species name and number, then with the list and its date, and fullscreen in the viewer of the exhibitions' slideshow. They replace the thumbnails under each list.
+* Species pages: "Dans nos listes" becomes "Our observations", one row per list (date, name, place and number), and no longer appears for a species that appears in none.
+* Species search: the label can be a heading (the block's "Label style" setting), styled like the neighbouring headings; in the species page, "Search for another species" is the size of the other parts.
 
 = 3.7.0 =
-* Nouveau bloc « Fiche espèce champis.net » : placé dans une page, il fait afficher à l'adresse `/species/{numéro}/{nom}/` du site la fiche d'une espèce de champis.net (noms, référentiels, systématique, taxons enfants, synonymes) et les listes de votre société où elle figure, avec leurs photos. Pour les sites que champis.net autorise, comme les expositions.
-* Nouveau bloc « Recherche d'espèce champis.net » : un champ qui propose les espèces de champis.net et mène à leur fiche sur le site.
-* Expositions : les noms d'espèces mènent à leur fiche sur le site, s'il en a, plutôt qu'à champis.net.
+* New "Champis.net species page" block: placed in a page, it shows at the site's `/species/{number}/{name}/` address the page of a champis.net species (names, references, classification, child taxa, synonyms) and the lists of your society where it appears, with their photos. For the sites champis.net allows, like exhibitions.
+* New "Champis.net species search" block: a field that suggests champis.net species and leads to their page on the site.
+* Exhibitions: species names lead to their page on the site, if it has one, rather than to champis.net.
 
 = 3.6.0 =
-* Clés de détermination : elles viennent maintenant de l'API des clés Mycoclé (api.mycolim.fr), qui publie le catalogue du dépôt Mycocle/cles : plus de 730 clés à parcourir au lieu de 570, avec leurs auteurs, leur année et leur langue.
-* Clés : les figures (dessins, photos) s'affichent dans l'étape qui les appelle, les documents PDF s'ouvrent dans un nouvel onglet, et une sous-clé s'ouvre dans la même page (Précédent revient à la clé d'avant).
-* Clés : chaque clé se télécharge pour Mycoclé ; le lien vers sa discussion sur champis.net est retiré.
-* Clés : l'adresse d'une clé ouverte devient `#cle-` suivi de son identifiant (`#cle-aleuria-haffner-1993`) ; les anciennes adresses en `#cle-` suivi d'un numéro ne l'ouvrent plus. Le code court accepte aussi le code de la langue : `[champis-cles langue="fr"]`.
-* Le lien « Mycoclé, G. Fannechère » mène au nouveau site de Mycoclé, mycolim.fr.
+* Identification keys: they now come from the Mycoclé keys API (api.mycolim.fr), which publishes the catalogue of the Mycocle/cles repository: more than 730 keys to follow instead of 570, with their authors, year and language.
+* Keys: the figures (drawings, photos) are shown in the step that calls them, PDF documents open in a new tab, and a sub-key opens in the same page (Back returns to the previous key).
+* Keys: each key can be downloaded for Mycoclé; the link to its discussion on champis.net is removed.
+* Keys: the address of an opened key becomes `#cle-` followed by its identifier (`#cle-aleuria-haffner-1993`); the old addresses with `#cle-` followed by a number no longer open it. The shortcode also accepts the language code: `[champis-cles langue="fr"]`.
+* The "Mycoclé, G. Fannechère" link leads to Mycoclé's new site, mycolim.fr.
 
 = 3.5.0 =
-* Nouveau bloc « Clés de détermination champis.net » et nouveau code court `[champis-cles]` : les clés de détermination en accès libre de champis.net (plus de 570, celles de l'application Champis), à chercher par titre ou auteur, à filtrer par langue et à parcourir choix après choix jusqu'au nom de l'espèce. La source, « Mycoclé, G. Fannechère », est citée. Le réglage « Langue » du bloc, ou `langue="…"` dans le code court, choisit les clés montrées d'abord.
-* Aide : un lien vers le mode d'emploi de l'extension sur champis.net (https://champis.net/article/2011478) dans la liste des extensions, dans les réglages de chaque bloc et dans ce fichier. Il remplace l'ancien lien vers le forum, qui ne fonctionnait plus.
+* New "Champis.net identification keys" block and new `[champis-cles]` shortcode: the freely available identification keys of champis.net (more than 570, those of the Champis app), to search by title or author, filter by language and follow choice after choice down to the species name. The source, "Mycoclé, G. Fannechère", is credited. The block's "Language" setting, or `langue="…"` in the shortcode, chooses the keys shown first.
+* Help: a link to the plugin's user guide on champis.net (https://champis.net/article/2011478) in the plugins list, in each block's settings and in this file. It replaces the old link to the forum, which no longer worked.
 
 = 3.4.0 =
-* Nouveau bloc « Exposition champis.net » : l'exposition se choisit dans un menu, qui propose celles des sociétés ayant indiqué l'adresse du site dans leurs « Domaines autorisés (partage externe) » sur champis.net. La liste s'affiche dans l'éditeur. Le réglage « Espèces affichées » fixe le nombre d'espèces montrées d'abord et à chaque clic sur « Afficher plus ».
-* Nouveau bloc « Événements champis.net » : les prochains événements, avec leur nombre en réglage (de 1 à 50).
-* Les codes courts `[champis-expo-N]` et `[champis-evenements]` fonctionnent comme avant.
+* New "Champis.net exhibition" block: the exhibition is chosen from a menu, which offers those of the societies that have entered the site's address in their "Domaines autorisés (partage externe)" on champis.net. The list is shown in the editor. The "Species shown" setting sets the number of species shown first and at each click on "Show more".
+* New "Champis.net events" block: the upcoming events, with their number as a setting (from 1 to 50).
+* The `[champis-expo-N]` and `[champis-evenements]` shortcodes work as before.
 
 = 3.3.0 =
-* Expositions : les remarques saisies pour une espèce sur champis.net s'affichent, comme sur la page publique de l'exposition. Une icône « i » à côté du nom de l'espèce les ouvre dans une petite fenêtre (aussi au clavier et avec un lecteur d'écran) ; Échap, le bouton Fermer ou un clic à côté la ferment.
+* Exhibitions: the notes entered for a species on champis.net are shown, as on the exhibition's public page. An "i" icon next to the species name opens them in a small window (also with the keyboard and a screen reader); Escape, the Close button or a click outside close it.
 
 = 3.2.2 =
-* Expositions : des boutons « Diaporama » et « Afficher plus » plus discrets, avec un contour fin plutôt que le bouton plein du thème. « Diaporama » rejoint la ligne du résumé, « Afficher plus » est centré sous la liste.
-* Expositions : une icône devant les liens Excel et PDF.
-* Expositions : le champ de recherche indique « Chercher par nom ou numéro… », ou seulement « Chercher par nom… » si l'exposition ne numérote pas ses espèces.
+* Exhibitions: more discreet "Slideshow" and "Show more" buttons, with a thin outline rather than the theme's filled button. "Slideshow" joins the summary line, "Show more" is centred under the list.
+* Exhibitions: an icon before the Excel and PDF links.
+* Exhibitions: the search field says "Search by name or number…", or only "Search by name…" if the exhibition does not number its species.
 
 = 3.2.1 =
-* Expositions : la liste reste lisible quel que soit le thème (taille du texte, champs, boutons et tableau), par exemple avec Divi.
-* Retrait des anciens codes courts `[champis-events]` et `[champis-exhibition-N]`, dont les services (api.champis.net et intranet.champis.net) n'existent plus. Utilisez `[champis-evenements]` et `[champis-expo-N]`.
+* Exhibitions: the list stays readable whatever the theme (text size, fields, buttons and table), for example with Divi.
+* Removal of the old `[champis-events]` and `[champis-exhibition-N]` shortcodes, whose services (api.champis.net and intranet.champis.net) no longer exist. Use `[champis-evenements]` and `[champis-expo-N]`.
 
 = 3.2.0 =
-* Expositions : un script environ 15 fois plus léger (16 Ko au lieu de 236), sans bibliothèque d'interface ; la liste prend le style des champs, listes et boutons du thème.
-* Expositions : une colonne « Espèce » réunit le nom scientifique et le nom vernaculaire, la colonne Famille est retirée ; le tri se fait par un menu « Trier par », qui propose aussi les derniers et les premiers ajouts.
-* Expositions : « Afficher plus » (20 espèces de plus à chaque clic) remplace la pagination par pages.
-* Expositions : un diaporama de toutes les photos de la liste ; une miniature l'ouvre à la photo de son espèce.
-* Expositions : les fichiers Excel et PDF sont ceux de champis.net (la bibliothèque Excel n'est plus chargée), et le PDF est nouveau.
+* Exhibitions: a script about 15 times lighter (16 KB instead of 236), without an interface library; the list takes the style of the theme's fields, lists and buttons.
+* Exhibitions: a "Species" column brings together the scientific name and the common name, the Family column is removed; sorting is done with a "Sort by" menu, which also offers the latest and first additions.
+* Exhibitions: "Show more" (20 more species at each click) replaces pagination by pages.
+* Exhibitions: a slideshow of all the photos of the list; a thumbnail opens it at the photo of its species.
+* Exhibitions: the Excel and PDF files are those of champis.net (the Excel library is no longer loaded), and the PDF is new.
 
 = 3.1.0 =
-* Expositions : si l'exposition numérote ses espèces, une colonne N° (triable) s'affiche en premier et la liste est d'abord dans l'ordre des numéros (« 2a » avant « 10a »), y compris dans l'export Excel. Sans numéros, rien ne change : pas de colonne N° et ordre alphabétique par nom scientifique.
+* Exhibitions: if the exhibition numbers its species, a No. column (sortable) is shown first and the list is first in number order ("2a" before "10a"), including in the Excel export. Without numbers, nothing changes: no No. column and alphabetical order by scientific name.
 
 = 3.0.3 =
-* Expositions : le texte de la liste n'est plus affiché en tout petit avec les thèmes qui réduisent la taille de base de la page (par exemple html { font-size: 62.5% }).
+* Exhibitions: the text of the list is no longer shown very small with themes that reduce the page's base size (for example html { font-size: 62.5% }).
 
 = 3.0.2 =
-* Expositions : le nom de l'exposition n'est plus affiché au-dessus de la liste, il faisait doublon avec le titre de l'article ou de la page.
+* Exhibitions: the exhibition name is no longer shown above the list, it duplicated the title of the post or page.
 
 = 3.0.1 =
-* Expositions : la colonne Photos n'apparaît que si l'exposition a des photos.
+* Exhibitions: the Photos column only appears if the exhibition has photos.
 
 = 3.0.0 =
-* Nouveau code court `[champis-expo-N]` : liste des espèces d'une exposition, lue depuis le nouveau forum champis.net.
-* Nouveau code court `[champis-evenements]` : prochains événements, lus depuis le nouveau forum champis.net.
-* Expositions : recherche par nom vernaculaire et famille sans tenir compte des accents, tri par colonne, colonne Famille, miniatures des photos, visionneuse avec légende, flèches du clavier et glissement du doigt, dates et nombre d'espèces, liens vers les pages espèces de champis.net, export Excel complet (numéro, auteur, famille), messages d'erreur, adaptation aux petits écrans.
-* Événements : les adresses e-mail deviennent des liens, les liens affichent le nom du site plutôt que l'adresse complète, message en cas de panne.
-* L'affichage reprend la police et la couleur des liens du thème.
-* Les scripts ne sont chargés que sur les pages qui les utilisent, utilisent la version de React fournie par WordPress, et la bibliothèque Excel n'est chargée qu'au clic sur « Télécharger ».
-* Nécessite WordPress 6.6 ou plus récent.
+* New `[champis-expo-N]` shortcode: species list of an exhibition, read from the new champis.net forum.
+* New `[champis-evenements]` shortcode: upcoming events, read from the new champis.net forum.
+* Exhibitions: search by common name and family ignoring accents, sorting by column, Family column, photo thumbnails, viewer with caption, keyboard arrows and swipe, dates and number of species, links to the champis.net species pages, full Excel export (number, author, family), error messages, small screens.
+* Events: e-mail addresses become links, links show the site name rather than the full address, message in case of failure.
+* The display uses the theme's font and link colour.
+* Scripts are only loaded on the pages that use them, use the React version provided by WordPress, and the Excel library is only loaded on clicking "Download".
+* Requires WordPress 6.6 or later.
 
 == Upgrade Notice ==
 
+= 4.0.0 =
+The plugin is now written in English and translated into French (France, Switzerland, Belgium, Canada): French-speaking sites keep everything in French.
+
 = 3.7.0 =
-Fiches espèces et recherche d'espèce sur votre site, pour les sites que champis.net autorise. Ajoutez le bloc « Fiche espèce champis.net » à une page pour les activer.
+Species pages and species search on your site, for the sites champis.net allows. Add the "Champis.net species page" block to a page to enable them.
 
 = 3.6.0 =
-Les clés de détermination viennent de l'API des clés Mycoclé (api.mycolim.fr) : plus de clés, avec leurs figures. Les liens partagés vers une clé (`#cle-` suivi d'un numéro) changent.
+The identification keys come from the Mycoclé keys API (api.mycolim.fr): more keys, with their figures. Shared links to a key (`#cle-` followed by a number) change.
 
 = 3.2.1 =
-Les anciens codes courts `[champis-events]` et `[champis-exhibition-N]` sont retirés : remplacez-les par `[champis-evenements]` et `[champis-expo-N]`.
+The old `[champis-events]` and `[champis-exhibition-N]` shortcodes are removed: replace them with `[champis-evenements]` and `[champis-expo-N]`.
 
 = 3.0.0 =
-Nécessite WordPress 6.6. Nouveaux codes courts `[champis-expo-N]` et `[champis-evenements]` ; les anciens fonctionnent toujours.
+Requires WordPress 6.6. New `[champis-expo-N]` and `[champis-evenements]` shortcodes; the old ones still work.
 
-== Développement ==
+== Development ==
 
-Les widgets des codes courts et la recherche d'espèce sont dans `assets/js/` et sont compilés dans `assets/dist/` par esbuild (`build.mjs`). Les fiches espèces (adresses, lecture de champis.net, affichage) sont dans `includes/species.php`. Les blocs sont dans `src/` et sont compilés dans `build/` par `@wordpress/scripts`, comme dans le tutoriel de WordPress. Une seule commande compile les deux :
+The shortcode widgets and the species search are in `assets/js/` and are built into `assets/dist/` by esbuild (`build.mjs`). Species pages (addresses, reading champis.net, display) are in `includes/species.php`. The blocks are in `src/` and are built into `build/` by `@wordpress/scripts`, as in the WordPress tutorial. A single command builds both:
 
     npm install
     npm run build
 
-`expo.js`, `events.js`, `cles.js` et `species-search.js` utilisent le React fourni par WordPress. Les styles de `expo.js` et `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) y sont embarqués. Dans l'éditeur, chaque bloc affiche le même composant (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
+`expo.js`, `events.js`, `cles.js` and `species-search.js` use the React provided by WordPress, and `wp.i18n` for their translations. The styles of `expo.js` and `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) are embedded in them. In the editor, each block shows the same component (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
 
-Pour tester avec une autre instance du forum, définissez la constante `CHAMPIS_FLARUM_API_BASE` (par exemple dans `wp-config.php`) avant le chargement de l'extension ; pour une autre instance de l'API des clés (par exemple une copie locale de mycocle-api), la constante `CHAMPIS_CLES_API_BASE`. Pour qu'une copie locale du site passe pour le vrai (expositions et fiches espèces autorisées), la constante `CHAMPIS_NET_SITE_ORIGIN` (par exemple `https://www.exemple.ch`).
+The texts are in English; the French translations are in `languages/` (`.po`, `.mo`, `.l10n.php` and, for the scripts, `.json` made by `wp i18n make-json`). After changing a text: `wp i18n make-pot . languages/champis-net.pot --exclude=src,assets/js,node_modules,languages`, update the `.po` files, then `wp i18n make-json languages --no-purge`, `wp i18n make-mo languages` and `wp i18n make-php languages`.
+
+To test with another instance of the forum, define the `CHAMPIS_FLARUM_API_BASE` constant (for example in `wp-config.php`) before the plugin loads; for another instance of the keys API (for example a local copy of mycocle-api), the `CHAMPIS_CLES_API_BASE` constant. For a local copy of the site to pass for the real one (exhibitions and species pages allowed), the `CHAMPIS_NET_SITE_ORIGIN` constant (for example `https://www.example.ch`).

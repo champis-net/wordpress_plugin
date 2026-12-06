@@ -462,13 +462,17 @@ function champis_net_species_description($species) {
     $attributes = $species['attributes'];
     $name = trim((string) ($attributes['scientificName'] ?? $attributes['canonicalName'] ?? ''));
     $vernacular = trim((string) ($attributes['vernacularName'] ?? ''));
-    $text = $vernacular === '' ? $name : $name . ' (' . $vernacular . ')';
-    $text .= ' : référentiels, systématique et synonymes.';
+    $text = sprintf(
+        /* translators: %s: species name, with its common names */
+        __('%s: references, classification and synonyms.', 'champis-net'),
+        $vernacular === '' ? $name : $name . ' (' . $vernacular . ')'
+    );
 
     $years = array_unique(array_filter(array_map(static fn ($exhibition) => substr((string) ($exhibition['startDate'] ?? ''), 0, 4), $species['exhibitions'])));
     if ($years) {
         sort($years);
-        $text .= ' Nos observations : ' . implode(', ', $years) . '.';
+        /* translators: %s: years, for example "2023, 2025" */
+        $text .= ' ' . sprintf(__('Our observations: %s.', 'champis-net'), implode(', ', $years));
     }
 
     return $text;
@@ -653,7 +657,8 @@ function champis_net_species_link_html($id, $canonical_name, $label_html) {
 
 /**
  * « 18–19 octobre 2025 », « 30 septembre – 1er octobre 2025 » ou
- * « 7 novembre 2026 », dans la langue du site.
+ * « 7 novembre 2026 », dans la langue du site : les formats de date sont
+ * traduisibles (« October 18–19, 2025 » en anglais).
  */
 function champis_net_format_dates($start, $end = null) {
     $start_time = strtotime((string) $start . ' 12:00:00 UTC');
@@ -662,18 +667,55 @@ function champis_net_format_dates($start, $end = null) {
     }
 
     $timezone = new DateTimeZone('UTC');
+    /* translators: date format of a single day, see https://www.php.net/manual/datetime.format.php */
+    $full = _x('F j, Y', 'single date', 'champis-net');
     $end_time = $end ? strtotime((string) $end . ' 12:00:00 UTC') : false;
     if (! $end_time || $end_time === $start_time) {
-        return wp_date('j F Y', $start_time, $timezone);
+        return wp_date($full, $start_time, $timezone);
     }
 
     if (wp_date('Y-m', $start_time, $timezone) === wp_date('Y-m', $end_time, $timezone)) {
-        return wp_date('j', $start_time, $timezone) . '–' . wp_date('j F Y', $end_time, $timezone);
+        /* translators: date formats of a range within one month ("October 18–19, 2025"): its first day, then its last day */
+        return wp_date(_x('F j', 'first day of a range within one month', 'champis-net'), $start_time, $timezone) . '–' . wp_date(_x('j, Y', 'last day of a range within one month', 'champis-net'), $end_time, $timezone);
     }
 
-    $start_format = wp_date('Y', $start_time, $timezone) === wp_date('Y', $end_time, $timezone) ? 'j F' : 'j F Y';
+    /* translators: date format of the first day of a range within one year ("September 30 – October 1, 2025") */
+    $start_format = wp_date('Y', $start_time, $timezone) === wp_date('Y', $end_time, $timezone) ? _x('F j', 'first day of a range within one year', 'champis-net') : $full;
 
-    return wp_date($start_format, $start_time, $timezone) . ' – ' . wp_date('j F Y', $end_time, $timezone);
+    return wp_date($start_format, $start_time, $timezone) . ' – ' . wp_date($full, $end_time, $timezone);
+}
+
+/**
+ * Les rangs et les statuts que champis.net donne déjà traduits en français
+ * (SpeciesCorrectionLookup::RANK_LABELS, côté champis-species), dans la
+ * langue du site. Une valeur inconnue reste telle quelle.
+ */
+function champis_net_taxon_label($value) {
+    $labels = [
+        'Espèce' => __('Species', 'champis-net'),
+        'Genre' => __('Genus', 'champis-net'),
+        'Famille' => __('Family', 'champis-net'),
+        'Ordre' => __('Order', 'champis-net'),
+        'Classe' => __('Class', 'champis-net'),
+        'Embranchement' => __('Phylum', 'champis-net'),
+        'Règne' => __('Kingdom', 'champis-net'),
+        'Sous-espèce' => __('Subspecies', 'champis-net'),
+        'Variété' => __('Variety', 'champis-net'),
+        'Forme' => __('Form', 'champis-net'),
+        'Valide' => __('Accepted', 'champis-net'),
+        'Synonyme' => __('Synonym', 'champis-net'),
+    ];
+
+    return $labels[$value] ?? $value;
+}
+
+/**
+ * « GBIF : », « Règne : » : le libellé d'une ligne des cadres de la fiche,
+ * avec la ponctuation de la langue du site (« GBIF: » en anglais).
+ */
+function champis_net_label_html($label) {
+    /* translators: %s: a label, such as "GBIF" or "Kingdom" */
+    return '<span class="champis-species-source">' . esc_html(sprintf(__('%s:', 'champis-net'), $label)) . '</span> ';
 }
 
 /**
@@ -690,7 +732,7 @@ function champis_net_render_species($species, $show_name = false) {
 
     ob_start();
 
-    $kind = array_filter([$rank, $attributes['status'] ?? '']);
+    $kind = array_map('champis_net_taxon_label', array_filter([$rank, $attributes['status'] ?? '']));
     if ($kind) {
         echo '<p class="champis-species-kind">' . esc_html(implode(' · ', $kind)) . '</p>';
     }
@@ -705,13 +747,21 @@ function champis_net_render_species($species, $show_name = false) {
 
     if ($species['synonym'] !== null) {
         echo '<p class="champis-species-note">'
-            . champis_net_scientific_name_html($species['synonym']['canonicalName'], $species['synonym']['scientificName'], $species['synonym']['rank']) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé.
-            . ' est un synonyme : voici la fiche du nom accepté.</p>';
+            . sprintf(
+                /* translators: %s: the name searched for, a synonym */
+                esc_html__('%s is a synonym: this is the page of the accepted name.', 'champis-net'),
+                champis_net_scientific_name_html($species['synonym']['canonicalName'], $species['synonym']['scientificName'], $species['synonym']['rank'])
+            ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé.
+            . '</p>';
     }
 
     if (! empty($attributes['basionymId']) && ! empty($attributes['basionym'])) {
-        echo '<p class="champis-species-basionym">Basionyme : '
-            . champis_net_species_link_html((int) $attributes['basionymId'], '', esc_html($attributes['basionym'])) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé.
+        echo '<p class="champis-species-basionym">'
+            . sprintf(
+                /* translators: %s: the basionym, with a link to its page */
+                esc_html__('Basionym: %s', 'champis-net'),
+                champis_net_species_link_html((int) $attributes['basionymId'], '', esc_html($attributes['basionym']))
+            ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé.
             . '</p>';
     }
 
@@ -723,10 +773,10 @@ function champis_net_render_species($species, $show_name = false) {
     champis_net_render_species_classification($attributes, $id);
 
     if ($species['children']) {
-        champis_net_render_species_list('Taxons enfants', $species['children']);
+        champis_net_render_species_list(__('Child taxa', 'champis-net'), $species['children']);
     }
     if ($species['synonyms']) {
-        champis_net_render_species_list('Synonymes', $species['synonyms']);
+        champis_net_render_species_list(__('Synonyms', 'champis-net'), $species['synonyms']);
     }
     echo '</div>';
 
@@ -759,7 +809,7 @@ function champis_net_render_species_exhibitions($species) {
     $societies = array_unique(array_column((array) champis_net_site_exhibitions(), 'societyName'));
     $accepted_name = (string) ($species['attributes']['canonicalName'] ?? '');
 
-    echo '<section class="champis-species-observations"><h2>' . esc_html__('Nos observations', 'champis-net') . '</h2><ul class="champis-species-observations-list">';
+    echo '<section class="champis-species-observations"><h2>' . esc_html__('Our observations', 'champis-net') . '</h2><ul class="champis-species-observations-list">';
     foreach ($exhibitions as $exhibition) {
         $start = (string) ($exhibition['startDate'] ?? '');
         $meta = array_map('esc_html', array_filter([
@@ -769,10 +819,12 @@ function champis_net_render_species_exhibitions($species) {
 
         foreach ($exhibition['findings'] ?? [] as $finding) {
             if (! empty($finding['label'])) {
-                $meta[] = 'n° ' . esc_html($finding['label']);
+                /* translators: %s: the species number in the list */
+                $meta[] = esc_html(sprintf(__('no. %s', 'champis-net'), $finding['label']));
             }
             if (! empty($finding['canonicalName']) && $finding['canonicalName'] !== $accepted_name) {
-                $meta[] = 'sous le nom ' . champis_net_species_name_html($finding['canonicalName']);
+                /* translators: %s: the name under which the species was listed */
+                $meta[] = sprintf(esc_html__('as %s', 'champis-net'), champis_net_species_name_html($finding['canonicalName']));
             }
         }
 
@@ -812,7 +864,8 @@ function champis_net_render_species_gallery($species) {
 
         foreach ($exhibition['findings'] ?? [] as $finding) {
             $name = (string) ($finding['canonicalName'] ?? $species['attributes']['canonicalName'] ?? '');
-            $name_html = champis_net_species_name_html($name) . (! empty($finding['label']) ? ', n° ' . esc_html($finding['label']) : '');
+            /* translators: %s: the species number in the list */
+            $name_html = champis_net_species_name_html($name) . (! empty($finding['label']) ? ', ' . esc_html(sprintf(__('no. %s', 'champis-net'), $finding['label'])) : '');
             $alt = trim($name . ', ' . ($exhibition['name'] ?? '') . ($dates !== '' ? ', ' . $dates : ''), ', ');
 
             foreach ($finding['photos'] ?? [] as $photo) {
@@ -830,9 +883,9 @@ function champis_net_render_species_gallery($species) {
     wp_enqueue_script('champis-species-gallery');
     $count = count($slides);
 
-    echo '<section class="champis-species-gallery" aria-label="' . esc_attr__('Photos de nos observations', 'champis-net') . '">';
+    echo '<section class="champis-species-gallery" aria-label="' . esc_attr__('Photos from our observations', 'champis-net') . '">';
     echo '<div class="champis-species-gallery-viewer">';
-    echo '<ul class="champis-species-gallery-track" tabindex="0" aria-label="' . esc_attr(sprintf(_n('%d photo', '%d photos', $count, 'champis-net'), $count)) . '">';
+    echo '<ul class="champis-species-gallery-track" tabindex="0" aria-label="' . esc_attr(sprintf(/* translators: %d: number of photos */ _n('%d photo', '%d photos', $count, 'champis-net'), $count)) . '">';
 
     foreach ($slides as $index => list($photo, $name_html, $list_html, $alt)) {
         $size = ! empty($photo['width']) && ! empty($photo['height'])
@@ -852,12 +905,12 @@ function champis_net_render_species_gallery($species) {
     echo '</ul>';
 
     $icon = static fn ($path) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . $path . '"/></svg>';
-    echo '<button type="button" class="champis-species-gallery-expand" aria-label="' . esc_attr__('Afficher en plein écran', 'champis-net') . '" title="' . esc_attr__('Plein écran', 'champis-net') . '" hidden>' . $icon('M5 19h3v2H3v-5h2v3zm0-14v3H3V3h5v2H5zm14 14v-3h2v5h-5v-2h3zM16 5V3h5v5h-2V5h-3z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
+    echo '<button type="button" class="champis-species-gallery-expand" aria-label="' . esc_attr__('Show fullscreen', 'champis-net') . '" title="' . esc_attr__('Fullscreen', 'champis-net') . '" hidden>' . $icon('M5 19h3v2H3v-5h2v3zm0-14v3H3V3h5v2H5zm14 14v-3h2v5h-5v-2h3zM16 5V3h5v5h-2V5h-3z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
 
     if ($count > 1) {
         $arrow = $icon;
-        echo '<button type="button" class="champis-species-gallery-nav champis-species-gallery-prev" aria-label="' . esc_attr__('Photo précédente', 'champis-net') . '" hidden>' . $arrow('M14 18l-6-6 6-6 1.4 1.4-4.6 4.6 4.6 4.6z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
-        echo '<button type="button" class="champis-species-gallery-nav champis-species-gallery-next" aria-label="' . esc_attr__('Photo suivante', 'champis-net') . '" hidden>' . $arrow('M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
+        echo '<button type="button" class="champis-species-gallery-nav champis-species-gallery-prev" aria-label="' . esc_attr__('Previous photo', 'champis-net') . '" hidden>' . $arrow('M14 18l-6-6 6-6 1.4 1.4-4.6 4.6 4.6 4.6z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
+        echo '<button type="button" class="champis-species-gallery-nav champis-species-gallery-next" aria-label="' . esc_attr__('Next photo', 'champis-net') . '" hidden>' . $arrow('M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z') . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe.
         echo '<p class="champis-species-gallery-count" aria-live="polite" hidden>1 / ' . (int) $count . '</p>';
     }
 
@@ -892,12 +945,12 @@ function champis_net_render_species_references($attributes, $id) {
     $links[] = ['Champis.net', CHAMPIS_FLARUM_API_BASE . '/species/' . $id . '/' . sanitize_title($canonical_name), champis_net_species_heading_html($attributes)];
 
     if (! empty($attributes['iucnCategoryLabel'])) {
-        $links[] = ['Liste rouge (UICN)', $attributes['iucnUrl'] ?? '', esc_html($attributes['iucnCategoryLabel'])];
+        $links[] = [__('Red List (IUCN)', 'champis-net'), $attributes['iucnUrl'] ?? '', esc_html($attributes['iucnCategoryLabel'])];
     }
 
-    echo '<section class="champis-species-box"><h2>Référentiels</h2><ul>';
+    echo '<section class="champis-species-box"><h2>' . esc_html__('References', 'champis-net') . '</h2><ul>';
     foreach ($links as list($source, $url, $label_html)) {
-        echo '<li><span class="champis-species-source">' . esc_html($source) . ' :</span> '
+        echo '<li>' . champis_net_label_html($source) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé.
             . ($url ? '<a href="' . esc_url($url) . '">' . $label_html . '</a>' : $label_html) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
             . '</li>';
     }
@@ -906,12 +959,12 @@ function champis_net_render_species_references($attributes, $id) {
 
 function champis_net_render_species_classification($attributes, $id) {
     $levels = [
-        'kingdom' => 'Règne',
-        'phylum' => 'Embranchement',
-        'class' => 'Classe',
-        'order' => 'Ordre',
-        'family' => 'Famille',
-        'genus' => 'Genre',
+        'kingdom' => __('Kingdom', 'champis-net'),
+        'phylum' => __('Phylum', 'champis-net'),
+        'class' => __('Class', 'champis-net'),
+        'order' => __('Order', 'champis-net'),
+        'family' => __('Family', 'champis-net'),
+        'genus' => __('Genus', 'champis-net'),
     ];
 
     $items = [];
@@ -925,7 +978,7 @@ function champis_net_render_species_classification($attributes, $id) {
         $name_html = $field === 'genus' ? '<i>' . esc_html($name) . '</i>' : esc_html($name);
         // Le genre a pour fiche « Amanita sp. » sur champis.net.
         $slug_name = $attributes['classificationSlugs'][$field] ?? $name;
-        $items[] = '<li><span class="champis-species-source">' . esc_html($label) . ' :</span> '
+        $items[] = '<li>' . champis_net_label_html($label)
             . ($key && $key !== $id ? champis_net_species_link_html($key, $slug_name, $name_html) : $name_html)
             . '</li>';
     }
@@ -934,7 +987,7 @@ function champis_net_render_species_classification($attributes, $id) {
         return;
     }
 
-    echo '<section class="champis-species-box"><h2>Systématique</h2><ul>' . implode('', $items) . '</ul></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
+    echo '<section class="champis-species-box"><h2>' . esc_html__('Classification', 'champis-net') . '</h2><ul>' . implode('', $items) . '</ul></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
 }
 
 /**
@@ -951,7 +1004,7 @@ function champis_net_render_species_list($title, $items) {
 
     echo '<section class="champis-species-box"><h2>' . esc_html($title) . '</h2><ul>' . implode('', array_slice($html, 0, 15)) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
     if (count($html) > 15) {
-        echo '<details><summary>' . esc_html(sprintf('Afficher les %d autres', count($html) - 15)) . '</summary><ul>' . implode('', array_slice($html, 15)) . '</ul></details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
+        echo '<details><summary>' . esc_html(sprintf(/* translators: %d: number of other names */ _n('Show %d more', 'Show %d more', count($html) - 15, 'champis-net'), count($html) - 15)) . '</summary><ul>' . implode('', array_slice($html, 15)) . '</ul></details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
     }
     echo '</section>';
 }

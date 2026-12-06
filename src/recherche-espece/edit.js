@@ -28,12 +28,13 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Réglages', 'champis-net' ) }>
+				<PanelBody title={ __( 'Settings', 'champis-net' ) }>
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Libellé', 'champis-net' ) }
+						label={ __( 'Label', 'champis-net' ) }
 						value={ label }
+						placeholder={ __( 'Search for a species', 'champis-net' ) }
 						onChange={ ( value ) =>
 							setAttributes( { label: value } )
 						}
@@ -41,20 +42,29 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Style du libellé', 'champis-net' ) }
+						label={ __( 'Label style', 'champis-net' ) }
 						help={ __(
-							'En titre, le libellé prend la taille et le style que votre thème donne aux titres de ce niveau : choisissez celui des titres voisins.',
+							'As a heading, the label takes the size and style your theme gives to headings of that level: choose the level of the neighbouring headings.',
 							'champis-net'
 						) }
 						value={ String( headingLevel ?? 0 ) }
 						options={ [
 							{
-								label: __( 'Texte simple', 'champis-net' ),
+								label: __( 'Plain text', 'champis-net' ),
 								value: '0',
 							},
-							{ label: __( 'Titre 2', 'champis-net' ), value: '2' },
-							{ label: __( 'Titre 3', 'champis-net' ), value: '3' },
-							{ label: __( 'Titre 4', 'champis-net' ), value: '4' },
+							{
+								label: __( 'Heading 2', 'champis-net' ),
+								value: '2',
+							},
+							{
+								label: __( 'Heading 3', 'champis-net' ),
+								value: '3',
+							},
+							{
+								label: __( 'Heading 4', 'champis-net' ),
+								value: '4',
+							},
 						] }
 						onChange={ ( value ) =>
 							setAttributes( {
@@ -70,7 +80,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ ! speciesPageId() && (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
-							'Aucune page n’affiche encore les fiches espèces : ajoutez le bloc « Fiche espèce champis.net » à une page publiée. La recherche ne s’affiche sur le site qu’ensuite.',
+							'No page shows the species pages yet: add the “Champis.net species page” block to a published page. The search is only shown on the site after that.',
 							'champis-net'
 						) }
 					</Notice>

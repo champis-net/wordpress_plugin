@@ -13,11 +13,11 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Réglages', 'champis-net' ) }>
+				<PanelBody title={ __( 'Settings', 'champis-net' ) }>
 					<RangeControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( "Nombre d'événements", 'champis-net' ) }
+						label={ __( 'Number of events', 'champis-net' ) }
 						value={ limit }
 						onChange={ ( value ) =>
 							setAttributes( { limit: value ?? 10 } )

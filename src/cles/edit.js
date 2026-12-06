@@ -18,10 +18,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	const languages = useMemo( () => languagesOf( keys ), [ keys ] );
 
 	const options = [
-		{ label: __( 'Toutes les langues', 'champis-net' ), value: '' },
+		{ label: __( 'All languages', 'champis-net' ), value: '' },
 		...languages.map( ( item ) => ( {
 			label: sprintf(
-				/* translators: 1: langue des clés, 2: leur nombre */
+				/* translators: 1: language of the keys, 2: their number */
 				__( '%1$s (%2$d)', 'champis-net' ),
 				item.language,
 				item.count
@@ -40,13 +40,13 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Réglages', 'champis-net' ) }>
+				<PanelBody title={ __( 'Settings', 'champis-net' ) }>
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Langue', 'champis-net' ) }
+						label={ __( 'Language', 'champis-net' ) }
 						help={ __(
-							'Les clés montrées au chargement de la page. Les visiteurs peuvent choisir une autre langue dans la liste.',
+							'The keys shown when the page loads. Visitors can choose another language from the list.',
 							'champis-net'
 						) }
 						value={ language }

@@ -105,20 +105,20 @@ function ExhibitionSelect( { exhibitions, value, onChange } ) {
 		<SelectControl
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
-			label={ __( 'Exposition', 'champis-net' ) }
+			label={ __( 'Exhibition', 'champis-net' ) }
 			value={ value ? String( value ) : '' }
 			onChange={ ( newValue ) =>
 				onChange( newValue ? parseInt( newValue, 10 ) : undefined )
 			}
 		>
 			<option value="">
-				{ __( 'Choisir une exposition…', 'champis-net' ) }
+				{ __( 'Choose an exhibition…', 'champis-net' ) }
 			</option>
 			{ value && ! isListed && (
 				<option value={ String( value ) }>
 					{ sprintf(
-						/* translators: %d: numéro de l'exposition sur champis.net */
-						__( 'Exposition n° %d', 'champis-net' ),
+						/* translators: %d: the exhibition number on champis.net */
+						__( 'Exhibition no. %d', 'champis-net' ),
 						value
 					) }
 				</option>
@@ -146,9 +146,9 @@ function NoExhibition() {
 		<div>
 			<p>
 				{ sprintf(
-					/* translators: %s: adresse du site, par exemple https://www.exemple.ch */
+					/* translators: %s: the site address, for example https://www.example.ch */
 					__(
-						"Aucune exposition n'est encore proposée pour ce site. Sur champis.net, ouvrez la page de votre société, cliquez sur « Modifier » et ajoutez %s aux « Domaines autorisés (partage externe) ».",
+						'No exhibition is offered for this site yet. On champis.net, open your society’s page, click “Modifier” and add %s to the “Domaines autorisés (partage externe)”.',
 						'champis-net'
 					),
 					config().siteOrigin || window.location.origin
@@ -164,12 +164,12 @@ function LoadError( { onRetry } ) {
 		<>
 			<p>
 				{ __(
-					"Les expositions n'ont pas pu être chargées depuis champis.net.",
+					'The exhibitions could not be loaded from champis.net.',
 					'champis-net'
 				) }
 			</p>
 			<Button variant="secondary" onClick={ onRetry }>
-				{ __( 'Réessayer', 'champis-net' ) }
+				{ __( 'Try again', 'champis-net' ) }
 			</Button>
 		</>
 	);
@@ -204,9 +204,9 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				<Placeholder
 					icon={ icon }
-					label={ __( 'Exposition champis.net', 'champis-net' ) }
+					label={ __( 'Champis.net exhibition', 'champis-net' ) }
 					instructions={ __(
-						"Choisissez une exposition de votre société : la liste de ses espèces s'affichera ici.",
+						'Choose an exhibition of your society: its list of species will be shown here.',
 						'champis-net'
 					) }
 				>
@@ -223,21 +223,21 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Réglages', 'champis-net' ) }>
+				<PanelBody title={ __( 'Settings', 'champis-net' ) }>
 					{ choice }
 					<p>
 						<ExternalLink
 							href={ `${ apiBase() }/expo/${ exhibitionId }` }
 						>
-							{ __( 'Voir sur champis.net', 'champis-net' ) }
+							{ __( 'View on champis.net', 'champis-net' ) }
 						</ExternalLink>
 					</p>
 					<RangeControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Espèces affichées', 'champis-net' ) }
+						label={ __( 'Species shown', 'champis-net' ) }
 						help={ __(
-							'Au chargement de la page, puis à chaque clic sur « Afficher plus ».',
+							'When the page loads, then at each click on “Show more”.',
 							'champis-net'
 						) }
 						value={ pageSize }
@@ -254,7 +254,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ ! isListed && (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
-							"Cette exposition n'est pas proposée pour ce site : son adresse ne figure pas dans les « Domaines autorisés (partage externe) » de la société sur champis.net, et la liste ne s'affichera pas sur la page publiée.",
+							'This exhibition is not offered for this site: its address is not in the society’s “Domaines autorisés (partage externe)” on champis.net, and the list will not be shown on the published page.',
 							'champis-net'
 						) }
 					</Notice>

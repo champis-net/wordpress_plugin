@@ -44,15 +44,15 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Réglages', 'champis-net' ) }>
+				<PanelBody title={ __( 'Settings', 'champis-net' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
-							"Afficher le nom de l'espèce dans la fiche",
+							'Show the species name in the page',
 							'champis-net'
 						) }
 						help={ __(
-							"Le nom de l'espèce remplace le titre de la page. Activez ce réglage si votre thème n'affiche pas ce titre.",
+							'The species name replaces the page title. Turn this setting on if your theme does not display that title.',
 							'champis-net'
 						) }
 						checked={ showName }
@@ -66,9 +66,9 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div { ...useBlockProps() }>
 				<Placeholder
 					icon={ icon }
-					label={ __( 'Fiche espèce champis.net', 'champis-net' ) }
+					label={ __( 'Champis.net species page', 'champis-net' ) }
 					instructions={ __(
-						"Cette page affiche les fiches espèces, à l'adresse /species/{numéro}/{nom}/ : les noms, les référentiels, la systématique et les synonymes de l'espèce sur champis.net, et vos expositions qui l'ont présentée. Le nom de l'espèce en devient le titre. Sans espèce, la page affiche la recherche.",
+						'This page shows the species pages, at the address /species/{number}/{name}/: the names, references, classification and synonyms of the species on champis.net, and your society’s observations of it. The species name becomes the page title. Without a species, the page shows the search.',
 						'champis-net'
 					) }
 				>
@@ -78,7 +78,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ postType && postType !== 'page' && (
 							<Notice status="warning" isDismissible={ false }>
 								{ __(
-									'Placez ce bloc dans une page : c’est elle qui affichera les fiches.',
+									'Place this block in a page: that page will show the species pages.',
 									'champis-net'
 								) }
 							</Notice>
@@ -88,9 +88,9 @@ export default function Edit( { attributes, setAttributes } ) {
 							pageId !== postId && (
 								<Notice status="info" isDismissible={ false }>
 									{ sprintf(
-										/* translators: %s: titre de la page qui affiche déjà les fiches */
+										/* translators: %s: title of the page that already shows the species pages */
 										__(
-											'La page « %s » affiche déjà les fiches espèces : celle-ci n’affichera que la recherche.',
+											'The page “%s” already shows the species pages: this one will only show the search.',
 											'champis-net'
 										),
 										config().speciesPageTitle
@@ -100,7 +100,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ postType === 'page' && ! pageId && (
 							<p>
 								{ __(
-									'Les fiches s’afficheront une fois la page publiée.',
+									'The species pages will be shown once the page is published.',
 									'champis-net'
 								) }
 							</p>
@@ -109,7 +109,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<p>
 								<ExternalLink href={ example }>
 									{ __(
-										'Exemple : la fiche d’Amanita muscaria',
+										'Example: the page of Amanita muscaria',
 										'champis-net'
 									) }
 								</ExternalLink>

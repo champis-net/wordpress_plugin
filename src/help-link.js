@@ -10,7 +10,7 @@ export default function HelpLink() {
 	return (
 		<p className="champis-net-help">
 			<ExternalLink href={ HELP_URL }>
-				{ __( "Aide de l'extension Champis.net", 'champis-net' ) }
+				{ __( 'Champis.net plugin help', 'champis-net' ) }
 			</ExternalLink>
 		</p>
 	);

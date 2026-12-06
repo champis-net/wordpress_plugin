@@ -2,11 +2,17 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "champis-net/espece",
-	"version": "3.7.2",
-	"title": "Fiche espèce champis.net",
+	"version": "4.0.0",
+	"title": "Champis.net species page",
 	"category": "widgets",
-	"description": "Fait de cette page celle des fiches espèces : /species/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d'une espèce de champis.net, et vos expositions qui l'ont présentée. Sans espèce, la page affiche la recherche.",
-	"keywords": [ "champignons", "mycologie", "espèce", "synonymes", "champis" ],
+	"description": "Makes this page the species page: /species/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search.",
+	"keywords": [
+		"mushrooms",
+		"mycology",
+		"species",
+		"synonyms",
+		"champis"
+	],
 	"attributes": {
 		"showName": {
 			"type": "boolean",

@@ -2,15 +2,15 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "champis-net/evenements",
-  "version": "3.7.2",
-  "title": "Événements champis.net",
+  "version": "4.0.0",
+  "title": "Champis.net events",
   "category": "widgets",
   "icon": "calendar-alt",
-  "description": "Les prochains événements mycologiques annoncés sur champis.net : expositions, sorties, journées d'étude.",
+  "description": "The upcoming mycological events announced on champis.net: exhibitions, forays, study days.",
   "keywords": [
-    "champignons",
-    "mycologie",
-    "agenda",
+    "mushrooms",
+    "mycology",
+    "calendar",
     "champis"
   ],
   "attributes": {

@@ -5,14 +5,14 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/cles',
-		'version' => '3.7.2',
-		'title' => 'Clés de détermination champis.net',
+		'version' => '4.0.0',
+		'title' => 'Champis.net identification keys',
 		'category' => 'widgets',
-		'description' => 'Les clés de détermination Mycoclé, à chercher par titre, auteur ou langue et à parcourir choix après choix.',
+		'description' => 'Mycoclé identification keys, to search by title, author or language and to follow choice after choice.',
 		'keywords' => array(
-			'champignons',
-			'mycologie',
-			'détermination',
+			'mushrooms',
+			'mycology',
+			'identification',
 			'mycoclé',
 			'champis'
 		),
@@ -38,15 +38,15 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/espece',
-		'version' => '3.7.2',
-		'title' => 'Fiche espèce champis.net',
+		'version' => '4.0.0',
+		'title' => 'Champis.net species page',
 		'category' => 'widgets',
-		'description' => 'Fait de cette page celle des fiches espèces : /species/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d\'une espèce de champis.net, et vos expositions qui l\'ont présentée. Sans espèce, la page affiche la recherche.',
+		'description' => 'Makes this page the species page: /species/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search.',
 		'keywords' => array(
-			'champignons',
-			'mycologie',
-			'espèce',
-			'synonymes',
+			'mushrooms',
+			'mycology',
+			'species',
+			'synonyms',
 			'champis'
 		),
 		'attributes' => array(
@@ -72,15 +72,15 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/evenements',
-		'version' => '3.7.2',
-		'title' => 'Événements champis.net',
+		'version' => '4.0.0',
+		'title' => 'Champis.net events',
 		'category' => 'widgets',
 		'icon' => 'calendar-alt',
-		'description' => 'Les prochains événements mycologiques annoncés sur champis.net : expositions, sorties, journées d\'étude.',
+		'description' => 'The upcoming mycological events announced on champis.net: exhibitions, forays, study days.',
 		'keywords' => array(
-			'champignons',
-			'mycologie',
-			'agenda',
+			'mushrooms',
+			'mycology',
+			'calendar',
 			'champis'
 		),
 		'attributes' => array(
@@ -106,14 +106,14 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/expo',
-		'version' => '3.7.2',
-		'title' => 'Exposition champis.net',
+		'version' => '4.0.0',
+		'title' => 'Champis.net exhibition',
 		'category' => 'widgets',
-		'description' => 'La liste des espèces d\'une exposition de votre société sur champis.net : recherche, tri, photos, exports Excel et PDF.',
+		'description' => 'The species list of an exhibition of your society on champis.net: search, sorting, photos, Excel and PDF exports.',
 		'keywords' => array(
-			'champignons',
-			'mycologie',
-			'espèces',
+			'mushrooms',
+			'mycology',
+			'species',
 			'champis'
 		),
 		'attributes' => array(
@@ -142,22 +142,22 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'champis-net/recherche-espece',
-		'version' => '3.7.2',
-		'title' => 'Recherche d\'espèce champis.net',
+		'version' => '4.0.0',
+		'title' => 'Champis.net species search',
 		'category' => 'widgets',
 		'icon' => 'search',
-		'description' => 'Un champ pour chercher une espèce par son nom scientifique, qui mène à sa fiche sur votre site : noms, référentiels, synonymes et vos expositions qui l\'ont présentée.',
+		'description' => 'A field to search for a species by its scientific name, leading to its page on your site: names, references, synonyms and your society’s observations of it.',
 		'keywords' => array(
-			'champignons',
-			'mycologie',
-			'espèce',
-			'recherche',
+			'mushrooms',
+			'mycology',
+			'species',
+			'search',
 			'champis'
 		),
 		'attributes' => array(
 			'label' => array(
 				'type' => 'string',
-				'default' => 'Chercher une espèce'
+				'default' => ''
 			),
 			'headingLevel' => array(
 				'type' => 'integer',

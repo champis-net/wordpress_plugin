@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { __ } from "@wordpress/i18n";
 
 // Prochains événements du forum champis.net : code court
 // [champis-evenements] (events.jsx) et bloc « Événements champis.net »
@@ -68,16 +69,16 @@ export function Events({ limit }) {
 
     useEffect(() => { load(); }, [load]);
 
-    if (status === "loading") return <p>Chargement...</p>;
+    if (status === "loading") return <p>{__("Loading…", "champis-net")}</p>;
     if (status === "error") {
         return (
             <div className="champis-events-root">
-                <p>Les événements n'ont pas pu être chargés.</p>
-                <button type="button" onClick={load}>Réessayer</button>
+                <p>{__("The events could not be loaded.", "champis-net")}</p>
+                <button type="button" onClick={load}>{__("Try again", "champis-net")}</button>
             </div>
         );
     }
-    if (events.length === 0) return <p>Aucun événement à venir pour l'instant.</p>;
+    if (events.length === 0) return <p>{__("No upcoming events for now.", "champis-net")}</p>;
 
     return (
         <ul className="champis-events-root" style={{ listStyle: "none", padding: 0 }}>

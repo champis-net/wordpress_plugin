@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { __, _n, sprintf } from "@wordpress/i18n";
 import { speciesUrl } from "./species-url.js";
+
+// La langue du site (<html lang="fr-FR">), pour le tri et les dates.
+const SITE_LANG = (document.documentElement.lang || "fr").toLowerCase();
 
 // Liste des espèces d'une exposition du forum champis.net : code court
 // [champis-expo-N] (expo.jsx, qui ajoute aussi expo.css à la page) et
@@ -44,10 +48,10 @@ function normalize(text) {
 }
 
 // Tri naturel en français (« 2a » avant « 10a », accents ignorés).
-const collator = new Intl.Collator("fr", { numeric: true, sensitivity: "base" });
+const collator = new Intl.Collator(SITE_LANG, { numeric: true, sensitivity: "base" });
 
 function speciesName(finding) {
-    return finding.attributes.speciesDisplay?.canonicalName ?? "Non déterminé";
+    return finding.attributes.speciesDisplay?.canonicalName ?? __("Undetermined", "champis-net");
 }
 
 // Une valeur manquante (pas de numéro, pas de nom vernaculaire, espèce non
@@ -69,11 +73,11 @@ const byAdded = (a, b) =>
 // Les ordres du menu « Trier par », chacun suivi de l'ordre des noms.
 // Numéro seulement si l'exposition numérote ses espèces.
 const SORTS = {
-    number: { label: "Numéro", compare: byText((finding) => finding.attributes.label) },
-    scientific: { label: "Nom scientifique", compare: byName },
-    vernacular: { label: "Nom vernaculaire", compare: byText((finding) => finding.attributes.vernacularName) },
-    newest: { label: "Derniers ajouts", compare: (a, b) => byAdded(b, a) },
-    oldest: { label: "Premiers ajouts", compare: byAdded },
+    number: { label: __("Number", "champis-net"), compare: byText((finding) => finding.attributes.label) },
+    scientific: { label: __("Scientific name", "champis-net"), compare: byName },
+    vernacular: { label: __("Common name", "champis-net"), compare: byText((finding) => finding.attributes.vernacularName) },
+    newest: { label: __("Latest additions", "champis-net"), compare: (a, b) => byAdded(b, a) },
+    oldest: { label: __("First additions", "champis-net"), compare: byAdded },
 };
 
 // Dates « AAAA-MM-JJ » lues comme des dates locales (new Date("2026-08-23")
@@ -85,7 +89,7 @@ function localDate(isoDate) {
 
 function formatDates(startDate, endDate) {
     if (!startDate) return "";
-    const format = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric" });
+    const format = new Intl.DateTimeFormat(SITE_LANG, { day: "numeric", month: "long", year: "numeric" });
     const start = localDate(startDate);
     if (!endDate || endDate === startDate) return format.format(start);
     const end = localDate(endDate);
@@ -206,7 +210,7 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
 
     if (status === "loading") {
         return (
-            <div className="champis-expo-root champis-expo-skeleton" aria-busy="true" aria-label="Chargement des espèces">
+            <div className="champis-expo-root champis-expo-skeleton" aria-busy="true" aria-label={__("Loading the species", "champis-net")}>
                 {[0, 1, 2, 3, 4, 5].map((i) => (
                     <span key={i} />
                 ))}
@@ -215,22 +219,22 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
     }
 
     if (status === "notFound") {
-        return <p>Cette exposition n'existe pas ou n'est pas publique.</p>;
+        return <p>{__("This exhibition does not exist or is not public.", "champis-net")}</p>;
     }
 
     if (status === "error") {
         return (
             <div className="champis-expo-root">
-                <p>Les espèces de cette exposition n'ont pas pu être chargées.</p>
+                <p>{__("The species of this exhibition could not be loaded.", "champis-net")}</p>
                 <button type="button" className="champis-expo-button" onClick={load}>
-                    Réessayer
+                    {__("Try again", "champis-net")}
                 </button>
             </div>
         );
     }
 
     const { startDate, endDate, location } = exhibition.attributes;
-    const summary = [formatDates(startDate, endDate), location, `${findings.length} ${findings.length > 1 ? "espèces" : "espèce"}`]
+    const summary = [formatDates(startDate, endDate), location, /* translators: %d: number of species */ sprintf(_n("%d species", "%d species", findings.length, "champis-net"), findings.length)]
         .filter(Boolean)
         .join(" · ");
     const shown = list.slice(0, shownCount);
@@ -246,20 +250,20 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
                 {hasPhotos && (
                     <button type="button" className="champis-expo-button" disabled={slides.length === 0} onClick={() => setViewerIndex(0)}>
                         <Icon name="play" />
-                        Diaporama
+                        {__("Slideshow", "champis-net")}
                     </button>
                 )}
             </div>
 
             {findings.length === 0 ? (
-                <p>Aucune espèce trouvée pour l'instant.</p>
+                <p>{__("No species found yet.", "champis-net")}</p>
             ) : (
                 <>
                     <div className="champis-expo-toolbar">
                         <input
                             type="search"
-                            aria-label="Rechercher une espèce"
-                            placeholder={hasNumbers ? "Chercher par nom ou numéro…" : "Chercher par nom…"}
+                            aria-label={__("Search for a species", "champis-net")}
+                            placeholder={hasNumbers ? __("Search by name or number…", "champis-net") : __("Search by name…", "champis-net")}
                             value={search}
                             onChange={(e) => {
                                 setSearch(e.target.value);
@@ -267,7 +271,7 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
                             }}
                         />
                         <label>
-                            Trier par
+                            {__("Sort by", "champis-net")}
                             <select
                                 value={sort}
                                 onChange={(e) => {
@@ -287,14 +291,14 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
                     </div>
 
                     {list.length === 0 ? (
-                        <p>Aucune espèce ne correspond à « {search.trim()} ».</p>
+                        <p>{/* translators: %s: the text searched for */ sprintf(__("No species matches “%s”.", "champis-net"), search.trim())}</p>
                     ) : (
                         <table className="champis-expo-table">
                             <thead>
                                 <tr>
-                                    {hasNumbers && <th className="champis-expo-no">N°</th>}
-                                    <th>Espèce</th>
-                                    {hasPhotos && <th className="champis-expo-photo">Photo</th>}
+                                    {hasNumbers && <th className="champis-expo-no">{__("No.", "champis-net")}</th>}
+                                    <th>{__("Species", "champis-net")}</th>
+                                    {hasPhotos && <th className="champis-expo-photo">{__("Photo", "champis-net")}</th>}
                                 </tr>
                             </thead>
                             <tbody>
@@ -315,17 +319,17 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
                     {shown.length < list.length && (
                         <div className="champis-expo-more">
                             <span>
-                                {shown.length} sur {list.length}
+                                {/* translators: 1: species shown, 2: species in the list */ sprintf(__("%1$d of %2$d", "champis-net"), shown.length, list.length)}
                             </span>
                             <button type="button" className="champis-expo-button" onClick={() => setShownCount((count) => count + pageSize)}>
                                 <Icon name="more" />
-                                Afficher plus
+                                {__("Show more", "champis-net")}
                             </button>
                         </div>
                     )}
 
                     <p className="champis-expo-downloads">
-                        <span>Télécharger la liste :</span>
+                        <span>{__("Download the list:", "champis-net")}</span>
                         <a href={`${files}.xlsx`}>
                             <Icon name="excel" />
                             Excel
@@ -357,7 +361,8 @@ function Row({ finding, hasNumbers, hasPhotos, onPhoto, onNote }) {
     const author = species?.author?.trim();
     const vernacular = finding.attributes.vernacularName;
     const photos = finding.attributes.photos ?? [];
-    const label = `Remarques sur ${speciesName(finding)}`;
+    /* translators: %s: species name */
+    const label = sprintf(__("Notes on %s", "champis-net"), speciesName(finding));
 
     return (
         <tr>
@@ -371,7 +376,7 @@ function Row({ finding, hasNumbers, hasPhotos, onPhoto, onNote }) {
                         {author && ` ${author}`}
                     </>
                 ) : (
-                    <i>Non déterminé</i>
+                    <i>{__("Undetermined", "champis-net")}</i>
                 )}
                 {/* Ses remarques, si sa société en a écrit : dans une petite
                     fenêtre, comme sur champis.net, pour garder une ligne par
@@ -394,11 +399,12 @@ function Row({ finding, hasNumbers, hasPhotos, onPhoto, onNote }) {
                             type="button"
                             className="champis-expo-thumb"
                             onClick={onPhoto}
-                            aria-label={
-                                photos.length > 1
-                                    ? `Voir les ${photos.length} photos de ${speciesName(finding)}`
-                                    : `Voir la photo de ${speciesName(finding)}`
-                            }
+                            aria-label={sprintf(
+                                /* translators: 1: number of photos, 2: species name */
+                                _n("See the photo of %2$s", "See the %1$d photos of %2$s", photos.length, "champis-net"),
+                                photos.length,
+                                speciesName(finding),
+                            )}
                         >
                             {photos[0].thumbnailUrl ? (
                                 <img src={photos[0].thumbnailUrl} alt="" width={48} height={48} loading="lazy" />
@@ -458,7 +464,7 @@ function NoteDialog({ finding, onClose }) {
                         {label && <>{label} · </>}
                         {speciesDisplay ? <i>{name}</i> : name}
                     </p>
-                    <button type="button" className="champis-expo-note-close" aria-label="Fermer" onClick={close}>
+                    <button type="button" className="champis-expo-note-close" aria-label={__("Close", "champis-net")} onClick={close}>
                         <Icon name="close" />
                     </button>
                 </div>
@@ -479,7 +485,7 @@ function NoteDialog({ finding, onClose }) {
 // diaporama des fiches espèces (species-gallery.jsx) : son titre (title) et
 // la légende de chaque photo (slide.captionHtml, du HTML écrit et échappé
 // par la fiche) y sont les siens.
-export function Viewer({ slides, index, onIndex, onClose, title = "Photos de l'exposition" }) {
+export function Viewer({ slides, index, onIndex, onClose, title = __("Exhibition photos", "champis-net") }) {
     const dialog = useRef(null);
     const touchStart = useRef(null);
     const count = slides.length;
@@ -542,7 +548,7 @@ export function Viewer({ slides, index, onIndex, onClose, title = "Photos de l'e
             className="champis-expo-viewer"
             role="dialog"
             aria-modal="true"
-            aria-label={`${title}, ${index + 1} sur ${count}`}
+            aria-label={/* translators: 1: viewer title, 2: photo number, 3: number of photos */ sprintf(__("%1$s, %2$d of %3$d", "champis-net"), title, index + 1, count)}
             onClick={onClose}
             onTouchStart={(e) => {
                 touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -551,7 +557,7 @@ export function Viewer({ slides, index, onIndex, onClose, title = "Photos de l'e
         >
             <div className="champis-expo-viewer-top">
                 <span>{count > 1 ? `${index + 1} / ${count}` : ""}</span>
-                <button type="button" aria-label="Fermer" onClick={onClose}>
+                <button type="button" aria-label={__("Close", "champis-net")} onClick={onClose}>
                     <Icon name="close" />
                 </button>
             </div>
@@ -581,7 +587,7 @@ export function Viewer({ slides, index, onIndex, onClose, title = "Photos de l'e
                     <button
                         type="button"
                         className="champis-expo-viewer-prev"
-                        aria-label="Photo précédente"
+                        aria-label={__("Previous photo", "champis-net")}
                         onClick={(e) => {
                             stop(e);
                             prev();
@@ -592,7 +598,7 @@ export function Viewer({ slides, index, onIndex, onClose, title = "Photos de l'e
                     <button
                         type="button"
                         className="champis-expo-viewer-next"
-                        aria-label="Photo suivante"
+                        aria-label={__("Next photo", "champis-net")}
                         onClick={(e) => {
                             stop(e);
                             next();

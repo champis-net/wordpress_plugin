@@ -1,5 +1,8 @@
 import React, { useEffect, useId, useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
 import { speciesUrl } from "./species-url.js";
+import { format } from "./i18n-format.jsx";
+import { rankLabel, statusLabel } from "./taxon-labels.js";
 
 // Recherche d'une espèce sur champis.net, qui mène à sa fiche sur le site
 // (/species/{numéro}/{nom}/) : bloc « Recherche d'espèce champis.net » et
@@ -38,17 +41,31 @@ const HELP_ICON =
 function Help({ id }) {
     return (
         <div id={id} className="champis-species-search-help">
-            <p className="champis-species-search-help-title">Comment chercher une espèce ?</p>
-            <p>Tapez les premières lettres du genre, puis celles de l’espèce, séparées par une espace, puis choisissez l’espèce dans la liste.</p>
+            <p className="champis-species-search-help-title">{__("How to search for a species?", "champis-net")}</p>
+            <p>{__("Type the first letters of the genus, then those of the species, separated by a space, then choose the species from the list.", "champis-net")}</p>
             <p>
-                <strong>Exemple :</strong> pour <i>Amanita muscaria</i>, tapez <kbd>ama musca</kbd>.
+                {format(
+                    /* translators: 1: "Example:" in bold, 2: a species name, 3: what to type */
+                    __("%1$s for %2$s, type %3$s.", "champis-net"),
+                    <strong>{__("Example:", "champis-net")}</strong>,
+                    <i>Amanita muscaria</i>,
+                    <kbd>ama musca</kbd>,
+                )}
             </p>
             <p>
-                Pour une variété ou une sous-espèce, par exemple <i>Amanita muscaria</i> var. <i>formosa</i>, tapez <kbd>ama musc for</kbd>.
+                {format(
+                    /* translators: 1: a variety name, 2: what to type */
+                    __("For a variety or a subspecies, for example %1$s, type %2$s.", "champis-net"),
+                    <><i>Amanita muscaria</i> var. <i>formosa</i></>,
+                    <kbd>ama musc for</kbd>,
+                )}
             </p>
             <p>
-                <strong>Remarque :</strong> la recherche ne fonctionne qu’avec les noms scientifiques, pas avec les noms français
-                (« cèpe », « girolle »…).
+                {format(
+                    /* translators: 1: "Note:" in bold */
+                    __("%1$s the search only works with scientific names, not with common names.", "champis-net"),
+                    <strong>{__("Note:", "champis-net")}</strong>,
+                )}
             </p>
         </div>
     );
@@ -77,7 +94,8 @@ function apiBase() {
 // dans un titre de ce niveau (<h2>...), qui prend alors le style que le thème
 // donne aux titres voisins - la fiche espèce y met un <h2>, comme ses autres
 // parties, et le bloc de recherche le laisse choisir.
-export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce", headingLevel = 0 }) {
+// label : le libellé réglé dans le bloc ; vide, « Search for a species » traduit.
+export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     // idle | loading | ready | error
@@ -157,22 +175,22 @@ export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce", hea
     }
 
     let message = "";
-    if (status === "loading") message = "Recherche…";
-    else if (status === "error") message = "La recherche ne répond pas pour l’instant. Réessayez dans un moment.";
-    else if (status === "ready" && results.length === 0) message = "Aucune espèce trouvée. Tapez le début du genre et de l’espèce d’un nom scientifique, par exemple « ama musca ».";
-    else if (status === "ready" && gbifUnavailable) message = "GBIF ne répond pas : seules les espèces déjà présentes sur champis.net sont proposées.";
+    if (status === "loading") message = __("Searching…", "champis-net");
+    else if (status === "error") message = __("The search is not responding right now. Please try again in a moment.", "champis-net");
+    else if (status === "ready" && results.length === 0) message = __("No species found. Type the beginning of the genus and of the species of a scientific name, for example “ama musca”.", "champis-net");
+    else if (status === "ready" && gbifUnavailable) message = __("GBIF is not responding: only the species already on champis.net are suggested.", "champis-net");
 
     return (
         <form className="champis-species-search-root" role="search" onSubmit={onSubmit}>
             <div className="champis-species-search-head">
                 <SearchLabel level={headingLevel} htmlFor={`${id}-input`}>
-                    {label}
+                    {label || __("Search for a species", "champis-net")}
                 </SearchLabel>
                 <button
                     type="button"
                     className="champis-species-search-help-toggle"
-                    aria-label="Aide pour la recherche"
-                    title="Aide pour la recherche"
+                    aria-label={__("Search help", "champis-net")}
+                    title={__("Search help", "champis-net")}
                     aria-expanded={showHelp}
                     aria-controls={`${id}-help`}
                     onClick={() => setShowHelp((value) => !value)}
@@ -195,7 +213,7 @@ export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce", hea
                     aria-describedby={`${id}-status`}
                     autoComplete="off"
                     spellCheck="false"
-                    placeholder="Par ex. : ama musca"
+                    placeholder={__("E.g. ama musca", "champis-net")}
                     value={query}
                     onChange={(event) => {
                         setQuery(event.target.value);
@@ -207,10 +225,10 @@ export function SpeciesSearch({ urlTemplate, label = "Chercher une espèce", hea
                         closeTimer.current = setTimeout(() => setOpen(false), 150);
                     }}
                 />
-                <ul id={`${id}-list`} role="listbox" aria-label="Espèces trouvées" hidden={!shown} className="champis-species-search-list">
+                <ul id={`${id}-list`} role="listbox" aria-label={__("Species found", "champis-net")} hidden={!shown} className="champis-species-search-list">
                     {results.map((item, index) => {
                         const { canonicalName, scientificName, author, rank, status: taxonStatus } = item.attributes;
-                        const extra = [rank && rank !== "Espèce" ? rank : "", taxonStatus && taxonStatus !== "Valide" ? taxonStatus : ""].filter(Boolean);
+                        const extra = [rank && rank !== "Espèce" ? rankLabel(rank) : "", taxonStatus && taxonStatus !== "Valide" ? statusLabel(taxonStatus) : ""].filter(Boolean);
                         return (
                             <li
                                 key={item.id}

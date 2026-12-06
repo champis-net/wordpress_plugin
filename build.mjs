@@ -16,14 +16,17 @@ const WP_REACT_GLOBALS = {
     "react-dom": "ReactDOM",
     "react-dom/client": "ReactDOM",
     "react/jsx-runtime": "ReactJSXRuntime",
+    // Les traductions (__, _n, sprintf) : wp.i18n, chargé par WordPress avec
+    // les fichiers de langue du script (wp_set_script_translations()).
+    "@wordpress/i18n": "wp.i18n",
 };
 
-// Remplace chaque import de React par la variable globale correspondante de
-// WordPress.
+// Remplace chaque import de React et de @wordpress/i18n par la variable
+// globale correspondante de WordPress.
 const wpReact = {
     name: "wp-react",
     setup(build) {
-        build.onResolve({ filter: /^react(-dom)?(\/client|\/jsx-runtime)?$/ }, (args) => ({
+        build.onResolve({ filter: /^(react(-dom)?(\/client|\/jsx-runtime)?|@wordpress\/i18n)$/ }, (args) => ({
             path: args.path,
             namespace: "wp-react",
         }));

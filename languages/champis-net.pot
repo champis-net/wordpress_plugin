@@ -1,0 +1,938 @@
+# Copyright (C) 2026 Félicien Corbat
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Champis.net 4.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/champis-net\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T07:35:54+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: champis-net\n"
+
+#. Plugin Name of the plugin
+#: champis-net.php
+msgid "Champis.net"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: champis-net.php
+msgid "https://champis.net/article/2011478"
+msgstr ""
+
+#. Description of the plugin
+#: champis-net.php
+msgid "Shows the upcoming mycological events and the species lists of exhibitions published on the champis.net forum, species pages with their search, and the Mycoclé identification keys."
+msgstr ""
+
+#. Author of the plugin
+#: champis-net.php
+msgid "Félicien Corbat"
+msgstr ""
+
+#. Author URI of the plugin
+#: champis-net.php
+msgid "https://champis.net"
+msgstr ""
+
+#: build/espece/render.php:22
+msgid "Search for another species"
+msgstr ""
+
+#: champis-net.php:374
+msgid "Help"
+msgstr ""
+
+#. translators: %s: species name, with its common names
+#: includes/species.php:467
+#, php-format
+msgid "%s: references, classification and synonyms."
+msgstr ""
+
+#. translators: %s: years, for example "2023, 2025"
+#: includes/species.php:475
+#, php-format
+msgid "Our observations: %s."
+msgstr ""
+
+#. translators: date format of a single day, see https://www.php.net/manual/datetime.format.php
+#: includes/species.php:671
+msgctxt "single date"
+msgid "F j, Y"
+msgstr ""
+
+#. translators: date formats of a range within one month ("October 18–19, 2025"): its first day, then its last day
+#: includes/species.php:679
+msgctxt "first day of a range within one month"
+msgid "F j"
+msgstr ""
+
+#. translators: date formats of a range within one month ("October 18–19, 2025"): its first day, then its last day
+#: includes/species.php:679
+msgctxt "last day of a range within one month"
+msgid "j, Y"
+msgstr ""
+
+#. translators: date format of the first day of a range within one year ("September 30 – October 1, 2025")
+#: includes/species.php:683
+msgctxt "first day of a range within one year"
+msgid "F j"
+msgstr ""
+
+#: includes/species.php:695
+#: assets/dist/expo.js:1
+#: assets/dist/species-search.js:1
+#: build/expo/index.js:1
+#: build/recherche-espece/index.js:1
+msgid "Species"
+msgstr ""
+
+#: includes/species.php:696
+#: includes/species.php:967
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Genus"
+msgstr ""
+
+#: includes/species.php:697
+#: includes/species.php:966
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Family"
+msgstr ""
+
+#: includes/species.php:698
+#: includes/species.php:965
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Order"
+msgstr ""
+
+#: includes/species.php:699
+#: includes/species.php:964
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Class"
+msgstr ""
+
+#: includes/species.php:700
+#: includes/species.php:963
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Phylum"
+msgstr ""
+
+#: includes/species.php:701
+#: includes/species.php:962
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Kingdom"
+msgstr ""
+
+#: includes/species.php:702
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Subspecies"
+msgstr ""
+
+#: includes/species.php:703
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Variety"
+msgstr ""
+
+#: includes/species.php:704
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Form"
+msgstr ""
+
+#: includes/species.php:705
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Accepted"
+msgstr ""
+
+#: includes/species.php:706
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Synonym"
+msgstr ""
+
+#. translators: %s: a label, such as "GBIF" or "Kingdom"
+#: includes/species.php:718
+#, php-format
+msgid "%s:"
+msgstr ""
+
+#. translators: %s: the name searched for, a synonym
+#: includes/species.php:752
+#, php-format
+msgid "%s is a synonym: this is the page of the accepted name."
+msgstr ""
+
+#. translators: %s: the basionym, with a link to its page
+#: includes/species.php:762
+#, php-format
+msgid "Basionym: %s"
+msgstr ""
+
+#: includes/species.php:776
+msgid "Child taxa"
+msgstr ""
+
+#: includes/species.php:779
+msgid "Synonyms"
+msgstr ""
+
+#: includes/species.php:812
+msgid "Our observations"
+msgstr ""
+
+#. translators: %s: the species number in the list
+#: includes/species.php:823
+#: includes/species.php:868
+#, php-format
+msgid "no. %s"
+msgstr ""
+
+#. translators: %s: the name under which the species was listed
+#: includes/species.php:827
+#, php-format
+msgid "as %s"
+msgstr ""
+
+#: includes/species.php:886
+msgid "Photos from our observations"
+msgstr ""
+
+#. translators: %d: number of photos
+#: includes/species.php:888
+#, php-format
+msgid "%d photo"
+msgid_plural "%d photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/species.php:908
+msgid "Show fullscreen"
+msgstr ""
+
+#: includes/species.php:908
+msgid "Fullscreen"
+msgstr ""
+
+#: includes/species.php:912
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:2
+msgid "Previous photo"
+msgstr ""
+
+#: includes/species.php:913
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:2
+msgid "Next photo"
+msgstr ""
+
+#: includes/species.php:948
+msgid "Red List (IUCN)"
+msgstr ""
+
+#: includes/species.php:951
+msgid "References"
+msgstr ""
+
+#: includes/species.php:990
+msgid "Classification"
+msgstr ""
+
+#. translators: %d: number of other names
+#: includes/species.php:1007
+#, php-format
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Source:"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Loading the keys"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "The identification keys could not be loaded."
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: assets/dist/events.js:1
+#: assets/dist/expo.js:1
+#: build/cles/index.js:1
+#: build/evenements/index.js:1
+#: build/expo/index.js:1
+#: build/expo/index.js:4
+msgid "Try again"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Search for a key"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Search by title or author…"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Key language"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "All languages"
+msgstr ""
+
+#. translators: 1: keys shown, 2: all keys
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+#, js-format
+msgid "%1$d key of %2$d"
+msgid_plural "%1$d keys of %2$d"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of keys
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+#, js-format
+msgid "%d key"
+msgid_plural "%d keys"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "No key matches this search."
+msgstr ""
+
+#. translators: 1: keys shown, 2: keys in the list
+#. translators: 1: species shown, 2: species in the list
+#: assets/dist/cles.js:1
+#: assets/dist/expo.js:1
+#: build/cles/index.js:1
+#: build/expo/index.js:1
+#, js-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: assets/dist/expo.js:1
+#: build/cles/index.js:1
+#: build/expo/index.js:1
+msgid "Show more"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "All keys"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Loading the key"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "This key does not exist or is no longer published."
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "This key could not be loaded."
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Download for Mycoclé"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "This key is in Mycoclé’s encoded format: it cannot be browsed here, but opens in the software."
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Download the key"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Back"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Start over"
+msgstr ""
+
+#. translators: %d: number of choices made
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+#, js-format
+msgid "%d choice made"
+msgid_plural "%d choices made"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "This step is missing from the original key."
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "A result to be checked: never eat a mushroom on this basis alone."
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Open this key"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Open the document"
+msgstr ""
+
+#: assets/dist/cles.js:1
+#: build/cles/index.js:1
+msgid "Open the link"
+msgstr ""
+
+#: assets/dist/events.js:1
+#: build/evenements/index.js:1
+msgid "Loading…"
+msgstr ""
+
+#: assets/dist/events.js:1
+#: build/evenements/index.js:1
+msgid "The events could not be loaded."
+msgstr ""
+
+#: assets/dist/events.js:1
+#: build/evenements/index.js:1
+msgid "No upcoming events for now."
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Undetermined"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:1
+msgid "Number"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:1
+msgid "Scientific name"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:1
+msgid "Common name"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:1
+msgid "Latest additions"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:1
+msgid "First additions"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Loading the species"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "This exhibition does not exist or is not public."
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "The species of this exhibition could not be loaded."
+msgstr ""
+
+#. translators: %d: number of species
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+#, js-format
+msgid "%d species"
+msgid_plural "%d species"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Slideshow"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "No species found yet."
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-search.js:1
+#: build/expo/index.js:1
+#: build/recherche-espece/index.js:4
+#: build/recherche-espece/index.js:5
+msgid "Search for a species"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Search by name or number…"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Search by name…"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Sort by"
+msgstr ""
+
+#. translators: %s: the text searched for
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+#, js-format
+msgid "No species matches “%s”."
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "No."
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Photo"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+msgid "Download the list:"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: build/expo/index.js:1
+#, js-format
+msgid "Notes on %s"
+msgstr ""
+
+#. translators: 1: number of photos, 2: species name
+#: assets/dist/expo.js:1
+#: build/expo/index.js:2
+#, js-format
+msgid "See the photo of %2$s"
+msgid_plural "See the %1$d photos of %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:2
+msgid "Close"
+msgstr ""
+
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:2
+msgid "Exhibition photos"
+msgstr ""
+
+#. translators: 1: viewer title, 2: photo number, 3: number of photos
+#: assets/dist/expo.js:1
+#: assets/dist/species-gallery.js:1
+#: build/expo/index.js:2
+#, js-format
+msgid "%1$s, %2$d of %3$d"
+msgstr ""
+
+#: assets/dist/species-gallery.js:123
+msgid "Species photos"
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "How to search for a species?"
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:1
+msgid "Type the first letters of the genus, then those of the species, separated by a space, then choose the species from the list."
+msgstr ""
+
+#. translators: 1: "Example:" in bold, 2: a species name, 3: what to type
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:2
+#, js-format
+msgid "%1$s for %2$s, type %3$s."
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:2
+msgid "Example:"
+msgstr ""
+
+#. translators: 1: a variety name, 2: what to type
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:3
+#, js-format
+msgid "For a variety or a subspecies, for example %1$s, type %2$s."
+msgstr ""
+
+#. translators: 1: "Note:" in bold
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+#, js-format
+msgid "%1$s the search only works with scientific names, not with common names."
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "Note:"
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "Searching…"
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "The search is not responding right now. Please try again in a moment."
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "No species found. Type the beginning of the genus and of the species of a scientific name, for example “ama musca”."
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "GBIF is not responding: only the species already on champis.net are suggested."
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "Search help"
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "E.g. ama musca"
+msgstr ""
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "Species found"
+msgstr ""
+
+#: build/cles/index.js:1
+#: build/espece/index.js:1
+#: build/evenements/index.js:1
+#: build/expo/index.js:2
+#: build/recherche-espece/index.js:4
+msgid "Champis.net plugin help"
+msgstr ""
+
+#. translators: 1: language of the keys, 2: their number
+#: build/cles/index.js:2
+#, js-format
+msgid "%1$s (%2$d)"
+msgstr ""
+
+#: build/cles/index.js:2
+#: build/espece/index.js:2
+#: build/evenements/index.js:1
+#: build/expo/index.js:4
+#: build/recherche-espece/index.js:5
+msgid "Settings"
+msgstr ""
+
+#: build/cles/index.js:2
+msgid "Language"
+msgstr ""
+
+#: build/cles/index.js:2
+msgid "The keys shown when the page loads. Visitors can choose another language from the list."
+msgstr ""
+
+#. translators: %s: the site address, for example https://www.example.ch
+#: build/espece/index.js:2
+#: build/recherche-espece/index.js:5
+#, js-format
+msgid "The species pages and the search are only shown on the site of a society that has exhibitions on champis.net and allows this site there. On champis.net, open your society’s page, click “Modifier” and add %s to the “Domaines autorisés (partage externe)”."
+msgstr ""
+
+#: build/espece/index.js:2
+#: build/recherche-espece/index.js:5
+msgid "champis.net is not responding: unable to check that this site is allowed to show species pages."
+msgstr ""
+
+#: build/espece/index.js:2
+msgid "Show the species name in the page"
+msgstr ""
+
+#: build/espece/index.js:2
+msgid "The species name replaces the page title. Turn this setting on if your theme does not display that title."
+msgstr ""
+
+#: build/espece/index.js:2
+msgid "Champis.net species page"
+msgstr ""
+
+#: build/espece/index.js:2
+msgid "This page shows the species pages, at the address /species/{number}/{name}/: the names, references, classification and synonyms of the species on champis.net, and your society’s observations of it. The species name becomes the page title. Without a species, the page shows the search."
+msgstr ""
+
+#: build/espece/index.js:2
+msgid "Place this block in a page: that page will show the species pages."
+msgstr ""
+
+#. translators: %s: title of the page that already shows the species pages
+#: build/espece/index.js:3
+#, js-format
+msgid "The page “%s” already shows the species pages: this one will only show the search."
+msgstr ""
+
+#: build/espece/index.js:3
+msgid "The species pages will be shown once the page is published."
+msgstr ""
+
+#: build/espece/index.js:3
+msgid "Example: the page of Amanita muscaria"
+msgstr ""
+
+#: build/evenements/index.js:1
+msgid "Number of events"
+msgstr ""
+
+#: build/expo/index.js:2
+msgid "Exhibition"
+msgstr ""
+
+#: build/expo/index.js:2
+msgid "Choose an exhibition…"
+msgstr ""
+
+#. translators: %d: the exhibition number on champis.net
+#: build/expo/index.js:3
+#, js-format
+msgid "Exhibition no. %d"
+msgstr ""
+
+#. translators: %s: the site address, for example https://www.example.ch
+#: build/expo/index.js:4
+#, js-format
+msgid "No exhibition is offered for this site yet. On champis.net, open your society’s page, click “Modifier” and add %s to the “Domaines autorisés (partage externe)”."
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "The exhibitions could not be loaded from champis.net."
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "Champis.net exhibition"
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "Choose an exhibition of your society: its list of species will be shown here."
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "View on champis.net"
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "Species shown"
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "When the page loads, then at each click on “Show more”."
+msgstr ""
+
+#: build/expo/index.js:4
+msgid "This exhibition is not offered for this site: its address is not in the society’s “Domaines autorisés (partage externe)” on champis.net, and the list will not be shown on the published page."
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "Label"
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "Label style"
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "As a heading, the label takes the size and style your theme gives to headings of that level: choose the level of the neighbouring headings."
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "Plain text"
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "Heading 2"
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "Heading 3"
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "Heading 4"
+msgstr ""
+
+#: build/recherche-espece/index.js:5
+msgid "No page shows the species pages yet: add the “Champis.net species page” block to a published page. The search is only shown on the site after that."
+msgstr ""
+
+#: build/cles/block.json
+msgctxt "block title"
+msgid "Champis.net identification keys"
+msgstr ""
+
+#: build/cles/block.json
+msgctxt "block description"
+msgid "Mycoclé identification keys, to search by title, author or language and to follow choice after choice."
+msgstr ""
+
+#: build/cles/block.json
+#: build/espece/block.json
+#: build/evenements/block.json
+#: build/expo/block.json
+#: build/recherche-espece/block.json
+msgctxt "block keyword"
+msgid "mushrooms"
+msgstr ""
+
+#: build/cles/block.json
+#: build/espece/block.json
+#: build/evenements/block.json
+#: build/expo/block.json
+#: build/recherche-espece/block.json
+msgctxt "block keyword"
+msgid "mycology"
+msgstr ""
+
+#: build/cles/block.json
+msgctxt "block keyword"
+msgid "identification"
+msgstr ""
+
+#: build/cles/block.json
+msgctxt "block keyword"
+msgid "mycoclé"
+msgstr ""
+
+#: build/cles/block.json
+#: build/espece/block.json
+#: build/evenements/block.json
+#: build/expo/block.json
+#: build/recherche-espece/block.json
+msgctxt "block keyword"
+msgid "champis"
+msgstr ""
+
+#: build/espece/block.json
+msgctxt "block title"
+msgid "Champis.net species page"
+msgstr ""
+
+#: build/espece/block.json
+msgctxt "block description"
+msgid "Makes this page the species page: /species/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search."
+msgstr ""
+
+#: build/espece/block.json
+#: build/expo/block.json
+#: build/recherche-espece/block.json
+msgctxt "block keyword"
+msgid "species"
+msgstr ""
+
+#: build/espece/block.json
+msgctxt "block keyword"
+msgid "synonyms"
+msgstr ""
+
+#: build/evenements/block.json
+msgctxt "block title"
+msgid "Champis.net events"
+msgstr ""
+
+#: build/evenements/block.json
+msgctxt "block description"
+msgid "The upcoming mycological events announced on champis.net: exhibitions, forays, study days."
+msgstr ""
+
+#: build/evenements/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr ""
+
+#: build/expo/block.json
+msgctxt "block title"
+msgid "Champis.net exhibition"
+msgstr ""
+
+#: build/expo/block.json
+msgctxt "block description"
+msgid "The species list of an exhibition of your society on champis.net: search, sorting, photos, Excel and PDF exports."
+msgstr ""
+
+#: build/recherche-espece/block.json
+msgctxt "block title"
+msgid "Champis.net species search"
+msgstr ""
+
+#: build/recherche-espece/block.json
+msgctxt "block description"
+msgid "A field to search for a species by its scientific name, leading to its page on your site: names, references, synonyms and your society’s observations of it."
+msgstr ""
+
+#: build/recherche-espece/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""

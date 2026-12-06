@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { __ } from "@wordpress/i18n";
 import { Viewer } from "./expo-widget.jsx";
 import viewerStyles from "./viewer.css";
 
@@ -25,7 +26,7 @@ function addStyles() {
 
 function ViewerHost({ slides, start, onClose }) {
     const [index, setIndex] = useState(start);
-    return <Viewer slides={slides} index={index} onIndex={setIndex} onClose={() => onClose(index)} title="Photos de l'espèce" />;
+    return <Viewer slides={slides} index={index} onIndex={setIndex} onClose={() => onClose(index)} title={__("Species photos", "champis-net")} />;
 }
 
 function setup(gallery) {

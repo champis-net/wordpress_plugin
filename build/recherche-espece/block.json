@@ -2,22 +2,22 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "champis-net/recherche-espece",
-  "version": "3.7.2",
-  "title": "Recherche d'espèce champis.net",
+  "version": "4.0.0",
+  "title": "Champis.net species search",
   "category": "widgets",
   "icon": "search",
-  "description": "Un champ pour chercher une espèce par son nom scientifique, qui mène à sa fiche sur votre site : noms, référentiels, synonymes et vos expositions qui l'ont présentée.",
+  "description": "A field to search for a species by its scientific name, leading to its page on your site: names, references, synonyms and your society’s observations of it.",
   "keywords": [
-    "champignons",
-    "mycologie",
-    "espèce",
-    "recherche",
+    "mushrooms",
+    "mycology",
+    "species",
+    "search",
     "champis"
   ],
   "attributes": {
     "label": {
       "type": "string",
-      "default": "Chercher une espèce"
+      "default": ""
     },
     "headingLevel": {
       "type": "integer",

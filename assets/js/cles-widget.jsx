@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { __, _n, sprintf } from "@wordpress/i18n";
 
 // Clés de détermination Mycoclé (G. Fannechère), à parcourir choix après
 // choix comme dans l'onglet Clés de l'application Champis : code court
@@ -63,11 +64,8 @@ function normalize(text) {
     return (text ?? "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
-const collator = new Intl.Collator("fr", { numeric: true, sensitivity: "base" });
-
-function plural(count, one, many) {
-    return `${count} ${count > 1 ? many : one}`;
-}
+// Le tri suit la langue du site (<html lang="fr-FR">).
+const collator = new Intl.Collator((document.documentElement.lang || "fr").toLowerCase(), { numeric: true, sensitivity: "base" });
 
 // Auteurs et année : « Antonín, Noordeloos, 2010 ».
 function credits(key) {
@@ -173,7 +171,7 @@ function Icon({ name }) {
 function Source() {
     return (
         <>
-            Source&nbsp;:{" "}
+            {__("Source:", "champis-net")}{" "}
             <a href={MYCOCLE_URL} target="_blank" rel="noopener noreferrer">
                 Mycoclé, G. Fannechère
             </a>
@@ -343,7 +341,7 @@ export function Cles({ language = "", routing = true }) {
     if (status === "loading") {
         return (
             <div className="champis-cles-root" ref={rootRef}>
-                <Skeleton label="Chargement des clés" />
+                <Skeleton label={__("Loading the keys", "champis-net")} />
             </div>
         );
     }
@@ -351,9 +349,9 @@ export function Cles({ language = "", routing = true }) {
     if (status === "error") {
         return (
             <div className="champis-cles-root" ref={rootRef}>
-                <p>Les clés de détermination n'ont pas pu être chargées.</p>
+                <p>{__("The identification keys could not be loaded.", "champis-net")}</p>
                 <button type="button" className="champis-cles-button" onClick={reload}>
-                    Réessayer
+                    {__("Try again", "champis-net")}
                 </button>
             </div>
         );
@@ -367,8 +365,8 @@ export function Cles({ language = "", routing = true }) {
             <div className="champis-cles-toolbar">
                 <input
                     type="search"
-                    aria-label="Chercher une clé"
-                    placeholder="Chercher par titre ou auteur…"
+                    aria-label={__("Search for a key", "champis-net")}
+                    placeholder={__("Search by title or author…", "champis-net")}
                     value={search}
                     onChange={(e) => {
                         setSearch(e.target.value);
@@ -376,14 +374,14 @@ export function Cles({ language = "", routing = true }) {
                     }}
                 />
                 <select
-                    aria-label="Langue des clés"
+                    aria-label={__("Key language", "champis-net")}
                     value={filter}
                     onChange={(e) => {
                         setFilter(e.target.value);
                         setShownCount(PAGE_SIZE);
                     }}
                 >
-                    <option value="">Toutes les langues</option>
+                    <option value="">{__("All languages", "champis-net")}</option>
                     {/* Une langue réglée dans le bloc ou le code court, même
                         si aucune clé ne l'a. */}
                     {filter && !languages.some((item) => item.language === filter) && <option value={filter}>{filter} (0)</option>}
@@ -396,11 +394,14 @@ export function Cles({ language = "", routing = true }) {
             </div>
 
             <p className="champis-cles-summary" aria-live="polite">
-                {filtered ? `${plural(list.length, "clé", "clés")} sur ${keys.length}` : plural(keys.length, "clé", "clés")} · <Source />
+                {filtered
+                    ? /* translators: 1: keys shown, 2: all keys */ sprintf(_n("%1$d key of %2$d", "%1$d keys of %2$d", list.length, "champis-net"), list.length, keys.length)
+                    : /* translators: %d: number of keys */ sprintf(_n("%d key", "%d keys", keys.length, "champis-net"), keys.length)}{" "}
+                · <Source />
             </p>
 
             {list.length === 0 ? (
-                <p>Aucune clé ne correspond à cette recherche.</p>
+                <p>{__("No key matches this search.", "champis-net")}</p>
             ) : (
                 <ul className="champis-cles-list">
                     {shown.map((key) => {
@@ -423,11 +424,11 @@ export function Cles({ language = "", routing = true }) {
             {shown.length < list.length && (
                 <div className="champis-cles-more">
                     <span>
-                        {shown.length} sur {list.length}
+                        {/* translators: 1: keys shown, 2: keys in the list */ sprintf(__("%1$d of %2$d", "champis-net"), shown.length, list.length)}
                     </span>
                     <button type="button" className="champis-cles-button" onClick={() => setShownCount((count) => count + PAGE_SIZE)}>
                         <Icon name="more" />
-                        Afficher plus
+                        {__("Show more", "champis-net")}
                     </button>
                 </div>
             )}
@@ -514,7 +515,7 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
     const back = (
         <button type="button" className="champis-cles-link" onClick={onClose}>
             <Icon name="back" />
-            Toutes les clés
+            {__("All keys", "champis-net")}
         </button>
     );
 
@@ -522,7 +523,7 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
         return (
             <>
                 {back}
-                <Skeleton label="Chargement de la clé" />
+                <Skeleton label={__("Loading the key", "champis-net")} />
             </>
         );
     }
@@ -531,10 +532,10 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
         return (
             <>
                 {back}
-                <p>{status === "notFound" ? "Cette clé n'existe pas ou n'est plus publiée." : "Cette clé n'a pas pu être chargée."}</p>
+                <p>{status === "notFound" ? __("This key does not exist or is no longer published.", "champis-net") : __("This key could not be loaded.", "champis-net")}</p>
                 {status === "error" && (
                     <button type="button" className="champis-cles-button" onClick={load}>
-                        Réessayer
+                        {__("Try again", "champis-net")}
                     </button>
                 )}
             </>
@@ -551,7 +552,7 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
             <p className="champis-cles-muted champis-cles-details">
                 {details && `${details} · `}
                 <a href={apiUrl(key.downloadUrl)} download={key.fileName}>
-                    Télécharger pour Mycoclé
+                    {__("Download for Mycoclé", "champis-net")}
                 </a>
             </p>
         </>
@@ -562,10 +563,10 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
         return (
             <>
                 {header}
-                <p>Cette clé est au format codé de Mycoclé : elle ne se parcourt pas ici, mais s'ouvre dans le logiciel.</p>
+                <p>{__("This key is in Mycoclé’s encoded format: it cannot be browsed here, but opens in the software.", "champis-net")}</p>
                 <a className="champis-cles-button" href={apiUrl(key.downloadUrl)} download={key.fileName}>
                     <Icon name="download" />
-                    Télécharger la clé
+                    {__("Download the key", "champis-net")}
                 </a>
                 <p className="champis-cles-muted champis-cles-source">
                     <Source />
@@ -587,14 +588,14 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
                 <div className="champis-cles-nav">
                     <button type="button" className="champis-cles-button" onClick={() => backTo(made.length - 1)}>
                         <Icon name="back" />
-                        Retour
+                        {__("Back", "champis-net")}
                     </button>
                     <button type="button" className="champis-cles-button" onClick={() => backTo(0)}>
                         <Icon name="restart" />
-                        Recommencer
+                        {__("Start over", "champis-net")}
                     </button>
                     <details className="champis-cles-path">
-                        <summary>{plural(made.length, "choix fait", "choix faits")}</summary>
+                        <summary>{/* translators: %d: number of choices made */ sprintf(_n("%d choice made", "%d choices made", made.length, "champis-net"), made.length)}</summary>
                         <ol>
                             {made.map((step, index) => (
                                 <li key={index}>
@@ -619,11 +620,11 @@ function KeyView({ id, onClose, onStep, onOpenKey }) {
                 </ul>
                 {missing && (
                     <p className="champis-cles-missing" role="alert">
-                        Cette étape manque dans la clé d'origine.
+                        {__("This step is missing from the original key.", "champis-net")}
                     </p>
                 )}
                 {choices.some((choice) => choice.target.type === "conclusion") && (
-                    <p className="champis-cles-muted">Un résultat à vérifier : ne consommez jamais un champignon sur cette seule base.</p>
+                    <p className="champis-cles-muted">{__("A result to be checked: never eat a mushroom on this basis alone.", "champis-net")}</p>
                 )}
             </div>
 
@@ -677,7 +678,7 @@ function Choice({ choice, onChoose, onOpenKey }) {
             {link?.kind === "key" && (
                 <a href={`#cle-${link.id}`} onClick={(event) => onOpenKey(event, link.id)} className="champis-cles-open-link">
                     <Icon name="next" />
-                    Ouvrir cette clé
+                    {__("Open this key", "champis-net")}
                 </a>
             )}
             {link?.kind === "image" && (
@@ -688,13 +689,13 @@ function Choice({ choice, onChoose, onOpenKey }) {
             {link?.kind === "file" && (
                 <a href={link.href} target="_blank" rel="noopener noreferrer" className="champis-cles-open-link" title={target.value}>
                     <Icon name="external" />
-                    Ouvrir le document
+                    {__("Open the document", "champis-net")}
                 </a>
             )}
             {link?.kind === "web" && (
                 <a href={link.href} target="_blank" rel="noopener noreferrer" className="champis-cles-open-link">
                     <Icon name="external" />
-                    Ouvrir le lien
+                    {__("Open the link", "champis-net")}
                 </a>
             )}
         </div>
