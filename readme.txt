@@ -79,7 +79,7 @@ Keys in Mycoclé's encoded format, which can only be downloaded, are not in the 
 
 = Languages =
 
-The plugin is written in English and translated into French (France, Switzerland, Belgium and Canada). Champis.net and its data (species, exhibitions, keys) remain in French.
+The plugin is written in English and translated into French (France, Belgium and Canada). French-speaking Swiss sites use French (France): WordPress has no French (Switzerland). Champis.net and its data (species, exhibitions, keys) remain in French.
 
 == Installation ==
 
@@ -135,7 +135,7 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 == Changelog ==
 
 = 4.0.0 =
-* The plugin is now written in English and translated into French (France, Switzerland, Belgium and Canada): French-speaking sites keep everything in French, other sites show it in English. The translations come with the plugin and from translate.wordpress.org.
+* The plugin is now written in English and translated into French (France, Belgium and Canada): French-speaking sites keep everything in French, other sites show it in English. The translations come with the plugin and from translate.wordpress.org.
 * Dates and sorting follow the site's language.
 * The default label of the species search block follows the site's language; a label set in the block is kept.
 
@@ -211,7 +211,7 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 == Upgrade Notice ==
 
 = 4.0.0 =
-The plugin is now written in English and translated into French (France, Switzerland, Belgium, Canada): French-speaking sites keep everything in French.
+The plugin is now written in English and translated into French (France, Belgium, Canada): French-speaking sites keep everything in French.
 
 = 3.7.0 =
 Species pages and species search on your site, for the sites champis.net allows. Add the "Champis.net species page" block to a page to enable them.

@@ -35,10 +35,11 @@ GNU General Public License for more details.
 // --- Traductions ---
 //
 // Les textes du plugin sont en anglais ; les traductions (français de France,
-// de Suisse, de Belgique et du Canada) viennent des paquets de langue de
-// translate.wordpress.org et, en attendant qu'ils soient publiés, du dossier
-// languages/ du plugin : .mo et .l10n.php pour le PHP, .json pour les
-// scripts (wp i18n make-json).
+// de Belgique et du Canada ; WordPress n'a pas de français de Suisse, les
+// sites suisses romands utilisent celui de France) viennent des paquets de
+// langue de translate.wordpress.org et, en attendant qu'ils soient publiés, du
+// dossier languages/ du plugin : .mo et .l10n.php pour le PHP, .json pour
+// les scripts (wp i18n make-json).
 define('CHAMPIS_NET_LANGUAGES', plugin_dir_path(__FILE__) . 'languages');
 
 function champis_net_load_textdomain() {
