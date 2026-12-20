@@ -117,7 +117,9 @@ function Icon({ name }) {
     );
 }
 
-export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
+// onSettled : appelé quand la liste, ou un message, remplace le chargement
+// (expo.jsx y retire la place réservée par le site).
+export function Expo({ exhibitionId, pageSize = PAGE_SIZE, onSettled }) {
     const [exhibition, setExhibition] = useState(null);
     const [findings, setFindings] = useState([]);
     // loading | ready | notFound | error
@@ -161,6 +163,10 @@ export function Expo({ exhibitionId, pageSize = PAGE_SIZE }) {
     useEffect(() => {
         load();
     }, [load]);
+
+    useEffect(() => {
+        if (status !== "loading" && onSettled) onSettled();
+    }, [status, onSettled]);
 
     const hasNumbers = useMemo(() => findings.some((finding) => finding.attributes.label), [findings]);
     const hasPhotos = useMemo(() => findings.some((finding) => (finding.attributes.photos ?? []).length > 0), [findings]);

@@ -22,10 +22,14 @@ function addStyles() {
 document.querySelectorAll(".champis-expo").forEach((domContainer) => {
     addStyles();
     const pageSize = parseInt(domContainer.getAttribute("data-page-size"), 10);
+    // La place réservée par le site pendant le chargement
+    // (champis_net_expo_reserved_style()), retirée une fois la liste là.
+    const settle = () => domContainer.style.removeProperty("min-height");
     createRoot(domContainer).render(
         <Expo
             exhibitionId={domContainer.getAttribute("data-exhibition-id")}
             pageSize={pageSize > 0 ? pageSize : undefined}
+            onSettled={settle}
         />,
     );
 });

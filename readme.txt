@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 4.0.0
+Stable tag: 4.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,10 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 
 == Changelog ==
 
+= 4.0.1 =
+* Exhibition block and shortcode: the space of the species list is reserved while it loads, so the rest of the page (text, gallery) no longer jumps when the list appears.
+* The French (Switzerland) translation files are removed: WordPress has no French (Switzerland), French-speaking Swiss sites use French (France).
+
 = 4.0.0 =
 * The plugin is now written in English and translated into French (France, Belgium and Canada): French-speaking sites keep everything in French, other sites show it in English. The translations come with the plugin and from translate.wordpress.org.
 * Dates and sorting follow the site's language.
@@ -209,6 +213,9 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * Requires WordPress 6.6 or later.
 
 == Upgrade Notice ==
+
+= 4.0.1 =
+The rest of the page no longer jumps when an exhibition's species list appears.
 
 = 4.0.0 =
 The plugin is now written in English and translated into French (France, Belgium, Canada): French-speaking sites keep everything in French.

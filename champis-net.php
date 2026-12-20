@@ -11,7 +11,7 @@
  * Plugin Name:       Champis.net
  * Plugin URI:        https://champis.net/article/2011478
  * Description:       Shows the upcoming mycological events and the species lists of exhibitions published on the champis.net forum, species pages with their search, and the Mycoclé identification keys.
- * Version:           4.0.0
+ * Version:           4.0.1
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat
@@ -108,6 +108,15 @@ define('CHAMPIS_NET_HELP_URL', 'https://champis.net/article/2011478');
 
 // --- Expositions ---
 
+// Place réservée à la liste tant qu'elle se charge (style en ligne : la
+// feuille de style n'arrive qu'avec le script) : la hauteur de l'écran, au
+// plus celle d'une liste de $page_size espèces. La suite de la page ne saute
+// plus quand la liste arrive (CLS) ; expo.jsx retire la réserve dès que la
+// liste, ou un message, est affichée.
+function champis_net_expo_reserved_style($page_size = 20) {
+    return 'min-height:min(100vh,' . (250 + 45 * max(1, (int) $page_size)) . 'px)';
+}
+
 // Injecte les div cibles à la place des shortcodes [champis-expo-N]. Seul
 // sur sa ligne, le shortcode a déjà été entouré d'un <p> par wpautop
 // (priorité 10, ce filtre-ci est à 20) : le <p> est remplacé avec lui, un
@@ -119,7 +128,7 @@ function champis_net_add_expo_react($content) {
         function ($matches) {
             $id = $matches[1] !== '' ? $matches[1] : $matches[2];
             wp_enqueue_script('champis-expo');
-            return '<div class="champis-expo" data-exhibition-id="' . esc_attr($id) . '"></div>';
+            return '<div class="champis-expo" data-exhibition-id="' . esc_attr($id) . '" style="' . esc_attr(champis_net_expo_reserved_style()) . '"></div>';
         },
         $content
     );

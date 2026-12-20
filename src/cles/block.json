@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "champis-net/cles",
-	"version": "4.0.0",
+	"version": "4.0.1",
 	"title": "Champis.net identification keys",
 	"category": "widgets",
 	"description": "Mycoclé identification keys, to search by title, author or language and to follow choice after choice.",
