@@ -13,7 +13,7 @@
  * Description:       Shows the upcoming mycological events and the species lists of exhibitions published on the champis.net forum, species pages with their search, and the Mycoclé identification keys.
  * Version:           4.1.0
  * Requires at least: 6.6
- * Requires PHP:      7.2
+ * Requires PHP:      7.4
  * Author:            Félicien Corbat
  * Author URI:        https://champis.net
  * License:           GPL v2 or later
