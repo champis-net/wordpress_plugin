@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 4.0.1
+Stable tag: 4.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,8 @@ The "Champis.net species page" block goes in a page, for example "Species": the 
 * "Our observations": the lists of your society (exhibitions, forays, inventories...) where it appears, under its name or a synonym, one row per list with its date, its place and the species number; each one leads to the page of the site that shows it (Exhibition block or shortcode), otherwise to champis.net. Nothing if it appears in none;
 * its references (GBIF, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), its classification, its child taxa and its synonyms;
 * a search to move on to another species.
+
+The names and the classification come from GBIF or from Catalogue of Life: an administrator chooses in the settings of either block ("Species names from"), once for the whole site. GBIF is the default. With Catalogue of Life, the pages are at `/taxon/{number}/{name}/` (for example `/taxon/5TYZ9/amanita-muscaria/`), as on champis.net; the addresses of one lead to the other's, so the links already made keep working. The species lists keep the names entered on champis.net.
 
 Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists.
 
@@ -133,6 +135,10 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.1.0 =
+* Species pages and species search: a new "Species names from" setting, GBIF (as before) or Catalogue of Life, for the whole site. An administrator changes it in the settings of the "Champis.net species page" or "Champis.net species search" block.
+* Species pages: no more link to GBIF for a species GBIF does not have (added on champis.net).
 
 = 4.0.1 =
 * Exhibition block and shortcode: the space of the species list is reserved while it loads, so the rest of the page (text, gallery) no longer jumps when the list appears.

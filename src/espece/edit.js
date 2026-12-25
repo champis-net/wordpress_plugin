@@ -16,6 +16,7 @@ import {
 	config,
 	SiteNotice,
 	speciesPageId,
+	SpeciesSourceControl,
 	useSiteEnabled,
 } from '../species-editor';
 import { speciesUrl } from '../../assets/js/species-url.js';
@@ -60,6 +61,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { showName: value } )
 						}
 					/>
+					<SpeciesSourceControl />
 					<HelpLink />
 				</PanelBody>
 			</InspectorControls>

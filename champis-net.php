@@ -11,7 +11,7 @@
  * Plugin Name:       Champis.net
  * Plugin URI:        https://champis.net/article/2011478
  * Description:       Shows the upcoming mycological events and the species lists of exhibitions published on the champis.net forum, species pages with their search, and the Mycoclé identification keys.
- * Version:           4.0.1
+ * Version:           4.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Félicien Corbat
@@ -263,7 +263,8 @@ register_deactivation_hook(__FILE__, function () {
 });
 
 // Les noms d'espèces de la liste d'une exposition mènent aux fiches du
-// site plutôt qu'à champis.net, si le site en a : ajouté à
+// site plutôt qu'à champis.net, si le site en a - par leur numéro de GBIF,
+// que la fiche traduit si le site préfère Catalogue of Life : ajouté à
 // champisExpoConfig seulement sur les pages qui affichent une exposition,
 // juste avant que WordPress n'écrive les scripts du pied de page
 // (wp_footer, priorité 20).
@@ -326,15 +327,17 @@ function champis_net_site_origin() {
 }
 
 // La configuration des blocs des fiches espèces dans l'éditeur : l'adresse
-// du site, pour demander à champis.net si ce site est autorisé, et la page
-// porteuse des fiches.
+// du site, pour demander à champis.net si ce site est autorisé, le
+// référentiel des noms et la page porteuse des fiches.
 function champis_net_species_editor_config() {
     $page_id = champis_net_species_page_id();
 
     return [
         'apiBase' => CHAMPIS_FLARUM_API_BASE,
         'siteOrigin' => champis_net_site_origin(),
+        'source' => champis_net_species_source(),
         'speciesUrl' => champis_net_species_url_template(),
+        'taxonUrl' => champis_net_species_url_template('col'),
         'speciesPageId' => $page_id,
         'speciesPageTitle' => $page_id ? get_the_title($page_id) : '',
     ];

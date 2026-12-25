@@ -10,8 +10,9 @@ import { rankLabel, statusLabel } from "./taxon-labels.js";
 // species-search.css à la page), et leur aperçu dans l'éditeur.
 //
 // Les suggestions sont celles de champis.net (/api/species-autocomplete,
-// les noms scientifiques de GBIF), demandées par le navigateur du
-// visiteur : champis.net ouvre CORS aux sites que les sociétés ont
+// les noms scientifiques de GBIF, ou /api/col-autocomplete, ceux de
+// Catalogue of Life, selon le réglage du site), demandées par le navigateur
+// du visiteur : champis.net ouvre CORS aux sites que les sociétés ont
 // autorisés. Comme sur champis.net : à partir de 3 lettres, 250 ms après la
 // dernière frappe ; une réponse arrivée trop tard (la recherche a changé
 // depuis) est ignorée. Le bouton « ? » ouvre la même aide que sa recherche
@@ -94,8 +95,10 @@ function apiBase() {
 // dans un titre de ce niveau (<h2>...), qui prend alors le style que le thème
 // donne aux titres voisins - la fiche espèce y met un <h2>, comme ses autres
 // parties, et le bloc de recherche le laisse choisir.
+// source : le référentiel du site, "gbif" ou "col" ; urlTemplate, l'adresse
+// des fiches, est le modèle du même.
 // label : le libellé réglé dans le bloc ; vide, « Search for a species » traduit.
-export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
+export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headingLevel = 0 }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     // idle | loading | ready | error
@@ -120,7 +123,7 @@ export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
         const controller = new AbortController();
         const timer = setTimeout(() => {
             setStatus("loading");
-            fetch(`${apiBase()}/api/species-autocomplete?filter%5Bquery%5D=${encodeURIComponent(trimmed)}`, {
+            fetch(`${apiBase()}/api/${source === "col" ? "col" : "species"}-autocomplete?filter%5Bquery%5D=${encodeURIComponent(trimmed)}`, {
                 signal: controller.signal,
             })
                 .then((res) => {
@@ -143,7 +146,7 @@ export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
             clearTimeout(timer);
             controller.abort();
         };
-    }, [query]);
+    }, [query, source]);
 
     useEffect(() => () => clearTimeout(closeTimer.current), []);
 
