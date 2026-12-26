@@ -1,6 +1,6 @@
 /**
  * Bloc « Fiche espèce champis.net » : fait de la page qui le contient celle
- * des fiches espèces, /species/{numéro}/ (includes/species.php).
+ * des fiches espèces, /taxon/{numéro}/ (includes/species.php).
  *
  * Bloc dynamique : rien n'est enregistré dans la page à part le réglage
  * « Afficher le nom de l'espèce » ; render.php écrit la fiche de l'espèce

@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "champis-net/espece",
-	"version": "4.1.0",
+	"version": "4.2.0",
 	"title": "Champis.net species page",
 	"category": "widgets",
-	"description": "Makes this page the species page: /species/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search.",
+	"description": "Makes this page the species page: /taxon/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search.",
 	"keywords": [
 		"mushrooms",
 		"mycology",

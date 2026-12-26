@@ -5,14 +5,13 @@ import { format } from "./i18n-format.jsx";
 import { rankLabel, statusLabel } from "./taxon-labels.js";
 
 // Recherche d'une espèce sur champis.net, qui mène à sa fiche sur le site
-// (/species/{numéro}/{nom}/) : bloc « Recherche d'espèce champis.net » et
+// (/taxon/{numéro}/{nom}/) : bloc « Recherche d'espèce champis.net » et
 // page porteuse des fiches (species-search.jsx, qui ajoute aussi
 // species-search.css à la page), et leur aperçu dans l'éditeur.
 //
-// Les suggestions sont celles de champis.net (/api/species-autocomplete,
-// les noms scientifiques de GBIF, ou /api/col-autocomplete, ceux de
-// Catalogue of Life, selon le réglage du site), demandées par le navigateur
-// du visiteur : champis.net ouvre CORS aux sites que les sociétés ont
+// Les suggestions sont celles de champis.net (/api/col-autocomplete, les
+// noms scientifiques de Catalogue of Life), demandées par le navigateur du
+// visiteur : champis.net ouvre CORS aux sites que les sociétés ont
 // autorisés. Comme sur champis.net : à partir de 3 lettres, 250 ms après la
 // dernière frappe ; une réponse arrivée trop tard (la recherche a changé
 // depuis) est ignorée. Le bouton « ? » ouvre la même aide que sa recherche
@@ -95,10 +94,9 @@ function apiBase() {
 // dans un titre de ce niveau (<h2>...), qui prend alors le style que le thème
 // donne aux titres voisins - la fiche espèce y met un <h2>, comme ses autres
 // parties, et le bloc de recherche le laisse choisir.
-// source : le référentiel du site, "gbif" ou "col" ; urlTemplate, l'adresse
-// des fiches, est le modèle du même.
+// urlTemplate : le modèle d'adresse des fiches (species-url.js).
 // label : le libellé réglé dans le bloc ; vide, « Search for a species » traduit.
-export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headingLevel = 0 }) {
+export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     // idle | loading | ready | error
@@ -107,8 +105,6 @@ export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headin
     // La suggestion choisie au clavier, ou -1.
     const [active, setActive] = useState(-1);
     const [showHelp, setShowHelp] = useState(false);
-    // GBIF ne répond pas : champis.net ne propose que ses propres espèces.
-    const [gbifUnavailable, setGbifUnavailable] = useState(false);
     const id = useId();
     const closeTimer = useRef(null);
 
@@ -123,7 +119,7 @@ export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headin
         const controller = new AbortController();
         const timer = setTimeout(() => {
             setStatus("loading");
-            fetch(`${apiBase()}/api/${source === "col" ? "col" : "species"}-autocomplete?filter%5Bquery%5D=${encodeURIComponent(trimmed)}`, {
+            fetch(`${apiBase()}/api/col-autocomplete?filter%5Bquery%5D=${encodeURIComponent(trimmed)}`, {
                 signal: controller.signal,
             })
                 .then((res) => {
@@ -132,7 +128,6 @@ export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headin
                 })
                 .then((json) => {
                     setResults(json.data ?? []);
-                    setGbifUnavailable(!!json.meta?.gbifUnavailable);
                     setStatus("ready");
                     setActive(-1);
                     setOpen(true);
@@ -146,7 +141,7 @@ export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headin
             clearTimeout(timer);
             controller.abort();
         };
-    }, [query, source]);
+    }, [query]);
 
     useEffect(() => () => clearTimeout(closeTimer.current), []);
 
@@ -181,7 +176,6 @@ export function SpeciesSearch({ urlTemplate, source = "gbif", label = "", headin
     if (status === "loading") message = __("Searching…", "champis-net");
     else if (status === "error") message = __("The search is not responding right now. Please try again in a moment.", "champis-net");
     else if (status === "ready" && results.length === 0) message = __("No species found. Type the beginning of the genus and of the species of a scientific name, for example “ama musca”.", "champis-net");
-    else if (status === "ready" && gbifUnavailable) message = __("GBIF is not responding: only the species already on champis.net are suggested.", "champis-net");
 
     return (
         <form className="champis-species-search-root" role="search" onSubmit={onSubmit}>

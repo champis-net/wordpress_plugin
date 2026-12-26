@@ -1,7 +1,7 @@
 <?php
 /**
  * Bloc « Fiche espèce champis.net » sur le site : sur la page porteuse
- * affichée à /species/{numéro}/, la fiche de l'espèce
+ * affichée à /taxon/{numéro}/, la fiche de l'espèce
  * (champis_net_render_species(), includes/species.php), suivie de la
  * recherche ; sans espèce, la recherche seule. Rien sur un site que
  * champis.net n'autorise pas.

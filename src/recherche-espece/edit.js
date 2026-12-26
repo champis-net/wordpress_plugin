@@ -18,15 +18,12 @@ import {
 	config,
 	SiteNotice,
 	speciesPageId,
-	SpeciesSourceControl,
 	useSiteEnabled,
-	useSpeciesSource,
 } from '../species-editor';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { label, headingLevel } = attributes;
 	const state = useSiteEnabled();
-	const { source } = useSpeciesSource();
 
 	return (
 		<>
@@ -75,7 +72,6 @@ export default function Edit( { attributes, setAttributes } ) {
 							} )
 						}
 					/>
-					<SpeciesSourceControl />
 					<HelpLink />
 				</PanelBody>
 			</InspectorControls>
@@ -91,12 +87,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				) }
 				<Disabled>
 					<SpeciesSearch
-						urlTemplate={
-							( source === 'col'
-								? config().taxonUrl
-								: config().speciesUrl ) || ''
-						}
-						source={ source }
+						urlTemplate={ config().speciesUrl || '' }
 						label={ label }
 						headingLevel={ headingLevel }
 					/>

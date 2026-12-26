@@ -1,24 +1,25 @@
 <?php
 /**
- * Fiches espèces : /species/{numéro}/{nom}/ sur le site de la société, avec
+ * Fiches espèces : /taxon/{numéro}/{nom}/ sur le site de la société, avec
  * les noms, les référentiels, la systématique, les taxons enfants et les
  * synonymes de l'espèce sur champis.net, et les expositions de la société
  * qui l'ont présentée.
  *
  * - Le bloc « Fiche espèce champis.net » (src/espece) se place dans une
- *   page, la page porteuse : /species/{numéro}/ affiche cette page, avec la
+ *   page, la page porteuse : /taxon/{numéro}/ affiche cette page, avec la
  *   fiche de l'espèce à la place du bloc et son nom pour titre. Le thème
  *   donne la mise en page (en-tête, menu, pied de page), quel qu'il soit.
  *   Sans espèce, la page porteuse affiche la recherche.
  * - Le bloc « Recherche d'espèce champis.net » (src/recherche-espece) y
  *   mène, et les noms d'espèces du bloc Exposition aussi.
- * - Les noms et la classification viennent de GBIF ou, au choix du site
- *   (champis_net_species_source(), réglé dans l'éditeur), de Catalogue of
- *   Life : les fiches sont alors à /taxon/{numéro}/{nom}/, comme sur
- *   champis.net, et l'adresse de l'un mène à celle de l'autre.
+ * - Les noms, la classification et le numéro de l'adresse sont ceux de
+ *   Catalogue of Life, comme sur champis.net. /species/{numéro de GBIF}/,
+ *   l'adresse des fiches jusqu'à la version 4.1 et encore celle des liens
+ *   d'une liste d'espèces, y mène ; une espèce que Catalogue of Life n'a
+ *   pas y garde sa fiche.
  * - Le tout seulement pour un site autorisé : une société au moins a mis
  *   son adresse dans ses « Domaines autorisés (partage externe) » sur
- *   champis.net, et y a des expositions. Sinon /species/… répond « page
+ *   champis.net, et y a des expositions. Sinon /taxon/… répond « page
  *   introuvable » et les blocs n'affichent rien.
  *
  * Les données sont lues par le serveur du site (pas de CORS à ouvrir, une
@@ -32,40 +33,16 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-// Le début de l'adresse des fiches : /species/8168319/amanita-muscaria/,
-// comme sur champis.net.
-define('CHAMPIS_NET_SPECIES_BASE', 'species');
-
-// Et avec Catalogue of Life : /taxon/5TYZ9/amanita-muscaria/.
+// Le début de l'adresse des fiches : /taxon/5TYZ9/amanita-muscaria/, comme
+// sur champis.net.
 define('CHAMPIS_NET_TAXON_BASE', 'taxon');
 
-// À changer quand une règle d'adresse ci-dessous change : les règles du site
-// sont alors réenregistrées (champis_net_species_flush_rules()).
-define('CHAMPIS_NET_SPECIES_RULES_VERSION', '2');
+// Et par un numéro de GBIF : /species/8168319/amanita-muscaria/.
+define('CHAMPIS_NET_SPECIES_BASE', 'species');
 
-// --- Référentiel : GBIF ou Catalogue of Life ---
-
-/**
- * Le référentiel des noms d'espèces du site : 'gbif', ou 'col' (Catalogue of
- * Life). Un réglage du site entier, choisi dans les réglages des blocs des
- * fiches espèces (src/species-editor.js) par un administrateur.
- */
-function champis_net_species_source() {
-    return get_option('champis_net_species_source') === 'col' ? 'col' : 'gbif';
-}
-
-// Lu et écrit par l'éditeur (/wp/v2/settings).
-function champis_net_register_species_source() {
-    register_setting('champis_net', 'champis_net_species_source', [
-        'type' => 'string',
-        'label' => __('Champis.net: source of the species names', 'champis-net'),
-        'description' => __('GBIF or Catalogue of Life, for the species pages and the species search.', 'champis-net'),
-        'default' => 'gbif',
-        'sanitize_callback' => static fn ($value) => $value === 'col' ? 'col' : 'gbif',
-        'show_in_rest' => ['schema' => ['type' => 'string', 'enum' => ['gbif', 'col']]],
-    ]);
-}
-add_action('init', 'champis_net_register_species_source');
+// À changer quand une règle d'adresse ci-dessous change, ou pour refaire le
+// ménage d'une mise à jour (champis_net_species_update()).
+define('CHAMPIS_NET_SPECIES_RULES_VERSION', '3');
 
 // --- Lecture de l'API de champis.net ---
 
@@ -187,7 +164,7 @@ function champis_net_http_get($paths) {
  * autorisent ce site, ou seulement celles qui ont présenté une espèce
  * (sous son nom ou un synonyme), avec ses numéros.
  */
-function champis_net_embeddable_path($species_id = 0, $source = 'gbif') {
+function champis_net_embeddable_path($species_id = 0, $source = 'col') {
     $path = '/api/champis-exhibitions-embeddable?origin=' . rawurlencode(champis_net_site_origin());
 
     if (! $species_id) {
@@ -307,24 +284,25 @@ add_action('trashed_post', 'champis_net_forget_pages');
 add_action('untrashed_post', 'champis_net_forget_pages');
 
 /**
- * L'adresse de la fiche d'une espèce : /species/{numéro}/{nom}/, ou
- * ?champis_species={numéro} si le site n'a pas de permaliens ; avec un
- * numéro de Catalogue of Life ($source 'col'), /taxon/{numéro}/{nom}/ ou
- * ?champis_taxon={numéro}.
+ * L'adresse de la fiche d'une espèce : /taxon/{numéro}/{nom}/, par son
+ * numéro de Catalogue of Life, ou ?champis_taxon={numéro} si le site n'a pas
+ * de permaliens ; sans ce numéro, /species/{numéro}/{nom}/ ou
+ * ?champis_species={numéro}, par celui de GBIF.
  */
-function champis_net_species_url($id, $name = '', $source = 'gbif') {
-    $template = champis_net_species_url_template($source);
+function champis_net_species_url($col_id, $gbif_id = 0, $name = '') {
+    $template = champis_net_species_url_template($col_id !== '' ? 'col' : 'gbif');
     $slug = sanitize_title($name);
-    $id = $source === 'col' ? rawurlencode($id) : (string) absint($id);
+    $id = $col_id !== '' ? rawurlencode($col_id) : (string) absint($gbif_id);
 
     return str_replace(['{id}', '{slug}/', '{slug}'], [$id, $slug === '' ? '' : $slug . '/', $slug], $template);
 }
 
 /**
  * Le modèle de ces adresses, avec {id} et {slug}, pour les scripts (bloc
- * Exposition, recherche) : https://exemple.ch/species/{id}/{slug}/.
+ * Exposition, recherche) : https://exemple.ch/taxon/{id}/{slug}/, ou
+ * /species/ pour des numéros de GBIF ($source 'gbif').
  */
-function champis_net_species_url_template($source = 'gbif') {
+function champis_net_species_url_template($source = 'col') {
     if (! get_option('permalink_structure')) {
         return add_query_arg($source === 'col' ? 'champis_taxon' : 'champis_species', '{id}', home_url('/'));
     }
@@ -332,21 +310,25 @@ function champis_net_species_url_template($source = 'gbif') {
     return home_url('/' . ($source === 'col' ? CHAMPIS_NET_TAXON_BASE : CHAMPIS_NET_SPECIES_BASE) . '/{id}/' . user_trailingslashit('{slug}'));
 }
 
-// /species/{numéro}/ et /taxon/{numéro}/, suivi ou non du nom.
+// /taxon/{numéro}/ et /species/{numéro}/, suivi ou non du nom.
 function champis_net_species_rewrite() {
     add_rewrite_rule('^' . CHAMPIS_NET_SPECIES_BASE . '/([0-9]+)(?:/[^/]*)?/?$', 'index.php?champis_species=$matches[1]', 'top');
     add_rewrite_rule('^' . CHAMPIS_NET_TAXON_BASE . '/([A-Za-z0-9]{1,20})(?:/[^/]*)?/?$', 'index.php?champis_taxon=$matches[1]', 'top');
 }
 add_action('init', 'champis_net_species_rewrite');
 
-// Une fois après l'activation ou une mise à jour qui change la règle.
-function champis_net_species_flush_rules() {
+// Une fois après l'activation, ou une mise à jour qui change
+// CHAMPIS_NET_SPECIES_RULES_VERSION : les règles d'adresse du site sont
+// réenregistrées, et le réglage de la version 4.1, le choix entre GBIF et
+// Catalogue of Life, est effacé.
+function champis_net_species_update() {
     if (get_option('champis_net_species_rules') !== CHAMPIS_NET_SPECIES_RULES_VERSION) {
         flush_rewrite_rules(false);
+        delete_option('champis_net_species_source');
         update_option('champis_net_species_rules', CHAMPIS_NET_SPECIES_RULES_VERSION, true);
     }
 }
-add_action('wp_loaded', 'champis_net_species_flush_rules');
+add_action('wp_loaded', 'champis_net_species_update');
 
 add_filter('query_vars', function ($vars) {
     $vars[] = 'champis_species';
@@ -355,7 +337,7 @@ add_filter('query_vars', function ($vars) {
     return $vars;
 });
 
-// /species/{numéro}/ et /taxon/{numéro}/ affichent la page porteuse ; sans
+// /taxon/{numéro}/ et /species/{numéro}/ affichent la page porteuse ; sans
 // elle, « page introuvable ».
 add_filter('request', function ($vars) {
     $requested = array_intersect_key($vars, ['champis_species' => true, 'champis_taxon' => true]);
@@ -395,34 +377,28 @@ add_filter('redirect_canonical', function ($redirect_url) {
 });
 
 /**
- * L'adresse de la même fiche dans le référentiel du site, si elle est
- * demandée dans l'autre : un lien d'une liste d'espèces (numéros de GBIF),
- * ou une adresse d'avant un changement de réglage. Null si c'est déjà le
- * bon, ou si l'espèce n'a pas de numéro dans celui-ci : sa fiche s'affiche
- * alors telle qu'on la demande.
+ * L'adresse de la fiche demandée par un numéro de GBIF - un lien d'une
+ * liste d'espèces, ou une adresse d'avant la version 4.2 : celle de son
+ * numéro de Catalogue of Life. Null s'il n'en a pas (sa fiche s'affiche
+ * alors telle qu'on la demande), ou si la demande en est déjà un.
  */
 function champis_net_species_redirect_url($requested) {
     list($source, $id) = $requested;
-    $wanted = champis_net_species_source();
-
-    if ($source === $wanted || ! $id) {
+    if ($source === 'col' || ! $id) {
         return null;
     }
 
     $path = champis_net_species_paths($id, $source)['species'];
     $record = champis_net_api([$path => DAY_IN_SECONDS])[$path];
-    $attributes = is_array($record) && isset($record['data']['attributes']) ? $record['data']['attributes'] : [];
-    $counterpart = $wanted === 'col'
-        ? (string) ($attributes['colId'] ?? '')
-        : (! empty($attributes['gbifBacked']) ? (int) $record['data']['id'] : 0);
+    $col_id = is_array($record) ? (string) ($record['data']['attributes']['colId'] ?? '') : '';
 
     // « Non déterminé » a un numéro chez l'un et l'autre, mais pas de fiche.
-    $species = $counterpart ? champis_net_species($counterpart, $wanted) : null;
+    $species = $col_id !== '' ? champis_net_species($col_id) : null;
     if (! $species) {
         return null;
     }
 
-    return champis_net_species_url($counterpart, $species['synonym']['canonicalName'] ?? $species['attributes']['canonicalName'] ?? '', $wanted);
+    return champis_net_species_url($col_id, 0, $species['synonym']['canonicalName'] ?? $species['attributes']['canonicalName'] ?? '');
 }
 
 // Une espèce que champis.net ne connaît pas, ou un site qui n'est pas
@@ -433,10 +409,10 @@ add_action('wp', function () {
         return;
     }
 
-    // Provisoire (302) : le réglage du site peut changer.
+    // Définitif (301), comme sur champis.net.
     $redirect_url = champis_net_species_enabled() ? champis_net_species_redirect_url($requested) : null;
     if ($redirect_url) {
-        wp_safe_redirect($redirect_url, 302, 'Champis.net');
+        wp_safe_redirect($redirect_url, 301, 'Champis.net');
         exit;
     }
 
@@ -451,14 +427,14 @@ add_action('wp', function () {
 // --- L'espèce affichée ---
 
 /**
- * L'espèce de la page affichée (/species/{numéro}/ ou /taxon/{numéro}/), ou
+ * L'espèce de la page affichée (/taxon/{numéro}/ ou /species/{numéro}/), ou
  * null : voir champis_net_species().
  */
 function champis_net_current_species() {
     static $species = false;
 
     if ($species === false) {
-        list($source, $id) = champis_net_requested_species() ?? ['gbif', 0];
+        list($source, $id) = champis_net_requested_species() ?? ['col', ''];
         $species = $id && (int) get_queried_object_id() === champis_net_species_page_id() && champis_net_species_enabled()
             ? champis_net_species($id, $source)
             : null;
@@ -468,20 +444,20 @@ function champis_net_current_species() {
 }
 
 /**
- * Une espèce de champis.net, pour sa fiche, par son numéro de GBIF ou de
- * Catalogue of Life ($source) : null si champis.net ne la connaît pas ou ne
- * répond pas.
+ * Une espèce de champis.net, pour sa fiche, par son numéro de Catalogue of
+ * Life ou, si elle n'en a pas, de GBIF ($source 'gbif') : null si
+ * champis.net ne la connaît pas ou ne répond pas.
  *
  * Pour un synonyme, champis.net donne l'espèce acceptée (les champs
  * synonym* décrivent alors le nom demandé) : la fiche est la sienne, avec
  * ses référentiels, demandés à son propre numéro.
  *
- * id : le numéro de l'espèce acceptée dans $source. gbifId : son numéro sur
- * champis.net, 0 si elle n'est que dans Catalogue of Life.
+ * colId et gbifId : les numéros de l'espèce acceptée chez l'un et l'autre,
+ * '' et 0 pour celui qu'elle n'a pas.
  *
- * @return array{source: string, id: int|string, gbifId: int, attributes: array, synonym: ?array, synonyms: array, children: array, exhibitions: array}|null
+ * @return array{colId: string, gbifId: int, attributes: array, synonym: ?array, synonyms: array, children: array, exhibitions: array}|null
  */
-function champis_net_species($id, $source = 'gbif') {
+function champis_net_species($id, $source = 'col') {
     // 0 : non déterminé ; 1000000000 : aucune espèce (champis.net).
     if (! $id || ($source === 'gbif' && ($id < 0 || $id === 1000000000))) {
         return null;
@@ -522,24 +498,30 @@ function champis_net_species($id, $source = 'gbif') {
         }
     }
 
-    $list = static function ($response) use ($source) {
+    // Les synonymes et les taxons enfants, avec leurs numéros (colId, gbifId).
+    $list = static function ($response) {
         return is_array($response) && isset($response['data']) && is_array($response['data'])
-            ? array_map(static function ($item) use ($source) {
-                $attributes = $item['attributes'] ?? [];
-                $id = $source === 'col' ? (string) ($attributes['colId'] ?? '') : (int) ($attributes['gbifId'] ?? $item['id'] ?? 0);
-
-                return ['id' => $id, 'source' => $source] + $attributes;
-            }, $response['data'])
+            ? array_map(static fn ($item) => $item['attributes'] ?? [], $response['data'])
             : [];
     };
     $exhibitions = $responses[$observations_path];
 
+    if ($source === 'gbif') {
+        $col_id = (string) ($attributes['synonymAcceptedColId'] ?? $attributes['colId'] ?? '');
+        $gbif_id = $accepted_id;
+    } elseif (! empty($attributes['gbifBacked'])) {
+        $col_id = $accepted_id;
+        $gbif_id = (int) $record['data']['id'];
+    } else {
+        // Un nom que champis.net n'a pas numéroté : la réponse porte son
+        // numéro de Catalogue of Life.
+        $col_id = (string) $record['data']['id'];
+        $gbif_id = 0;
+    }
+
     return [
-        'source' => $source,
-        'id' => $accepted_id,
-        // Une fiche de Catalogue of Life dit si l'espèce a aussi un numéro
-        // de GBIF (gbifBacked) : c'est alors celui de la réponse.
-        'gbifId' => $source === 'gbif' ? $accepted_id : (empty($attributes['gbifBacked']) ? 0 : (int) $record['data']['id']),
+        'colId' => $col_id,
+        'gbifId' => $gbif_id,
         'attributes' => $attributes,
         'synonym' => $synonym,
         'synonyms' => $list($responses[$paths['synonyms']]),
@@ -548,7 +530,7 @@ function champis_net_species($id, $source = 'gbif') {
     ];
 }
 
-function champis_net_species_paths($id, $source = 'gbif') {
+function champis_net_species_paths($id, $source = 'col') {
     $filter = $source === 'col' ? '?filter%5BcolId%5D=' : '?filter%5BgbifId%5D=';
     $id = rawurlencode((string) $id);
 
@@ -594,6 +576,12 @@ function champis_net_species_description($species) {
  * Indexée par les moteurs de recherche seulement si une exposition de la
  * société l'a présentée, et à l'adresse de son nom accepté : les autres
  * fiches ne font que reprendre champis.net.
+ *
+ * Le réglage de la page porteuse n'y change rien (Rank Math, Yoast SEO) :
+ * il vaut pour elle, la recherche sans espèce, que le site peut fermer aux
+ * moteurs sans leur fermer les fiches. Un site entièrement fermé
+ * (« Demander aux moteurs de recherche de ne pas indexer ce site ») garde
+ * ses fiches fermées.
  */
 function champis_net_species_indexable($species) {
     return ! empty($species['exhibitions']) && $species['synonym'] === null;
@@ -601,7 +589,7 @@ function champis_net_species_indexable($species) {
 
 /** L'adresse de la fiche elle-même, celle de l'espèce acceptée. */
 function champis_net_species_canonical_url($species) {
-    return champis_net_species_url($species['id'], $species['attributes']['canonicalName'] ?? '', $species['source']);
+    return champis_net_species_url($species['colId'], $species['gbifId'], $species['attributes']['canonicalName'] ?? '');
 }
 
 // --- Titre, adresse canonique et moteurs de recherche ---
@@ -639,6 +627,8 @@ add_filter('get_canonical_url', function ($url, $post) {
     return $url;
 }, 10, 2);
 
+// WordPress seul n'a pas de réglage par page : rien à rétablir pour une fiche
+// indexable.
 add_filter('wp_robots', function ($robots) {
     $species = champis_net_current_species();
     if ($species && ! champis_net_species_indexable($species)) {
@@ -687,6 +677,9 @@ add_filter('rank_math/frontend/robots', function ($robots) {
     if ($species && ! champis_net_species_indexable($species)) {
         $robots['index'] = 'noindex';
         $robots['follow'] = 'follow';
+    } elseif ($species && get_option('blog_public')) {
+        $robots['index'] = 'index';
+        $robots['follow'] = 'follow';
     }
 
     return $robots;
@@ -698,8 +691,12 @@ add_filter('wpseo_canonical', 'champis_net_seo_canonical');
 add_filter('wpseo_opengraph_url', 'champis_net_seo_canonical');
 add_filter('wpseo_robots', function ($robots) {
     $species = champis_net_current_species();
+    if ($species && ! champis_net_species_indexable($species)) {
+        return 'noindex, follow';
+    }
 
-    return $species && ! champis_net_species_indexable($species) ? 'noindex, follow' : $robots;
+    // « noindex, nofollow » devient « index, follow ».
+    return $species && get_option('blog_public') ? preg_replace('/\bno(index|follow)\b/', '$1', (string) $robots) : $robots;
 });
 
 // --- Affichage ---
@@ -766,10 +763,14 @@ function champis_net_species_heading_html($attributes) {
 /**
  * Un lien vers une autre fiche du site (synonyme, taxon parent ou enfant) :
  * rel="nofollow", pour que les robots ne parcourent pas toute la
- * classification de champis.net depuis le site.
+ * classification de champis.net depuis le site. Sans numéro, le nom seul.
  */
-function champis_net_species_link_html($id, $canonical_name, $label_html, $source = 'gbif') {
-    return '<a href="' . esc_url(champis_net_species_url($id, $canonical_name, $source)) . '" rel="nofollow">' . $label_html . '</a>';
+function champis_net_species_link_html($col_id, $gbif_id, $canonical_name, $label_html) {
+    if ($col_id === '' && ! $gbif_id) {
+        return $label_html;
+    }
+
+    return '<a href="' . esc_url(champis_net_species_url($col_id, $gbif_id, $canonical_name)) . '" rel="nofollow">' . $label_html . '</a>';
 }
 
 /**
@@ -827,11 +828,11 @@ function champis_net_taxon_label($value) {
 }
 
 /**
- * « GBIF : », « Règne : » : le libellé d'une ligne des cadres de la fiche,
- * avec la ponctuation de la langue du site (« GBIF: » en anglais).
+ * « INPN : », « Règne : » : le libellé d'une ligne des cadres de la fiche,
+ * avec la ponctuation de la langue du site (« INPN: » en anglais).
  */
 function champis_net_label_html($label) {
-    /* translators: %s: a label, such as "GBIF" or "Kingdom" */
+    /* translators: %s: a label, such as "INPN" or "Kingdom" */
     return '<span class="champis-species-source">' . esc_html(sprintf(__('%s:', 'champis-net'), $label)) . '</span> ';
 }
 
@@ -876,7 +877,7 @@ function champis_net_render_species($species, $show_name = false) {
             . sprintf(
                 /* translators: %s: the basionym, with a link to its page */
                 esc_html__('Basionym: %s', 'champis-net'),
-                champis_net_species_link_html((int) $attributes['basionymId'], '', esc_html($attributes['basionym']))
+                champis_net_species_link_html('', (int) $attributes['basionymId'], '', esc_html($attributes['basionym']))
             ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé.
             . '</p>';
     }
@@ -1038,14 +1039,12 @@ function champis_net_render_species_references($species) {
     $canonical_name = (string) ($attributes['canonicalName'] ?? '');
     $links = [];
 
-    // Une espèce que champis.net a numérotée lui-même (au-dessus de
-    // 1000000000) n'a pas de page chez GBIF ; chez Catalogue of Life, si
-    // elle en vient.
-    $col_id = $species['source'] === 'col' ? $species['id'] : (string) ($attributes['colId'] ?? '');
-    if ($species['source'] === 'gbif' && $species['id'] < 1000000000) {
-        $links[] = ['GBIF', 'https://www.gbif.org/species/' . $species['id'], champis_net_species_heading_html($attributes)];
-    } elseif ($col_id !== '') {
-        $links[] = ['Catalogue of Life', 'https://www.catalogueoflife.org/data/taxon/' . rawurlencode($col_id), champis_net_species_heading_html($attributes)];
+    // Sans numéro chez Catalogue of Life, la page de GBIF - sauf pour une
+    // espèce que champis.net a numérotée lui-même (au-dessus de 1000000000).
+    if ($species['colId'] !== '') {
+        $links[] = ['Catalogue of Life', 'https://www.catalogueoflife.org/data/taxon/' . rawurlencode($species['colId']), champis_net_species_heading_html($attributes)];
+    } elseif ($species['gbifId'] < 1000000000) {
+        $links[] = ['GBIF', 'https://www.gbif.org/species/' . $species['gbifId'], champis_net_species_heading_html($attributes)];
     }
 
     if (! empty($attributes['inpnUrl'])) {
@@ -1065,10 +1064,9 @@ function champis_net_render_species_references($species) {
         $links[] = ['MycoDB', 'https://www.mycodb.fr/fiche.php?genre=' . rawurlencode($genus) . '&espece=' . rawurlencode($epithet), esc_html($canonical_name)];
     }
 
-    // Champis.net : sa page de l'espèce (photos, discussions, clés) porte le
-    // même numéro que celle de GBIF ; elle s'affiche dans le référentiel que
-    // préfère le visiteur.
-    $champis_path = $species['gbifId'] ? '/species/' . $species['gbifId'] : '/taxon/' . rawurlencode($species['id']);
+    // Champis.net : sa page de l'espèce (photos, discussions, clés) a la même
+    // adresse que celle du site.
+    $champis_path = $species['colId'] !== '' ? '/taxon/' . rawurlencode($species['colId']) : '/species/' . $species['gbifId'];
     $links[] = ['Champis.net', CHAMPIS_FLARUM_API_BASE . $champis_path . '/' . sanitize_title($canonical_name), champis_net_species_heading_html($attributes)];
 
     // Catalogue of Life ne donne que l'adresse de la Liste rouge, sans la
@@ -1088,7 +1086,6 @@ function champis_net_render_species_references($species) {
 
 function champis_net_render_species_classification($species) {
     $attributes = $species['attributes'];
-    $source = $species['source'];
     $levels = [
         'kingdom' => __('Kingdom', 'champis-net'),
         'phylum' => __('Phylum', 'champis-net'),
@@ -1101,16 +1098,19 @@ function champis_net_render_species_classification($species) {
     $items = [];
     foreach ($levels as $field => $label) {
         $name = (string) ($attributes[$field] ?? '');
-        $key = $source === 'col' ? (string) ($attributes[$field . 'ColId'] ?? '') : (int) ($attributes[$field . 'Key'] ?? 0);
         if ($name === '') {
             continue;
         }
+
+        $col_id = (string) ($attributes[$field . 'ColId'] ?? '');
+        $gbif_id = (int) ($attributes[$field . 'Key'] ?? 0);
+        $is_itself = $col_id !== '' ? $col_id === $species['colId'] : $gbif_id === $species['gbifId'];
 
         $name_html = $field === 'genus' ? '<i>' . esc_html($name) . '</i>' : esc_html($name);
         // Le genre a pour fiche « Amanita sp. » sur champis.net.
         $slug_name = $attributes['classificationSlugs'][$field] ?? $name;
         $items[] = '<li>' . champis_net_label_html($label)
-            . ($key && $key !== $species['id'] ? champis_net_species_link_html($key, $slug_name, $name_html, $source) : $name_html)
+            . ($is_itself ? $name_html : champis_net_species_link_html($col_id, $gbif_id, $slug_name, $name_html))
             . '</li>';
     }
 
@@ -1129,7 +1129,7 @@ function champis_net_render_species_list($title, $items) {
     $html = array_map(static function ($item) {
         $name_html = champis_net_scientific_name_html($item['canonicalName'] ?? '', $item['scientificName'] ?? '');
 
-        return '<li>' . ($item['id'] ? champis_net_species_link_html($item['id'], $item['pageSlug'] ?? $item['canonicalName'] ?? '', $name_html, $item['source']) : $name_html) . '</li>';
+        return '<li>' . champis_net_species_link_html((string) ($item['colId'] ?? ''), (int) ($item['gbifId'] ?? 0), $item['pageSlug'] ?? $item['canonicalName'] ?? '', $name_html) . '</li>';
     }, $items);
 
     echo '<section class="champis-species-box"><h2>' . esc_html($title) . '</h2><ul>' . implode('', array_slice($html, 0, 15)) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé ci-dessus.
@@ -1145,9 +1145,8 @@ function champis_net_render_species_list($title, $items) {
  */
 function champis_net_species_search_html($label = '') {
     wp_enqueue_script('champis-species-search');
-    $source = champis_net_species_source();
 
-    return '<div class="champis-species-search" data-species-url="' . esc_attr(champis_net_species_url_template($source)) . '" data-source="' . esc_attr($source) . '" data-heading="2"'
+    return '<div class="champis-species-search" data-species-url="' . esc_attr(champis_net_species_url_template()) . '" data-heading="2"'
         . ($label !== '' ? ' data-label="' . esc_attr($label) . '"' : '')
         . '></div>';
 }

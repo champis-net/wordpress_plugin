@@ -5,10 +5,8 @@
 		'wp-block-editor',
 		'wp-blocks',
 		'wp-components',
-		'wp-core-data',
-		'wp-data',
 		'wp-element',
 		'wp-i18n'
 	),
-	'version' => '1164bba687cdf482b9a3'
+	'version' => '9df3a4af55f444c4c6df'
 );

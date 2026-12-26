@@ -16,13 +16,12 @@ import {
 	config,
 	SiteNotice,
 	speciesPageId,
-	SpeciesSourceControl,
 	useSiteEnabled,
 } from '../species-editor';
 import { speciesUrl } from '../../assets/js/species-url.js';
 
 // Dans l'éditeur, une explication plutôt qu'un aperçu : la fiche dépend de
-// l'adresse demandée, /species/{numéro}/. Avec ce qui empêcherait les
+// l'adresse demandée, /taxon/{numéro}/. Avec ce qui empêcherait les
 // fiches de s'afficher : site non autorisé, bloc hors d'une page, autre
 // page porteuse déjà publiée.
 export default function Edit( { attributes, setAttributes } ) {
@@ -39,7 +38,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const pageId = speciesPageId();
 	const example =
 		pageId && pageId === postId && config().speciesUrl
-			? speciesUrl( config().speciesUrl, 8168319, 'Amanita muscaria' )
+			? speciesUrl( config().speciesUrl, '5TYZ9', 'Amanita muscaria' )
 			: '';
 
 	return (
@@ -61,7 +60,6 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { showName: value } )
 						}
 					/>
-					<SpeciesSourceControl />
 					<HelpLink />
 				</PanelBody>
 			</InspectorControls>
@@ -70,7 +68,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					icon={ icon }
 					label={ __( 'Champis.net species page', 'champis-net' ) }
 					instructions={ __(
-						'This page shows the species pages, at the address /species/{number}/{name}/: the names, references, classification and synonyms of the species on champis.net, and your society’s observations of it. The species name becomes the page title. Without a species, the page shows the search.',
+						'This page shows the species pages, at the address /taxon/{number}/{name}/: the names, references, classification and synonyms of the species on champis.net, and your society’s observations of it. The species name becomes the page title. Without a species, the page shows the search.',
 						'champis-net'
 					) }
 				>

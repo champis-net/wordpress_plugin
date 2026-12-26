@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.1.0
+Stable tag: 4.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,17 +46,17 @@ If your site shows species pages (see below), the species names of the list lead
 
 For the sites that champis.net allows: at least one society has exhibitions there and has added the site address to its "Domaines autorisés (partage externe)" (see the FAQ). On other sites, these two blocks show nothing.
 
-The "Champis.net species page" block goes in a page, for example "Species": the address `/species/{number}/{name}/` of the site (for example `/species/8168319/amanita-muscaria/`, the number of the species on champis.net) then shows that page with the species page, in your theme's layout. The species name becomes its title. The page includes:
+The "Champis.net species page" block goes in a page, for example "Species": the address `/taxon/{number}/{name}/` of the site (for example `/taxon/5TYZ9/amanita-muscaria/`, as on champis.net) then shows that page with the species page, in your theme's layout. The species name becomes its title. The page includes:
 
 * its rank and status, its common names, its basionym;
 * a slideshow of the photos of the species taken for your lists, as on champis.net: one photo at a time (arrows, swipe, keyboard arrows), captioned with the species name and number, then with the list and its date; a click on the photo, or its button, shows it fullscreen in the same viewer as the slideshow of an exhibition;
 * "Our observations": the lists of your society (exhibitions, forays, inventories...) where it appears, under its name or a synonym, one row per list with its date, its place and the species number; each one leads to the page of the site that shows it (Exhibition block or shortcode), otherwise to champis.net. Nothing if it appears in none;
-* its references (GBIF, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), its classification, its child taxa and its synonyms;
+* its references (Catalogue of Life, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), its classification, its child taxa and its synonyms;
 * a search to move on to another species.
 
-The names and the classification come from GBIF or from Catalogue of Life: an administrator chooses in the settings of either block ("Species names from"), once for the whole site. GBIF is the default. With Catalogue of Life, the pages are at `/taxon/{number}/{name}/` (for example `/taxon/5TYZ9/amanita-muscaria/`), as on champis.net; the addresses of one lead to the other's, so the links already made keep working. The species lists keep the names entered on champis.net.
+The names, the classification and the number in the address come from Catalogue of Life, as on champis.net. The addresses used before version 4.2, `/species/{number}/{name}/` with the number of GBIF, redirect to the new ones, so the links already made keep working; a species Catalogue of Life does not have keeps its page there. The species lists keep the names entered on champis.net.
 
-Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists.
+Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists, whatever the setting of the page that holds the block, and find them in the site's sitemap (that of Rank Math SEO or of WordPress).
 
 The "Champis.net species search" block goes wherever you want (page, sidebar): it suggests champis.net species from 3 letters and leads to their page. As on champis.net, you type the beginning of the genus then of the species ("ama musca" for *Amanita muscaria*), and the "?" button explains it. Its "Label" setting changes the text above the field, and "Label style" makes it a heading (level 2, 3 or 4) that takes the style your theme gives to the neighbouring headings. In the species page, "Search for another species" is a heading the size of the other parts.
 
@@ -107,9 +107,9 @@ Open the exhibition on champis.net: its number is at the end of its address. For
 
 Check the exhibition number, then your society's settings on champis.net: "Visible sans compte" must be checked, and if "Domaines autorisés (partage externe)" is filled in, your site's address must be in it (for example `https://www.example.ch`).
 
-= The /species/… address of a species shows "page not found" =
+= The /taxon/… address of a species shows "page not found" =
 
-Check that a published page contains the "Champis.net species page" block, and that your site is allowed: on champis.net, your society must have exhibitions, "Visible sans compte" checked and the site's address in its "Domaines autorisés (partage externe)". If the /species/… addresses still do not work, save the permalink settings once (Settings > Permalinks).
+Check that a published page contains the "Champis.net species page" block, and that your site is allowed: on champis.net, your society must have exhibitions, "Visible sans compte" checked and the site's address in its "Domaines autorisés (partage externe)". If the /taxon/… addresses still do not work, save the permalink settings once (Settings > Permalinks).
 
 = The search does not find "cep" or "chanterelle" =
 
@@ -131,10 +131,16 @@ The plugin's user guide is on champis.net: [WordPress plugin](https://champis.ne
 
 The blocks and shortcodes read public data, directly from the visitor's browser, except species pages, read by the site's server. No data about the site's visitors is sent there, apart from what any web request contains (IP address, browser) and, for the species search, the text searched for.
 
-* **The champis.net forum** (https://champis.net): exhibitions, events and species. The site sends it its address, to know the exhibitions that allow it (in the editor, and from the server for species pages). Species pages are requested by the site's server and kept in cache (one hour to one day). The species search sends champis.net the text the visitor types. Terms of use and privacy: https://champis.net
+* **The champis.net forum** (https://champis.net): exhibitions, events and species. The site sends it its address, to know the exhibitions that allow it (in the editor, and from the server for species pages). Species pages and, for the sitemap, the list of the species that appear in your lists are requested by the site's server and kept in cache (one hour to one day). The species search sends champis.net the text the visitor types. Terms of use and privacy: https://champis.net
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.2.0 =
+* Species pages and species search: the names, the classification and the synonyms always come from Catalogue of Life, as on champis.net. The "Species names from" setting is removed.
+* Species pages: their address is `/taxon/{number}/{name}/`. The old one, `/species/{number}/{name}/`, redirects there permanently: the links already made keep working. A species Catalogue of Life does not have keeps its page at the old address.
+* Species pages: search engines index the pages of the species that appear in your lists even if the page that holds the block is set to "No Index" in your SEO plugin, which used to apply to them too. The other species pages stay out, and so does a whole site closed to search engines.
+* Species pages: those of the species that appear in your lists are in the site's sitemap (that of Rank Math SEO or of WordPress), updated once a day.
 
 = 4.1.0 =
 * Species pages and species search: a new "Species names from" setting, GBIF (as before) or Catalogue of Life, for the whole site. An administrator changes it in the settings of the "Champis.net species page" or "Champis.net species search" block.
@@ -219,6 +225,9 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * Requires WordPress 6.6 or later.
 
 == Upgrade Notice ==
+
+= 4.2.0 =
+Species pages and species search always use Catalogue of Life, as on champis.net. The old `/species/…` addresses redirect to the new `/taxon/…` ones.
 
 = 4.0.1 =
 The rest of the page no longer jumps when an exhibition's species list appears.
