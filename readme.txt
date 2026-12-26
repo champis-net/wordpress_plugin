@@ -141,6 +141,7 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * Species pages: their address is `/taxon/{number}/{name}/`. The old one, `/species/{number}/{name}/`, redirects there permanently: the links already made keep working. A species Catalogue of Life does not have keeps its page at the old address.
 * Species pages: search engines index the pages of the species that appear in your lists even if the page that holds the block is set to "No Index" in your SEO plugin, which used to apply to them too. The other species pages stay out, and so does a whole site closed to search engines.
 * Species pages: those of the species that appear in your lists are in the site's sitemap (that of Rank Math SEO or of WordPress), updated once a day.
+* Species pages: when champis.net does not respond, a page the site does not have in cache says it is temporarily unavailable (503) instead of "page not found", so search engines keep it; a page shown without part of its data is not kept in the page cache.
 
 = 4.1.0 =
 * Species pages and species search: a new "Species names from" setting, GBIF (as before) or Catalogue of Life, for the whole site. An administrator changes it in the settings of the "Champis.net species page" or "Champis.net species search" block.

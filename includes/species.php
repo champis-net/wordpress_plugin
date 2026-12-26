@@ -368,7 +368,8 @@ function champis_net_requested_species() {
 
     $id = get_query_var('champis_species');
 
-    return $id === '' ? null : ['gbif', absint($id)];
+    // 1000000000 : aucune espèce (champis.net).
+    return $id === '' ? null : ['gbif', absint($id) === 1000000000 ? 0 : absint($id)];
 }
 
 // WordPress redirigerait ?page_id=N vers l'adresse de la page porteuse.
@@ -380,7 +381,8 @@ add_filter('redirect_canonical', function ($redirect_url) {
  * L'adresse de la fiche demandée par un numéro de GBIF - un lien d'une
  * liste d'espèces, ou une adresse d'avant la version 4.2 : celle de son
  * numéro de Catalogue of Life. Null s'il n'en a pas (sa fiche s'affiche
- * alors telle qu'on la demande), ou si la demande en est déjà un.
+ * alors telle qu'on la demande), ou si la demande en est déjà un ; false si
+ * champis.net ne répond pas.
  */
 function champis_net_species_redirect_url($requested) {
     list($source, $id) = $requested;
@@ -390,19 +392,35 @@ function champis_net_species_redirect_url($requested) {
 
     $path = champis_net_species_paths($id, $source)['species'];
     $record = champis_net_api([$path => DAY_IN_SECONDS])[$path];
+    if ($record === null) {
+        return false;
+    }
     $col_id = is_array($record) ? (string) ($record['data']['attributes']['colId'] ?? '') : '';
 
     // « Non déterminé » a un numéro chez l'un et l'autre, mais pas de fiche.
     $species = $col_id !== '' ? champis_net_species($col_id) : null;
     if (! $species) {
-        return null;
+        return $species;
     }
 
     return champis_net_species_url($col_id, 0, $species['synonym']['canonicalName'] ?? $species['attributes']['canonicalName'] ?? '');
 }
 
+/**
+ * Une page à ne garder ni dans le navigateur, ni dans un cache de pages
+ * (WP Super Cache et d'autres lisent DONOTCACHEPAGE).
+ */
+function champis_net_do_not_cache() {
+    nocache_headers();
+    if (! defined('DONOTCACHEPAGE')) {
+        define('DONOTCACHEPAGE', true);
+    }
+}
+
 // Une espèce que champis.net ne connaît pas, ou un site qui n'est pas
-// autorisé : « page introuvable ».
+// autorisé : « page introuvable ». Si champis.net ne répond pas, « service
+// indisponible » (503) : un moteur de recherche revient plus tard, et garde
+// la fiche dans son index.
 add_action('wp', function () {
     $requested = champis_net_requested_species();
     if (! $requested || is_404()) {
@@ -416,28 +434,39 @@ add_action('wp', function () {
         exit;
     }
 
-    if (! champis_net_current_species()) {
+    $species = champis_net_current_species();
+    if ($species === false || $redirect_url === false) {
+        status_header(503);
+        header('Retry-After: ' . 5 * MINUTE_IN_SECONDS);
+        champis_net_do_not_cache();
+    } elseif (! $species) {
         global $wp_query;
         $wp_query->set_404();
         status_header(404);
         nocache_headers();
+    } elseif ($species['partial']) {
+        champis_net_do_not_cache();
     }
 });
 
 // --- L'espèce affichée ---
 
 /**
- * L'espèce de la page affichée (/taxon/{numéro}/ ou /species/{numéro}/), ou
- * null : voir champis_net_species().
+ * L'espèce de la page affichée (/taxon/{numéro}/ ou /species/{numéro}/),
+ * null ou false : voir champis_net_species().
  */
 function champis_net_current_species() {
-    static $species = false;
+    static $known = false;
+    static $species = null;
 
-    if ($species === false) {
+    if (! $known) {
+        $known = true;
         list($source, $id) = champis_net_requested_species() ?? ['col', ''];
-        $species = $id && (int) get_queried_object_id() === champis_net_species_page_id() && champis_net_species_enabled()
-            ? champis_net_species($id, $source)
-            : null;
+        if ($id && (int) get_queried_object_id() === champis_net_species_page_id()) {
+            // null : on ne sait pas si le site est autorisé.
+            $exhibitions = champis_net_site_exhibitions();
+            $species = $exhibitions ? champis_net_species($id, $source) : ($exhibitions === null ? false : null);
+        }
     }
 
     return $species;
@@ -446,7 +475,7 @@ function champis_net_current_species() {
 /**
  * Une espèce de champis.net, pour sa fiche, par son numéro de Catalogue of
  * Life ou, si elle n'en a pas, de GBIF ($source 'gbif') : null si
- * champis.net ne la connaît pas ou ne répond pas.
+ * champis.net ne la connaît pas, false s'il ne répond pas.
  *
  * Pour un synonyme, champis.net donne l'espèce acceptée (les champs
  * synonym* décrivent alors le nom demandé) : la fiche est la sienne, avec
@@ -455,7 +484,11 @@ function champis_net_current_species() {
  * colId et gbifId : les numéros de l'espèce acceptée chez l'un et l'autre,
  * '' et 0 pour celui qu'elle n'a pas.
  *
- * @return array{colId: string, gbifId: int, attributes: array, synonym: ?array, synonyms: array, children: array, exhibitions: array}|null
+ * partial : une des réponses manque, la fiche est incomplète. listed : une
+ * liste de la société a l'espèce, d'après la dernière liste connue
+ * (species-sitemap.php) si c'est celle des expositions qui manque.
+ *
+ * @return array{colId: string, gbifId: int, attributes: array, synonym: ?array, synonyms: array, children: array, exhibitions: array, partial: bool, listed: bool}|false|null
  */
 function champis_net_species($id, $source = 'col') {
     // 0 : non déterminé ; 1000000000 : aucune espèce (champis.net).
@@ -469,6 +502,9 @@ function champis_net_species($id, $source = 'col') {
     $responses = champis_net_api($fresh_for($paths) + [$observations_path => HOUR_IN_SECONDS]);
 
     $record = $responses[$paths['species']];
+    if ($record === null) {
+        return false;
+    }
     if (! is_array($record) || empty($record['data']['attributes'])) {
         return null;
     }
@@ -527,6 +563,10 @@ function champis_net_species($id, $source = 'col') {
         'synonyms' => $list($responses[$paths['synonyms']]),
         'children' => $list($responses[$paths['children']]),
         'exhibitions' => is_array($exhibitions) && isset($exhibitions['data']) && is_array($exhibitions['data']) ? $exhibitions['data'] : [],
+        'partial' => in_array(null, $responses, true),
+        'listed' => $exhibitions === null
+            ? in_array($col_id, array_column(get_option('champis_net_species_list', []), 0), true)
+            : ! empty($exhibitions['data']),
     ];
 }
 
@@ -584,7 +624,7 @@ function champis_net_species_description($species) {
  * ses fiches fermées.
  */
 function champis_net_species_indexable($species) {
-    return ! empty($species['exhibitions']) && $species['synonym'] === null;
+    return $species['listed'] && $species['synonym'] === null;
 }
 
 /** L'adresse de la fiche elle-même, celle de l'espèce acceptée. */
