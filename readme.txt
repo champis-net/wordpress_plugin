@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.2.0
+Stable tag: 4.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,7 +51,7 @@ The "Champis.net species page" block goes in a page, for example "Species": the 
 * its rank and status, its common names, its basionym;
 * a slideshow of the photos of the species taken for your lists, as on champis.net: one photo at a time (arrows, swipe, keyboard arrows), captioned with the species name and number, then with the list and its date; a click on the photo, or its button, shows it fullscreen in the same viewer as the slideshow of an exhibition;
 * "Our observations": the lists of your society (exhibitions, forays, inventories...) where it appears, under its name or a synonym, one row per list with its date, its place and the species number; each one leads to the page of the site that shows it (Exhibition block or shortcode), otherwise to champis.net. Nothing if it appears in none;
-* its references (Catalogue of Life, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), its classification, its child taxa and its synonyms;
+* its references (Catalogue of Life, GBIF, INPN, Species Fungorum, MycoBank, MycoDB, Champis.net), its classification, its child taxa and its synonyms;
 * a search to move on to another species.
 
 The names, the classification and the number in the address come from Catalogue of Life, as on champis.net. The addresses used before version 4.2, `/species/{number}/{name}/` with the number of GBIF, redirect to the new ones, so the links already made keep working; a species Catalogue of Life does not have keeps its page there. The species lists keep the names entered on champis.net.
@@ -135,6 +135,9 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.2.1 =
+* Species pages: the link to GBIF is back among the references, next to the one to Catalogue of Life.
 
 = 4.2.0 =
 * Species pages and species search: the names, the classification and the synonyms always come from Catalogue of Life, as on champis.net. The "Species names from" setting is removed.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Champis.net 4.2.0\n"
+"Project-Id-Version: Champis.net 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/champis-net\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T15:14:38+01:00\n"
+"POT-Creation-Date: 2026-12-26T15:37:07+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: champis-net\n"
@@ -96,42 +96,42 @@ msgid "Species"
 msgstr ""
 
 #: includes/species.php:854
-#: includes/species.php:1135
+#: includes/species.php:1137
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Genus"
 msgstr ""
 
 #: includes/species.php:855
-#: includes/species.php:1134
+#: includes/species.php:1136
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Family"
 msgstr ""
 
 #: includes/species.php:856
-#: includes/species.php:1133
+#: includes/species.php:1135
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Order"
 msgstr ""
 
 #: includes/species.php:857
-#: includes/species.php:1132
+#: includes/species.php:1134
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Class"
 msgstr ""
 
 #: includes/species.php:858
-#: includes/species.php:1131
+#: includes/species.php:1133
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Phylum"
 msgstr ""
 
 #: includes/species.php:859
-#: includes/species.php:1130
+#: includes/species.php:1132
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Kingdom"
@@ -244,20 +244,20 @@ msgstr ""
 msgid "Next photo"
 msgstr ""
 
-#: includes/species.php:1115
+#: includes/species.php:1117
 msgid "Red List (IUCN)"
 msgstr ""
 
-#: includes/species.php:1118
+#: includes/species.php:1120
 msgid "References"
 msgstr ""
 
-#: includes/species.php:1161
+#: includes/species.php:1163
 msgid "Classification"
 msgstr ""
 
 #. translators: %d: number of other names
-#: includes/species.php:1177
+#: includes/species.php:1179
 #, php-format
 msgid "Show %d more"
 msgid_plural "Show %d more"

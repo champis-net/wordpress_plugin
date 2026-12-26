@@ -1079,10 +1079,12 @@ function champis_net_render_species_references($species) {
     $canonical_name = (string) ($attributes['canonicalName'] ?? '');
     $links = [];
 
-    // Sans numéro chez Catalogue of Life, la page de GBIF - sauf pour une
-    // espèce que champis.net a numérotée lui-même (au-dessus de 1000000000).
+    // GBIF suit Catalogue of Life : ses pages ont les mêmes numéros. Sans ce
+    // numéro, la page de GBIF par le sien - sauf pour une espèce que
+    // champis.net a numérotée lui-même (au-dessus de 1000000000).
     if ($species['colId'] !== '') {
         $links[] = ['Catalogue of Life', 'https://www.catalogueoflife.org/data/taxon/' . rawurlencode($species['colId']), champis_net_species_heading_html($attributes)];
+        $links[] = ['GBIF', 'https://www.gbif.org/taxon/' . rawurlencode($species['colId']), champis_net_species_heading_html($attributes)];
     } elseif ($species['gbifId'] < 1000000000) {
         $links[] = ['GBIF', 'https://www.gbif.org/species/' . $species['gbifId'], champis_net_species_heading_html($attributes)];
     }

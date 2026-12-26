@@ -92,42 +92,42 @@ msgid "Species"
 msgstr "Espèce"
 
 #: includes/species.php:854
-#: includes/species.php:1135
+#: includes/species.php:1137
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Genus"
 msgstr "Genre"
 
 #: includes/species.php:855
-#: includes/species.php:1134
+#: includes/species.php:1136
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Family"
 msgstr "Famille"
 
 #: includes/species.php:856
-#: includes/species.php:1133
+#: includes/species.php:1135
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Order"
 msgstr "Ordre"
 
 #: includes/species.php:857
-#: includes/species.php:1132
+#: includes/species.php:1134
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Class"
 msgstr "Classe"
 
 #: includes/species.php:858
-#: includes/species.php:1131
+#: includes/species.php:1133
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Phylum"
 msgstr "Embranchement"
 
 #: includes/species.php:859
-#: includes/species.php:1130
+#: includes/species.php:1132
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Kingdom"
@@ -240,20 +240,20 @@ msgstr "Photo précédente"
 msgid "Next photo"
 msgstr "Photo suivante"
 
-#: includes/species.php:1115
+#: includes/species.php:1117
 msgid "Red List (IUCN)"
 msgstr "Liste rouge (UICN)"
 
-#: includes/species.php:1118
+#: includes/species.php:1120
 msgid "References"
 msgstr "Référentiels"
 
-#: includes/species.php:1161
+#: includes/species.php:1163
 msgid "Classification"
 msgstr "Systématique"
 
 #. translators: %d: number of other names
-#: includes/species.php:1177
+#: includes/species.php:1179
 #, php-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
