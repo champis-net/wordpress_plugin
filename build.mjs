@@ -4,10 +4,10 @@
 //   fourni par WordPress (scripts 'react', 'react-dom' et
 //   'react-jsx-runtime', WordPress 6.6+) au lieu d'embarquer leur propre
 //   copie (~170 Ko de moins chacun).
-// - expo.js, cles.js et species-search.js n'ont pas de bibliothèque
-//   d'interface, et leurs styles (assets/js/expo.css, cles.css,
-//   species-search.css) y sont embarqués comme texte (loader "text") : un
-//   seul fichier à charger.
+// - expo.js, events.js, cles.js et species-search.js n'ont pas de
+//   bibliothèque d'interface, et leurs styles (assets/js/expo.css,
+//   events.css, cles.css, species-search.css) y sont embarqués comme texte
+//   (loader "text") : un seul fichier à charger.
 
 import * as esbuild from "esbuild";
 

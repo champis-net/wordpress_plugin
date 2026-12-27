@@ -1,0 +1,113 @@
+/*
+ * Styles des prochains événements (events-list.jsx), embarqués dans events.js
+ * et ajoutés une fois à la page. Le thème donne sa police et ses couleurs,
+ * celle des liens comprise. La pastille de date est un gris transparent, avec
+ * la couleur du texte : lisible sur un thème clair ou sombre. Un thème peut
+ * lui donner les siennes par .champis-event-date, avec un sélecteur plus
+ * précis (.mon-contenu .champis-event-date).
+ */
+
+/* Aussi précises que les règles de thèmes comme Divi (.entry-content ul), qui
+   l'emporteraient sinon. */
+.champis-events-root.champis-events-list {
+    /* Deux colonnes communes à toutes les cartes (subgrid) : la plus large
+       des pastilles, quelle que soit la police du thème, puis le texte. */
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.6em 0.9em;
+    margin: 0 0 1em;
+    font-size: clamp(14px, 1em, 18px);
+    font-weight: normal;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.champis-events-list .champis-event {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 0.9em;
+    align-items: center;
+    margin: 0;
+    padding: 0.75em 0.9em 0.75em 0.75em;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 8px;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+@supports (grid-template-columns: subgrid) {
+    .champis-events-list .champis-event {
+        grid-template-columns: subgrid;
+    }
+}
+
+.champis-event-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 3.4em;
+    min-height: 3.4em;
+    padding: 0.25em;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.18);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.champis-event-day {
+    font-size: 1.4em;
+}
+
+.champis-event-month {
+    margin-top: 0.2em;
+    font-size: 0.7em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Sur plusieurs jours : « 16–17 », ou une ligne par date à cheval sur deux
+   mois (« 28 sept », « 3 oct »). */
+.champis-event-date-days .champis-event-day {
+    font-size: 0.95em;
+    letter-spacing: -0.04em;
+}
+
+.champis-event-date-months .champis-event-month {
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.champis-event-date-months .champis-event-month + .champis-event-month {
+    margin-top: 0.4em;
+    padding-top: 0.4em;
+    border-top: 1px solid;
+}
+
+.champis-event-body {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.champis-event-title {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* « samedi 16 – dimanche 17 octobre 2027 » : la majuscule du début. */
+.champis-event-when::first-letter {
+    text-transform: uppercase;
+}
+
+.champis-event-when,
+.champis-event-place,
+.champis-event-link {
+    font-size: 0.9em;
+}
+
+.champis-event-place {
+    opacity: 0.8;
+}

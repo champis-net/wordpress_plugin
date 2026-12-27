@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.2.1
+Stable tag: 4.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,7 +62,7 @@ The "Champis.net species search" block goes wherever you want (page, sidebar): i
 
 = Upcoming events =
 
-The "Champis.net events" block shows the upcoming events: dates, title (with a link to the announcement on champis.net), place and link to the event's site. Their number is set in the block, from 1 to 50 (10 by default).
+The "Champis.net events" block shows the upcoming events, one card per event: its date in a badge ("16–17 Oct" for an event over several days), its title (with a link to the announcement on champis.net), its full dates in the language of your site, its place and a link to the event's site. Their number is set in the block, from 1 to 50 (10 by default).
 
 The `[champis-evenements]` shortcode shows the next 10 events.
 
@@ -135,6 +135,9 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.3.0 =
+* Upcoming events: one card per event, with its date in a badge. An event over several days shows all of them ("16–17 Oct", or one line per date over two months), and the full dates are written out with the days of the week, in the language of your site. The cards use your theme's font and colours; a theme can give the badge its own with the `champis-event-date` class.
 
 = 4.2.1 =
 * Species pages: the link to GBIF is back among the references, next to the one to Catalogue of Life.
@@ -258,7 +261,7 @@ The shortcode widgets and the species search are in `assets/js/` and are built i
     npm install
     npm run build
 
-`expo.js`, `events.js`, `cles.js` and `species-search.js` use the React provided by WordPress, and `wp.i18n` for their translations. The styles of `expo.js` and `cles.js` (`assets/js/expo.css`, `assets/js/cles.css`) are embedded in them. In the editor, each block shows the same component (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
+`expo.js`, `events.js`, `cles.js` and `species-search.js` use the React provided by WordPress, and `wp.i18n` for their translations. The styles of `expo.js`, `events.js` and `cles.js` (`assets/js/expo.css`, `assets/js/events.css`, `assets/js/cles.css`) are embedded in them. In the editor, each block shows the same component (`expo-widget.jsx`, `events-list.jsx`, `cles-widget.jsx`).
 
 The texts are in English; the French translations are in `languages/` (`.po`, `.mo`, `.l10n.php` and, for the scripts, `.json` made by `wp i18n make-json`). After changing a text: `wp i18n make-pot . languages/champis-net.pot --exclude=src,assets/js,node_modules,languages`, update the `.po` files, then `wp i18n make-json languages --no-purge`, `wp i18n make-mo languages` and `wp i18n make-php languages`.
 

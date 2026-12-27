@@ -5,6 +5,9 @@ import { Disabled, PanelBody, RangeControl } from '@wordpress/components';
 // La liste du site elle-même, en aperçu : elle lit l'adresse du forum dans
 // window.champisEventsConfig, que champis-net.php donne aussi à l'éditeur.
 import { Events } from '../../assets/js/events-list.jsx';
+// Les styles de la liste, que events.js ajoute lui-même à la page : compilés
+// dans index.css, l'editorStyle du bloc, chargé dans l'éditeur.
+import '../../assets/js/events.css';
 import HelpLink from '../help-link';
 
 export default function Edit( { attributes, setAttributes } ) {
