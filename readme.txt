@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.3.0
+Stable tag: 4.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ The "Champis.net species page" block goes in a page, for example "Species": the 
 
 The names, the classification and the number in the address come from Catalogue of Life, as on champis.net. The addresses used before version 4.2, `/species/{number}/{name}/` with the number of GBIF, redirect to the new ones, so the links already made keep working; a species Catalogue of Life does not have keeps its page there. The species lists keep the names entered on champis.net.
 
-Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists, whatever the setting of the page that holds the block, and find them in the site's sitemap (that of Rank Math SEO or of WordPress).
+Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists, whatever the setting of the page that holds the block, and find them in the site's sitemap (that of Rank Math SEO or of WordPress). Robots are refused the other species pages.
 
 The "Champis.net species search" block goes wherever you want (page, sidebar): it suggests champis.net species from 3 letters and leads to their page. As on champis.net, you type the beginning of the genus then of the species ("ama musca" for *Amanita muscaria*), and the "?" button explains it. Its "Label" setting changes the text above the field, and "Label style" makes it a heading (level 2, 3 or 4) that takes the style your theme gives to the neighbouring headings. In the species page, "Search for another species" is a heading the size of the other parts.
 
@@ -135,6 +135,9 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.3.1 =
+* Species pages: robots (search engines, AI crawlers...) only get the pages of the species that appear in your lists, those of the sitemap. They used to follow the links to parent and child taxa through the whole classification: tens of thousands of pages a day on a single site, each one read from champis.net. Nothing changes for visitors, for the preview of a shared link, or for an assistant opening a page for someone.
 
 = 4.3.0 =
 * Upcoming events: one card per event, with its date in a badge. An event over several days shows all of them ("16–17 Oct", or one line per date over two months), and the full dates are written out with the days of the week, in the language of your site. The cards use your theme's font and colours; a theme can give the badge its own with the `champis-event-date` class.

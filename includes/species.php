@@ -21,6 +21,8 @@
  *   son adresse dans ses « Domaines autorisés (partage externe) » sur
  *   champis.net, et y a des expositions. Sinon /taxon/… répond « page
  *   introuvable » et les blocs n'affichent rien.
+ * - Aux robots, seulement les fiches des espèces de la société :
+ *   champis_net_refuses_robot().
  *
  * Les données sont lues par le serveur du site (pas de CORS à ouvrir, une
  * page complète pour les moteurs de recherche) et gardées en cache :
@@ -417,6 +419,47 @@ function champis_net_do_not_cache() {
     }
 }
 
+/**
+ * Un robot qui parcourt le site (moteur de recherche, intelligence
+ * artificielle...), d'après le nom qu'il donne. Pas ceux qui viennent
+ * chercher une seule page pour quelqu'un : l'aperçu d'un lien partagé
+ * (Facebook, WhatsApp, Slack...), une question posée à un assistant.
+ */
+function champis_net_is_crawler() {
+    $agent = isset($_SERVER['HTTP_USER_AGENT']) ? (string) wp_unslash($_SERVER['HTTP_USER_AGENT']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- seulement comparé.
+
+    if (preg_match('/facebookexternalhit|externalfetcher|whatsapp|twitterbot|slackbot|telegrambot|discordbot|linkedinbot|(?:chatgpt|claude|perplexity|mistralai)-user/i', $agent)) {
+        return false;
+    }
+
+    // Cubot est une marque de téléphones.
+    return (bool) preg_match('/(?<!cu)bot\b|crawl|spider|slurp|externalagent|webindexer|googleother|google-inspectiontool/i', $agent);
+}
+
+/**
+ * Une fiche à refuser à un robot : celle d'une espèce d'aucune liste de la
+ * société. Elle ne fait que reprendre champis.net et n'est pas indexée
+ * (champis_net_species_indexable()), mais mène à ses taxons parents et
+ * enfants, eux-mêmes à d'autres : toute la classification de Catalogue of
+ * Life. Le rel="nofollow" de ces liens n'arrête pas tous les robots : le
+ * 27 décembre 2026, sur un seul site, ils ont ouvert 32 500 fiches, presque
+ * jamais deux fois la même, chacune lue sur champis.net (quatre requêtes).
+ *
+ * D'après la dernière liste connue (species-sitemap.php), sans rien demander
+ * à champis.net ; tant qu'aucune n'a été reçue, rien n'est refusé. Les
+ * adresses par un numéro de GBIF ne sont pas concernées : la liste ne les a
+ * pas, et elles redirigent vers celles-ci.
+ */
+function champis_net_refuses_robot($requested) {
+    list($source, $id) = $requested;
+    if ($source !== 'col' || ! champis_net_is_crawler()) {
+        return false;
+    }
+    $list = get_option('champis_net_species_list');
+
+    return is_array($list) && ! in_array($id, array_column($list, 0), true);
+}
+
 // Une espèce que champis.net ne connaît pas, ou un site qui n'est pas
 // autorisé : « page introuvable ». Si champis.net ne répond pas, « service
 // indisponible » (503) : un moteur de recherche revient plus tard, et garde
@@ -425,6 +468,13 @@ add_action('wp', function () {
     $requested = champis_net_requested_species();
     if (! $requested || is_404()) {
         return;
+    }
+
+    if (champis_net_refuses_robot($requested)) {
+        // Pas dans un cache de pages, qui la servirait aux visiteurs. Un
+        // texte que seuls des robots lisent : pas à traduire.
+        champis_net_do_not_cache();
+        wp_die('This species page is not open to robots.', '', ['response' => 403]);
     }
 
     // Définitif (301), comme sur champis.net.
@@ -803,7 +853,8 @@ function champis_net_species_heading_html($attributes) {
 /**
  * Un lien vers une autre fiche du site (synonyme, taxon parent ou enfant) :
  * rel="nofollow", pour que les robots ne parcourent pas toute la
- * classification de champis.net depuis le site. Sans numéro, le nom seul.
+ * classification de champis.net depuis le site - ceux qui passent outre sont
+ * refusés (champis_net_refuses_robot()). Sans numéro, le nom seul.
  */
 function champis_net_species_link_html($col_id, $gbif_id, $canonical_name, $label_html) {
     if ($col_id === '' && ! $gbif_id) {
