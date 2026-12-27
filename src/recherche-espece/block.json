@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "champis-net/recherche-espece",
-	"version": "4.3.2",
+	"version": "4.4.0",
 	"title": "Champis.net species search",
 	"category": "widgets",
 	"icon": "search",
-	"description": "A field to search for a species by its scientific name, leading to its page on your site: names, references, synonyms and your society’s observations of it.",
+	"description": "A field to search for a species by its scientific or French name, leading to its page on your site: names, references, synonyms and your society’s observations of it.",
 	"keywords": [
 		"mushrooms",
 		"mycology",

@@ -154,6 +154,19 @@
     background: rgba(128, 128, 128, 0.15);
 }
 
+/* Le nom français par lequel l'espèce a été trouvée, avant le scientifique. */
+.champis-species-search-french {
+    font-weight: 600;
+}
+
+/* Au-dessus des noms les plus proches, quand rien ne correspond. */
+.champis-species-search-root .champis-species-search-list .champis-species-search-approximate {
+    /* 0.75em des noms, dans cette taille-ci. */
+    padding: 0.4em 0.83em;
+    opacity: 0.8;
+    font-size: 0.9em;
+}
+
 .champis-species-search-extra {
     opacity: 0.7;
     font-size: 0.85em;

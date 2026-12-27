@@ -2,14 +2,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Champis.net\n"
-"Report-Msgid-Bugs-To: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T11:40:51+01:00\n"
-"PO-Revision-Date: 2026-12-25T11:40:51+01:00\n"
 "Language: fr_BE\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: champis-net\n"
@@ -43,47 +38,51 @@ msgstr "https://champis.net"
 msgid "Search for another species"
 msgstr "Chercher une autre espèce"
 
+#: build/espece/render.php:24
+msgid "This species page is temporarily unavailable: champis.net is not responding. Please try again in a few minutes."
+msgstr "Cette fiche est momentanément indisponible : champis.net ne répond pas. Réessayez dans quelques minutes."
+
 #: champis-net.php:390
 msgid "Help"
 msgstr "Aide"
 
 #. translators: %s: species name, with its common names
-#: includes/species.php:601
+#: includes/species.php:655
 #, php-format
 msgid "%s: references, classification and synonyms."
 msgstr "%s : référentiels, systématique et synonymes."
 
 #. translators: %s: years, for example "2023, 2025"
-#: includes/species.php:609
+#: includes/species.php:663
 #, php-format
 msgid "Our observations: %s."
 msgstr "Nos observations : %s."
 
 #. translators: date format of a single day, see https://www.php.net/manual/datetime.format.php
-#: includes/species.php:829
+#: includes/species.php:884
 msgctxt "single date"
 msgid "F j, Y"
 msgstr "j F Y"
 
 #. translators: date formats of a range within one month ("October 18–19, 2025"): its first day, then its last day
-#: includes/species.php:837
+#: includes/species.php:892
 msgctxt "first day of a range within one month"
 msgid "F j"
 msgstr "j"
 
 #. translators: date formats of a range within one month ("October 18–19, 2025"): its first day, then its last day
-#: includes/species.php:837
+#: includes/species.php:892
 msgctxt "last day of a range within one month"
 msgid "j, Y"
 msgstr "j F Y"
 
 #. translators: date format of the first day of a range within one year ("September 30 – October 1, 2025")
-#: includes/species.php:841
+#: includes/species.php:896
 msgctxt "first day of a range within one year"
 msgid "F j"
 msgstr "j F"
 
-#: includes/species.php:853
+#: includes/species.php:908
 #: assets/dist/expo.js:1
 #: assets/dist/species-search.js:1
 #: build/expo/index.js:1
@@ -91,169 +90,169 @@ msgstr "j F"
 msgid "Species"
 msgstr "Espèce"
 
-#: includes/species.php:854
-#: includes/species.php:1137
+#: includes/species.php:909
+#: includes/species.php:1192
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Genus"
 msgstr "Genre"
 
-#: includes/species.php:855
-#: includes/species.php:1136
+#: includes/species.php:910
+#: includes/species.php:1191
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Family"
 msgstr "Famille"
 
-#: includes/species.php:856
-#: includes/species.php:1135
+#: includes/species.php:911
+#: includes/species.php:1190
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Order"
 msgstr "Ordre"
 
-#: includes/species.php:857
-#: includes/species.php:1134
+#: includes/species.php:912
+#: includes/species.php:1189
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Class"
 msgstr "Classe"
 
-#: includes/species.php:858
-#: includes/species.php:1133
+#: includes/species.php:913
+#: includes/species.php:1188
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Phylum"
 msgstr "Embranchement"
 
-#: includes/species.php:859
-#: includes/species.php:1132
+#: includes/species.php:914
+#: includes/species.php:1187
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Kingdom"
 msgstr "Règne"
 
-#: includes/species.php:860
+#: includes/species.php:915
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Subspecies"
 msgstr "Sous-espèce"
 
-#: includes/species.php:861
+#: includes/species.php:916
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Variety"
 msgstr "Variété"
 
-#: includes/species.php:862
+#: includes/species.php:917
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Form"
 msgstr "Forme"
 
-#: includes/species.php:863
+#: includes/species.php:918
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Accepted"
 msgstr "Valide"
 
-#: includes/species.php:864
+#: includes/species.php:919
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Synonym"
 msgstr "Synonyme"
 
 #. translators: %s: a label, such as "INPN" or "Kingdom"
-#: includes/species.php:876
+#: includes/species.php:931
 #, php-format
 msgid "%s:"
 msgstr "%s :"
 
 #. translators: %s: the name searched for, a synonym
-#: includes/species.php:909
+#: includes/species.php:964
 #, php-format
 msgid "%s is a synonym: this is the page of the accepted name."
 msgstr "%s est un synonyme : voici la fiche du nom accepté."
 
 #. translators: %s: the basionym, with a link to its page
-#: includes/species.php:919
+#: includes/species.php:974
 #, php-format
 msgid "Basionym: %s"
 msgstr "Basionyme : %s"
 
-#: includes/species.php:933
+#: includes/species.php:988
 msgid "Child taxa"
 msgstr "Taxons enfants"
 
-#: includes/species.php:936
+#: includes/species.php:991
 msgid "Synonyms"
 msgstr "Synonymes"
 
-#: includes/species.php:969
+#: includes/species.php:1024
 msgid "Our observations"
 msgstr "Nos observations"
 
 #. translators: %s: the species number in the list
-#: includes/species.php:980
-#: includes/species.php:1025
+#: includes/species.php:1035
+#: includes/species.php:1080
 #, php-format
 msgid "no. %s"
 msgstr "n° %s"
 
 #. translators: %s: the name under which the species was listed
-#: includes/species.php:984
+#: includes/species.php:1039
 #, php-format
 msgid "as %s"
 msgstr "sous le nom %s"
 
-#: includes/species.php:1043
+#: includes/species.php:1098
 msgid "Photos from our observations"
 msgstr "Photos de nos observations"
 
 #. translators: %d: number of photos
-#: includes/species.php:1045
+#: includes/species.php:1100
 #, php-format
 msgid "%d photo"
 msgid_plural "%d photos"
 msgstr[0] "%d photo"
 msgstr[1] "%d photos"
 
-#: includes/species.php:1065
+#: includes/species.php:1120
 msgid "Show fullscreen"
 msgstr "Afficher en plein écran"
 
-#: includes/species.php:1065
+#: includes/species.php:1120
 msgid "Fullscreen"
 msgstr "Plein écran"
 
-#: includes/species.php:1069
+#: includes/species.php:1124
 #: assets/dist/expo.js:1
 #: assets/dist/species-gallery.js:1
 #: build/expo/index.js:2
 msgid "Previous photo"
 msgstr "Photo précédente"
 
-#: includes/species.php:1070
+#: includes/species.php:1125
 #: assets/dist/expo.js:1
 #: assets/dist/species-gallery.js:1
 #: build/expo/index.js:2
 msgid "Next photo"
 msgstr "Photo suivante"
 
-#: includes/species.php:1117
+#: includes/species.php:1172
 msgid "Red List (IUCN)"
 msgstr "Liste rouge (UICN)"
 
-#: includes/species.php:1120
+#: includes/species.php:1175
 msgid "References"
 msgstr "Référentiels"
 
-#: includes/species.php:1163
+#: includes/species.php:1218
 msgid "Classification"
 msgstr "Systématique"
 
 #. translators: %d: number of other names
-#: includes/species.php:1179
+#: includes/species.php:1234
 #, php-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
@@ -625,8 +624,8 @@ msgstr "Pour une variété ou une sous-espèce, par exemple %1$s, tapez %2$s."
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:4
 #, js-format
-msgid "%1$s the search only works with scientific names, not with common names."
-msgstr "%1$s la recherche ne fonctionne qu’avec les noms scientifiques, pas avec les noms français (« cèpe », « girolle »…)."
+msgid "%1$s the French names of common species also work, for example “cèpe de Bordeaux”. In case of a typing mistake, the closest names are suggested."
+msgstr "%1$s les noms français des espèces courantes fonctionnent aussi, par exemple « cèpe de Bordeaux ». En cas de faute de frappe, les noms les plus proches sont proposés."
 
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:4
@@ -645,8 +644,13 @@ msgstr "La recherche ne répond pas pour l’instant. Réessayez dans un moment.
 
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:4
-msgid "No species found. Type the beginning of the genus and of the species of a scientific name, for example “ama musca”."
-msgstr "Aucune espèce trouvée. Tapez le début du genre et de l’espèce d’un nom scientifique, par exemple « ama musca »."
+msgid "No species found. Type the beginning of the genus and of the species, for example “ama musca”, or a French name, for example “cèpe de Bordeaux”."
+msgstr "Aucune espèce trouvée. Tapez le début du genre et de l’espèce, par exemple « ama musca », ou un nom français, par exemple « cèpe de Bordeaux »."
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "No exact match: choose from the closest names."
+msgstr "Rien d’exact : choisissez parmi les noms les plus proches."
 
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:4
@@ -662,6 +666,11 @@ msgstr "Par ex. : ama musca"
 #: build/recherche-espece/index.js:4
 msgid "Species found"
 msgstr "Espèces trouvées"
+
+#: assets/dist/species-search.js:1
+#: build/recherche-espece/index.js:4
+msgid "No exact match. Did you mean:"
+msgstr "Rien d’exact. Vouliez-vous dire :"
 
 #: build/cles/index.js:1
 #: build/espece/index.js:1
@@ -716,6 +725,10 @@ msgstr "Le nom de l'espèce remplace le titre de la page. Activez ce réglage si
 #: build/espece/index.js:2
 msgid "Champis.net species page"
 msgstr "Fiche espèce champis.net"
+
+#: build/espece/index.js:2
+msgid "This page shows the species pages, at the address /taxon/{number}/{name}/: the names, references, classification and synonyms of the species on champis.net, and your society’s observations of it. The species name becomes the page title. Without a species, the page shows the search."
+msgstr "Cette page affiche les fiches espèces, à l'adresse /taxon/{numéro}/{nom}/ : les noms, les référentiels, la systématique et les synonymes de l'espèce sur champis.net, et vos expositions qui l'ont présentée. Le nom de l'espèce en devient le titre. Sans espèce, la page affiche la recherche."
 
 #: build/espece/index.js:2
 msgid "Place this block in a page: that page will show the species pages."
@@ -872,6 +885,11 @@ msgid "Champis.net species page"
 msgstr "Fiche espèce champis.net"
 
 #: build/espece/block.json
+msgctxt "block description"
+msgid "Makes this page the species page: /taxon/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search."
+msgstr "Fait de cette page celle des fiches espèces : /taxon/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d'une espèce de champis.net, et vos expositions qui l'ont présentée. Sans espèce, la page affiche la recherche."
+
+#: build/espece/block.json
 #: build/expo/block.json
 #: build/recherche-espece/block.json
 msgctxt "block keyword"
@@ -915,23 +933,10 @@ msgstr "Recherche d'espèce champis.net"
 
 #: build/recherche-espece/block.json
 msgctxt "block description"
-msgid "A field to search for a species by its scientific name, leading to its page on your site: names, references, synonyms and your society’s observations of it."
-msgstr "Un champ pour chercher une espèce par son nom scientifique, qui mène à sa fiche sur votre site : noms, référentiels, synonymes et vos expositions qui l'ont présentée."
+msgid "A field to search for a species by its scientific or French name, leading to its page on your site: names, references, synonyms and your society’s observations of it."
+msgstr "Un champ pour chercher une espèce par son nom scientifique ou français, qui mène à sa fiche sur votre site : noms, référentiels, synonymes et vos expositions qui l'ont présentée."
 
 #: build/recherche-espece/block.json
 msgctxt "block keyword"
 msgid "search"
 msgstr "recherche"
-
-#: build/espece/index.js:2
-msgid "This page shows the species pages, at the address /taxon/{number}/{name}/: the names, references, classification and synonyms of the species on champis.net, and your society’s observations of it. The species name becomes the page title. Without a species, the page shows the search."
-msgstr "Cette page affiche les fiches espèces, à l'adresse /taxon/{numéro}/{nom}/ : les noms, les référentiels, la systématique et les synonymes de l'espèce sur champis.net, et vos expositions qui l'ont présentée. Le nom de l'espèce en devient le titre. Sans espèce, la page affiche la recherche."
-
-#: build/espece/block.json
-msgctxt "block description"
-msgid "Makes this page the species page: /taxon/{number}/ shows the names, references, classification and synonyms of a champis.net species, and your society’s observations of it. Without a species, the page shows the search."
-msgstr "Fait de cette page celle des fiches espèces : /taxon/{numéro}/ y affiche les noms, les référentiels, la systématique et les synonymes d'une espèce de champis.net, et vos expositions qui l'ont présentée. Sans espèce, la page affiche la recherche."
-
-#: build/espece/render.php:24
-msgid "This species page is temporarily unavailable: champis.net is not responding. Please try again in a few minutes."
-msgstr "Cette fiche est momentanément indisponible : champis.net ne répond pas. Réessayez dans quelques minutes."

@@ -10,13 +10,15 @@ import { rankLabel, statusLabel } from "./taxon-labels.js";
 // species-search.css à la page), et leur aperçu dans l'éditeur.
 //
 // Les suggestions sont celles de champis.net (/api/col-autocomplete, les
-// noms scientifiques de Catalogue of Life), demandées par le navigateur du
-// visiteur : champis.net ouvre CORS aux sites que les sociétés ont
-// autorisés. Comme sur champis.net : à partir de 3 lettres, 250 ms après la
+// noms scientifiques de Catalogue of Life et les noms français des espèces
+// courantes), demandées par le navigateur du visiteur : champis.net ouvre
+// CORS aux sites que les sociétés ont autorisés. Une espèce trouvée par son
+// nom français le porte (`frenchName`) ; quand rien ne correspond à ce qui
+// est tapé, ce sont les noms les plus proches (`approximate`), annoncés
+// comme tels. Comme sur champis.net : à partir de 3 lettres, 250 ms après la
 // dernière frappe ; une réponse arrivée trop tard (la recherche a changé
 // depuis) est ignorée. Le bouton « ? » ouvre la même aide que sa recherche
-// (SpeciesSearchWidget, textes de champis-species) : le début du genre puis
-// de l'épithète, des noms scientifiques seulement.
+// (SpeciesSearchWidget, textes de champis-species).
 
 const MIN_LENGTH = 3;
 const DELAY = 250;
@@ -63,7 +65,7 @@ function Help({ id }) {
             <p>
                 {format(
                     /* translators: 1: "Note:" in bold */
-                    __("%1$s the search only works with scientific names, not with common names.", "champis-net"),
+                    __("%1$s the French names of common species also work, for example “cèpe de Bordeaux”. In case of a typing mistake, the closest names are suggested.", "champis-net"),
                     <strong>{__("Note:", "champis-net")}</strong>,
                 )}
             </p>
@@ -150,6 +152,7 @@ export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
         window.location.href = urlOf(item);
     };
     const shown = open && results.length > 0;
+    const approximate = results[0]?.attributes.approximate === true;
 
     function onKeyDown(event) {
         if (event.key === "ArrowDown" && results.length) {
@@ -168,14 +171,21 @@ export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
 
     function onSubmit(event) {
         event.preventDefault();
+        if (status !== "ready") return;
+        // Un nom seulement proche de ce qui est tapé : au visiteur de choisir.
+        if (approximate && active < 0) {
+            setOpen(true);
+            return;
+        }
         const item = results[active >= 0 ? active : 0];
-        if (item && status === "ready") go(item);
+        if (item) go(item);
     }
 
     let message = "";
     if (status === "loading") message = __("Searching…", "champis-net");
     else if (status === "error") message = __("The search is not responding right now. Please try again in a moment.", "champis-net");
-    else if (status === "ready" && results.length === 0) message = __("No species found. Type the beginning of the genus and of the species of a scientific name, for example “ama musca”.", "champis-net");
+    else if (status === "ready" && results.length === 0) message = __("No species found. Type the beginning of the genus and of the species, for example “ama musca”, or a French name, for example “cèpe de Bordeaux”.", "champis-net");
+    else if (status === "ready" && approximate) message = __("No exact match: choose from the closest names.", "champis-net");
 
     return (
         <form className="champis-species-search-root" role="search" onSubmit={onSubmit}>
@@ -223,8 +233,13 @@ export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
                     }}
                 />
                 <ul id={`${id}-list`} role="listbox" aria-label={__("Species found", "champis-net")} hidden={!shown} className="champis-species-search-list">
+                    {approximate && (
+                        <li role="presentation" className="champis-species-search-approximate">
+                            {__("No exact match. Did you mean:", "champis-net")}
+                        </li>
+                    )}
                     {results.map((item, index) => {
-                        const { canonicalName, scientificName, author, rank, status: taxonStatus } = item.attributes;
+                        const { canonicalName, scientificName, author, rank, status: taxonStatus, frenchName } = item.attributes;
                         const extra = [rank && rank !== "Espèce" ? rankLabel(rank) : "", taxonStatus && taxonStatus !== "Valide" ? statusLabel(taxonStatus) : ""].filter(Boolean);
                         return (
                             <li
@@ -237,6 +252,7 @@ export function SpeciesSearch({ urlTemplate, label = "", headingLevel = 0 }) {
                                 onMouseEnter={() => setActive(index)}
                             >
                                 <a href={urlOf(item)} tabIndex={-1}>
+                                    {frenchName && <><span className="champis-species-search-french">{frenchName}</span>{" "}</>}
                                     <ScientificName name={canonicalName || scientificName} />
                                     {author?.trim() && ` ${author.trim()}`}
                                     {extra.length > 0 && <span className="champis-species-search-extra"> {extra.join(" · ")}</span>}

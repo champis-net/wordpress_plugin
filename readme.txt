@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.3.2
+Stable tag: 4.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,7 @@ The names, the classification and the number in the address come from Catalogue 
 
 Opened without a species, the page shows the search. The address of a synonym shows the page of the accepted name. Search engines only index the pages of the species that appear in your lists, whatever the setting of the page that holds the block, and find them in the site's sitemap (that of Rank Math SEO or of WordPress). Robots are refused the other species pages.
 
-The "Champis.net species search" block goes wherever you want (page, sidebar): it suggests champis.net species from 3 letters and leads to their page. As on champis.net, you type the beginning of the genus then of the species ("ama musca" for *Amanita muscaria*), and the "?" button explains it. Its "Label" setting changes the text above the field, and "Label style" makes it a heading (level 2, 3 or 4) that takes the style your theme gives to the neighbouring headings. In the species page, "Search for another species" is a heading the size of the other parts.
+The "Champis.net species search" block goes wherever you want (page, sidebar): it suggests champis.net species from 3 letters and leads to their page. As on champis.net, you type the beginning of the genus then of the species ("ama musca" for *Amanita muscaria*), or a French name ("cèpe de Bordeaux"), shown before the scientific one; when nothing matches, the closest names are suggested, in case of a typing mistake. The "?" button explains it. Its "Label" setting changes the text above the field, and "Label style" makes it a heading (level 2, 3 or 4) that takes the style your theme gives to the neighbouring headings. In the species page, "Search for another species" is a heading the size of the other parts.
 
 = Upcoming events =
 
@@ -111,9 +111,9 @@ Check the exhibition number, then your society's settings on champis.net: "Visib
 
 Check that a published page contains the "Champis.net species page" block, and that your site is allowed: on champis.net, your society must have exhibitions, "Visible sans compte" checked and the site's address in its "Domaines autorisés (partage externe)". If the /taxon/… addresses still do not work, save the permalink settings once (Settings > Permalinks).
 
-= The search does not find "cep" or "chanterelle" =
+= Which names does the species search know? =
 
-It works on scientific names, as on champis.net: type the beginning of the genus then of the species, for example "bol edu" for *Boletus edulis*. The species page then shows the common names.
+The same as on champis.net: the scientific names, by the beginning of the genus then of the species (for example "bol edu" for *Boletus edulis*), and the French names of common species ("cèpe de Bordeaux", "girolle"). It does not know the common names in other languages.
 
 = How long does it take for a change to appear on my site? =
 
@@ -135,6 +135,11 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.4.0 =
+* Species search: a species found by its French name ("cèpe de Bordeaux", "girolle") now shows it, before the scientific name.
+* Species search: when nothing matches what is typed, the closest names are suggested and announced as such ("Did you mean"), in case of a typing mistake. The Enter key then no longer opens the first one: the visitor chooses.
+* The help of the search and the FAQ no longer say that it only knows scientific names.
 
 = 4.3.2 =
 * Species pages: the page refused to a robot is no longer read from champis.net first. The robots were refused since 4.3.1, but the requests to champis.net went on.
