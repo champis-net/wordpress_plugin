@@ -4,7 +4,7 @@ Tags: mushrooms, mycology, events, exhibition, society
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.3.1
+Stable tag: 4.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,6 +135,9 @@ The blocks and shortcodes read public data, directly from the visitor's browser,
 * **The Mycoclé keys API** (https://api.mycolim.fr): the list of identification keys, then each key the visitor opens, its figures and documents, and its file when they download it. It publishes the catalogue of the public repository https://github.com/Mycocle/cles; the keys link to the page of Mycoclé, the software they come from: https://mycolim.fr/logiciels/mycocle/
 
 == Changelog ==
+
+= 4.3.2 =
+* Species pages: the page refused to a robot is no longer read from champis.net first. The robots were refused since 4.3.1, but the requests to champis.net went on.
 
 = 4.3.1 =
 * Species pages: robots (search engines, AI crawlers...) only get the pages of the species that appear in your lists, those of the sitemap. They used to follow the links to parent and child taxa through the whole classification: tens of thousands of pages a day on a single site, each one read from champis.net. Nothing changes for visitors, for the preview of a shared link, or for an assistant opening a page for someone.

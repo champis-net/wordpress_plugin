@@ -472,9 +472,13 @@ add_action('wp', function () {
 
     if (champis_net_refuses_robot($requested)) {
         // Pas dans un cache de pages, qui la servirait aux visiteurs. Un
-        // texte que seuls des robots lisent : pas à traduire.
+        // texte que seuls des robots lisent : pas à traduire. Pas par
+        // wp_die() : sa page passe par le filtre wp_robots ci-dessous, qui
+        // demanderait l'espèce à champis.net.
         champis_net_do_not_cache();
-        wp_die('This species page is not open to robots.', '', ['response' => 403]);
+        status_header(403);
+        header('Content-Type: text/plain; charset=UTF-8');
+        exit('This species page is not open to robots.');
     }
 
     // Définitif (301), comme sur champis.net.
