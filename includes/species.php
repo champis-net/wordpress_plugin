@@ -1147,6 +1147,9 @@ function champis_net_render_species_references($species) {
     if (! empty($attributes['inpnUrl'])) {
         $links[] = ['INPN', $attributes['inpnUrl'], esc_html($attributes['inpnLabel'] ?? $canonical_name)];
     }
+    if (strpos((string) ($attributes['swissFungiUrl'] ?? ''), 'https://') === 0) {
+        $links[] = ['SwissFungi', $attributes['swissFungiUrl'], esc_html($attributes['swissFungiLabel'] ?? $canonical_name)];
+    }
     if (! empty($attributes['speciesFungorumUrl'])) {
         $links[] = ['Species Fungorum', $attributes['speciesFungorumUrl'], esc_html($attributes['speciesFungorumLabel'] ?? $canonical_name)];
     }
@@ -1159,6 +1162,22 @@ function champis_net_render_species_references($species) {
         $epithet = end($words);
         $links[] = ['MycoBank', 'https://www.mycobank.org/name/' . rawurlencode($genus . ' ' . $epithet), esc_html($canonical_name)];
         $links[] = ['MycoDB', 'https://www.mycodb.fr/fiche.php?genre=' . rawurlencode($genus) . '&espece=' . rawurlencode($epithet), esc_html($canonical_name)];
+    }
+
+    // Leurs adresses ne se construisent pas depuis le nom : champis.net donne
+    // celles qui existent, avec le titre de la page (« Amanite tue-mouches »
+    // sur Wikipédia en français).
+    $other_sources = [
+        'inaturalist' => __('iNaturalist', 'champis-net'),
+        'svampeatlas' => __('Danish Fungal Atlas', 'champis-net'),
+        'wikipedia' => __('Wikipedia', 'champis-net'),
+    ];
+    foreach ((array) ($attributes['otherReferences'] ?? []) as $reference) {
+        $source = $other_sources[$reference['source'] ?? ''] ?? null;
+        $url = (string) ($reference['url'] ?? '');
+        if ($source !== null && strpos($url, 'https://') === 0) {
+            $links[] = [$source, $url, esc_html($reference['label'] ?? $canonical_name)];
+        }
     }
 
     // Champis.net : sa page de l'espèce (photos, discussions, clés) a la même

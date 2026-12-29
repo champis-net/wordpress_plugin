@@ -91,42 +91,42 @@ msgid "Species"
 msgstr "Espèce"
 
 #: includes/species.php:909
-#: includes/species.php:1192
+#: includes/species.php:1211
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Genus"
 msgstr "Genre"
 
 #: includes/species.php:910
-#: includes/species.php:1191
+#: includes/species.php:1210
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Family"
 msgstr "Famille"
 
 #: includes/species.php:911
-#: includes/species.php:1190
+#: includes/species.php:1209
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Order"
 msgstr "Ordre"
 
 #: includes/species.php:912
-#: includes/species.php:1189
+#: includes/species.php:1208
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Class"
 msgstr "Classe"
 
 #: includes/species.php:913
-#: includes/species.php:1188
+#: includes/species.php:1207
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Phylum"
 msgstr "Embranchement"
 
 #: includes/species.php:914
-#: includes/species.php:1187
+#: includes/species.php:1206
 #: assets/dist/species-search.js:1
 #: build/recherche-espece/index.js:1
 msgid "Kingdom"
@@ -239,20 +239,32 @@ msgstr "Photo précédente"
 msgid "Next photo"
 msgstr "Photo suivante"
 
+#: includes/species.php:1171
+msgid "iNaturalist"
+msgstr "iNaturalist"
+
 #: includes/species.php:1172
+msgid "Danish Fungal Atlas"
+msgstr "Atlas danois"
+
+#: includes/species.php:1173
+msgid "Wikipedia"
+msgstr "Wikipédia"
+
+#: includes/species.php:1191
 msgid "Red List (IUCN)"
 msgstr "Liste rouge (UICN)"
 
-#: includes/species.php:1175
+#: includes/species.php:1194
 msgid "References"
 msgstr "Référentiels"
 
-#: includes/species.php:1218
+#: includes/species.php:1237
 msgid "Classification"
 msgstr "Systématique"
 
 #. translators: %d: number of other names
-#: includes/species.php:1234
+#: includes/species.php:1253
 #, php-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
